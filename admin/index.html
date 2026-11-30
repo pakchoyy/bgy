@@ -126,7 +126,9 @@ body.dark .stat b{color:#5eead4;}
 .stat span{font-size:.64rem;color:var(--text-light);font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
 .empty{text-align:center;color:var(--text-light);font-size:.84rem;padding:24px 0;}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;display:flex;align-items:center;justify-content:center;padding:16px;}
-.modal{background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow-lg);padding:20px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;}
+.modal{background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow-lg);padding:20px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;}
+.modal-bg{overscroll-behavior:contain;touch-action:pan-y;}
+html.modal-on,html.modal-on body{overflow:hidden;overscroll-behavior:none;}
 .modal h3{font-size:.95rem;margin-bottom:14px;}
 .icon-pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
 .icon-pick button{aspect-ratio:1;border:1.5px solid var(--border);border-radius:9px;background:var(--input-bg);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;}
@@ -809,7 +811,7 @@ main{padding-bottom:90px!important;}
   <button class="bnav-btn" data-tab="bgy" onclick="showTab('bgy')"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>BGY</button>
 </nav>
 
-<div class="modal-bg" id="modal" hidden onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
+<div class="modal-bg" id="modal" hidden onpointerdown="_modalDown=event.target===this" onclick="if(event.target===this&&_modalDown)tutupModalAman()"><div class="modal" id="modalBox"></div></div>
 
 <footer>&copy; 2026 Bantu Guru Yuk by pak.choyy &bull; Admin</footer>
 
@@ -853,16 +855,19 @@ const fmtRp=n=>n?'Rp '+new Intl.NumberFormat('id-ID').format(n):'';
 
 /* ─── Auth ─── */
 function show(id){['loginCard','notAdmin','panel'].forEach(x=>document.getElementById(x).hidden=x!==id);document.getElementById('btnLogout').hidden=id==='loginCard';document.getElementById('bnav').classList.toggle('show',id==='panel');}
+let _booted=false;
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){show('loginCard');return;}
+  if(!session){_booted=false;show('loginCard');return;}
+  // Sudah masuk dan panel terbuka: jangan muat ulang semua data (form yang sedang diisi tetap aman).
+  if(_booted&&!document.getElementById('panel').hidden)return;
   const {data:isAdmin,error}=await sb.rpc('bgy_is_admin');
   if(error){show('loginCard');document.getElementById('loginMsg').textContent='Database belum siap: jalankan file SQL migrasi dulu. ('+error.message+')';return;}
   if(!isAdmin){
     document.getElementById('adminSql').textContent="insert into public.bgy_admins (email) values ('"+(session.user.email||'')+"') on conflict do nothing;";
     show('notAdmin');return;
   }
-  show('panel');
+  show('panel');_booted=true;
   loadJokian();loadSendiri();loadInvoices();loadLangganan();loadPortal();loadLinks();loadReviews();loadPromo();loadTraktir();loadAffDash();loadLisensi();loadPaket();loadPaketMa();
   maybeLoadDashUsage();
 }
@@ -888,7 +893,7 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
 });
 // Masuk lewat kode maupun lewat link di email sama-sama memicu SIGNED_IN.
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN')setTimeout(boot,0);});
-async function logout(){await sb.auth.signOut();document.getElementById('otpWrap').hidden=true;document.getElementById('otp').required=false;document.getElementById('btnLogin').textContent='Kirim kode ke email';document.getElementById('loginInfo').textContent='';show('loginCard');}
+async function logout(){_booted=false;await sb.auth.signOut();document.getElementById('otpWrap').hidden=true;document.getElementById('otp').required=false;document.getElementById('btnLogin').textContent='Kirim kode ke email';document.getElementById('loginInfo').textContent='';show('loginCard');}
 
 const TABS=['dash','portal','proyek','langganan','bgy','links','reviews','promo','docs','stat','users','akun','aff'];
 const BOTTOM_TABS={dash:'dash',portal:'portal',proyek:'proyek',langganan:'langganan',bgy:'bgy'};
@@ -2448,7 +2453,23 @@ async function saveLink(id){
   if(error) return fail(error);
   closeModal();toast('Link tersimpan.');loadLinks();
 }
-function closeModal(){document.getElementById('modal').hidden=true;}
+function closeModal(){document.getElementById('modal').hidden=true;_modalDirty=false;}
+// Form yang sudah diisi tidak hilang karena ketukan tak sengaja di luar kotak atau tombol Esc.
+let _modalDown=false,_modalDirty=false;
+function tutupModalAman(){
+  if(_modalDirty&&!confirm('Tutup form? Isian yang belum disimpan akan hilang.'))return;
+  closeModal();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const bg=document.getElementById('modal'),box=document.getElementById('modalBox');
+  if(!bg||!box)return;
+  // Isi form baru = belum ada perubahan; ketik/pilih apa pun = ada perubahan.
+  new MutationObserver(()=>{_modalDirty=false;}).observe(box,{childList:true});
+  box.addEventListener('input',()=>{_modalDirty=true;});
+  box.addEventListener('change',()=>{_modalDirty=true;});
+  // Kunci gulir halaman di belakang selama form terbuka (mencegah tarik-untuk-refresh di HP).
+  new MutationObserver(()=>document.documentElement.classList.toggle('modal-on',!bg.hidden)).observe(bg,{attributes:true,attributeFilter:['hidden']});
+});
 
 /* ─── Ulasan ─── */
 async function loadReviews(){
@@ -2519,7 +2540,7 @@ function setIcon(){document.getElementById('darkIcon').setAttribute('href',docum
 function toggleDark(){document.body.classList.toggle('dark');try{localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light');}catch(e){}setIcon();}
 try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');}catch(e){}
 setIcon();
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('modal').hidden)tutupModalAman();});
 boot();
 
 /* ─── Pengguna Pro ─── */
