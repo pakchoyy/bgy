@@ -1631,23 +1631,31 @@ async function saveLangganan(){
   if(error){toast('Gagal simpan: '+error.message);return false;}
   return true;
 }
-function addPeriod(iso,periode){
-  if(!iso)return '';
-  const d=new Date(iso+'T00:00:00');
-  if(isNaN(d))return iso;
-  switch(periode){
-    case 'bulanan': d.setMonth(d.getMonth()+1); break;
-    case 'triwulan': d.setMonth(d.getMonth()+3); break;
-    case 'semester': d.setMonth(d.getMonth()+6); break;
-    case 'tahunan': d.setFullYear(d.getFullYear()+1); break;
-    case 'lifetime': return '';
-    default: return iso;
-  }
-  return d.toISOString().slice(0,10);
+// Tanggal dihitung sebagai tanggal kalender (tanpa jam), supaya tidak mundur 1 hari di zona WIB.
+const pad2=n=>String(n).padStart(2,'0');
+function isoLokal(d){d=d||new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function hariDari(iso){const m=/^\d{4}-\d{2}-(\d{2})$/.exec(iso||'');return m?+m[1]:0;}
+// Tambah 1 periode. tagih = tanggal tagih tetap (1-31); bulan yang lebih pendek memakai akhir bulan.
+function addPeriod(iso,periode,tagih){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');
+  if(!m)return iso||'';
+  if(periode==='lifetime')return '';
+  const n={bulanan:1,triwulan:3,semester:6,tahunan:12}[periode];
+  if(!n)return iso;
+  const total=(+m[1])*12+(+m[2]-1)+n,y=Math.floor(total/12),mo=total%12;
+  const day=Math.min(tagih||+m[3],new Date(y,mo+1,0).getDate());
+  return y+'-'+pad2(mo+1)+'-'+pad2(day);
 }
+// Jatuh tempo = tanggal yang tersimpan (bisa diedit di form); data lama tanpa tanggal dihitung dari tanggal mulai.
 function getNextDate(l){
-  if(l.tanggal_mulai&&l.periode&&l.periode!=='lifetime')return addPeriod(l.tanggal_mulai,l.periode);
-  return l.tanggal_berikutnya||'';
+  if(l.periode==='lifetime')return '';
+  return l.tanggal_berikutnya||(l.tanggal_mulai&&l.periode?addPeriod(l.tanggal_mulai,l.periode,l.tgl_tagih):'');
+}
+function infoTagih(l){
+  if(l.periode==='lifetime')return '';
+  if(l.perpanjang==='bayar')return 'Ikut tanggal bayar';
+  const h=l.tgl_tagih||hariDari(getNextDate(l));
+  return h?'Tiap tanggal '+h+(h>28?' (bulan pendek: akhir bulan)':''):'';
 }
 function normalizeHp(hp){
   const d=String(hp||'').replace(/\D/g,'');
@@ -1657,10 +1665,14 @@ function normalizeHp(hp){
   return '62'+d;
 }
 function updateNextPreview(){
-  const mulai=document.getElementById('lgMulai').value;
-  const periode=document.getElementById('lgPeriode').value;
-  const next=addPeriod(mulai,periode);
-  document.getElementById('lgNextPreview').textContent=periode==='lifetime'?'Lifetime (tidak diperpanjang)':(next?tgl(next):'—');
+  const next=document.getElementById('lgNext').value,periode=document.getElementById('lgPeriode').value,mode=document.getElementById('lgMode').value;
+  const box=document.getElementById('lgNextPreview');
+  if(periode==='lifetime'){box.textContent='Lifetime, tidak perlu diperpanjang.';return;}
+  if(!next){box.textContent='Isi tanggal jatuh tempo.';return;}
+  const h=hariDari(next);
+  box.textContent=mode==='bayar'
+    ?'Saat diperpanjang, jatuh tempo baru dihitung dari tanggal hari itu.'
+    :'Ditagih tiap tanggal '+h+(h>28?' (bulan pendek: akhir bulan)':'')+', telat bayar tidak menggeser tanggal. Berikutnya: '+tgl(addPeriod(next,periode,h));
 }
 function duePill(dateStr){
   if(!dateStr)return '';
@@ -1718,6 +1730,7 @@ function renderLangganan(){
             ${l.periode?`<div class="lg-detail-item"><b>Periode</b><span>${esc(l.periode)}</span></div>`:''}
             ${l.tanggal_mulai?`<div class="lg-detail-item"><b>Mulai</b><span>${tgl(l.tanggal_mulai)}</span></div>`:''}
             ${next?`<div class="lg-detail-item"><b>Berikutnya</b><span>${tgl(next)}</span></div>`:''}
+            ${infoTagih(l)?`<div class="lg-detail-item"><b>Tagih</b><span>${esc(infoTagih(l))}</span></div>`:''}
             ${l.keterangan?`<div class="lg-detail-item" style="grid-column:1/-1"><b>Catatan</b><span>${esc(l.keterangan)}</span></div>`:''}
           </div>
           <div class="lg-actions">
@@ -1744,18 +1757,21 @@ async function perpanjangLangganan(id){
   if(!l)return;
   if(l.periode==='lifetime')return toast('Lifetime tidak perlu diperpanjang.');
   const curNext=getNextDate(l);
-  if(!curNext)return toast('Isi tanggal mulai dulu.');
-  const nextAfter=addPeriod(curNext,l.periode);
-  if(!confirm('Perpanjang "'+l.customer+'" ('+l.jenis+')?\nTanggal mulai: '+tgl(curNext)+'\nTanggal berikutnya: '+(nextAfter?tgl(nextAfter):'—')))return;
-  const oldMulai=l.tanggal_mulai,oldNext=l.tanggal_berikutnya;
-  l.tanggal_mulai=curNext;
+  if(!curNext)return toast('Isi tanggal jatuh tempo dulu (Edit).');
+  const bayar=l.perpanjang==='bayar',today=isoLokal();
+  // Tanggal tetap: dari jatuh tempo lama (telat bayar tidak menggeser tanggal). Ikut bayar: dari hari ini.
+  const nextAfter=bayar?addPeriod(today,l.periode):addPeriod(curNext,l.periode,l.tgl_tagih||hariDari(curNext));
+  if(!confirm('Perpanjang "'+l.customer+'" ('+l.jenis+')?\nJatuh tempo sekarang: '+tgl(curNext)+'\nJatuh tempo berikutnya: '+(nextAfter?tgl(nextAfter):'—')))return;
+  const old={m:l.tanggal_mulai,n:l.tanggal_berikutnya,t:l.tgl_tagih};
+  l.tanggal_mulai=bayar?today:curNext;
   l.tanggal_berikutnya=nextAfter;
+  if(!bayar&&!l.tgl_tagih)l.tgl_tagih=hariDari(curNext);
   if(await saveLangganan()){renderLangganan();updateDashCounts();toast('Diperpanjang 1 periode.');}
-  else{l.tanggal_mulai=oldMulai;l.tanggal_berikutnya=oldNext;}
+  else{l.tanggal_mulai=old.m;l.tanggal_berikutnya=old.n;l.tgl_tagih=old.t;}
 }
 function openLangganan(id){
-  const today=new Date().toISOString().slice(0,10);
-  const l=id?langgananData.find(x=>x.id===id):{jenis:'',customer:'',hp:'',periode:'bulanan',harga:'',tanggal_mulai:today,keterangan:''};
+  const today=isoLokal();
+  const l=id?langgananData.find(x=>x.id===id):{jenis:'',customer:'',hp:'',periode:'bulanan',harga:'',tanggal_mulai:today,tanggal_berikutnya:addPeriod(today,'bulanan'),keterangan:''};
   if(!l)return;
   const periode=l.periode||'bulanan';
   const opt=(v,lbl)=>'<option value="'+v+'"'+(periode===v?' selected':'')+'>'+lbl+'</option>';
@@ -1768,9 +1784,10 @@ function openLangganan(id){
     </div>
     <div class="row2">
       <div class="fg"><label for="lgPeriode">Periode</label><select id="lgPeriode" onchange="updateNextPreview()">${opt('bulanan','Bulanan (+1 bulan)')}${opt('triwulan','Triwulan (+3 bulan)')}${opt('semester','Semester (+6 bulan)')}${opt('tahunan','Tahunan (+1 tahun)')}${opt('lifetime','Lifetime (tidak diperpanjang)')}</select></div>
-      <div class="fg"><label for="lgMulai">Tanggal mulai periode</label><input id="lgMulai" type="date" value="${esc(l.tanggal_mulai||'')}" onchange="updateNextPreview()"/></div>
+      <div class="fg"><label for="lgNext">Jatuh tempo berikutnya</label><input id="lgNext" type="date" value="${esc(getNextDate(l)||'')}" onchange="updateNextPreview()"/></div>
     </div>
-    <div class="fg"><label>Tanggal berikutnya (otomatis)</label><div style="padding:9px 10px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:8px;font-size:.86rem;color:var(--text-light)" id="lgNextPreview">—</div></div>
+    <div class="fg"><label for="lgMode">Saat diperpanjang</label><select id="lgMode" onchange="updateNextPreview()"><option value="tetap"${l.perpanjang!=='bayar'?' selected':''}>Tanggal tetap</option><option value="bayar"${l.perpanjang==='bayar'?' selected':''}>Ikut tanggal bayar</option></select></div>
+    <div class="fg"><div style="padding:9px 10px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:8px;font-size:.86rem;color:var(--text-light)" id="lgNextPreview">—</div></div>
     <div class="row2">
       <div class="fg"><label for="lgAkun">Akun / email login</label><input id="lgAkun" maxlength="100" value="${esc(l.akun||'')}" autocomplete="off"/></div>
       <div class="fg"><label for="lgSandi">Sandi</label><input id="lgSandi" type="password" maxlength="100" value="${esc(l.sandi||'')}" autocomplete="off"/></div>
@@ -1784,8 +1801,13 @@ async function saveLanggananItem(id){
   const val=k=>document.getElementById(k).value.trim();
   const jenis=val('lgJenis'),customer=val('lgCust');
   if(!jenis||!customer)return toast('Jenis dan customer wajib diisi.');
-  const tanggal_mulai=val('lgMulai'),periode=val('lgPeriode');
-  const row={jenis,customer,hp:val('lgHp'),harga:Number(val('lgHarga'))||0,periode,tanggal_mulai,tanggal_berikutnya:addPeriod(tanggal_mulai,periode),akun:val('lgAkun'),sandi:val('lgSandi'),keterangan:val('lgKet')};
+  const periode=val('lgPeriode'),lama=id?langgananData.find(x=>x.id===id)||{}:{};
+  const next=periode==='lifetime'?'':val('lgNext'),mode=val('lgMode');
+  if(periode!=='lifetime'&&!next)return toast('Isi tanggal jatuh tempo berikutnya.');
+  // Tanggal tagih = tanggal jatuh tempo; kalau masih sama bulan pendeknya (mis. 28 Feb utk tagihan tgl 31), tagih lama dipertahankan.
+  const h=hariDari(next),akhir=next&&h===new Date(+next.slice(0,4),+next.slice(5,7),0).getDate();
+  const tgl_tagih=mode==='bayar'||!next?null:(akhir&&lama.tgl_tagih>h?lama.tgl_tagih:h);
+  const row={jenis,customer,hp:val('lgHp'),harga:Number(val('lgHarga'))||0,periode,tanggal_mulai:lama.tanggal_mulai||isoLokal(),tanggal_berikutnya:next,tgl_tagih,perpanjang:mode,akun:val('lgAkun'),sandi:val('lgSandi'),keterangan:val('lgKet')};
   if(id){
     const idx=langgananData.findIndex(x=>x.id===id);
     if(idx>=0){row.id=id;langgananData[idx]=row;}
