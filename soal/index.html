@@ -3761,7 +3761,7 @@ function savePro(data){localStorage.setItem('bgy_pro',JSON.stringify({aktif:true
 const PAKET_DEFAULT={aktif:false,free:{harian:1},plus:{harian:4,kuota:20,bulan:3,harga:15000,url:''},pro:{harian:10,kuota:50,bulan:6,harga:27000,url:''},affiliate:{komisi:3000,min_cair:20000,jadwal:'tiap tanggal 1 lewat DANA',bonus_hari:7}};
 let PAKET=(()=>{try{return Object.assign({},PAKET_DEFAULT,JSON.parse(localStorage.getItem('bgy_paket_soal')||'{}'));}catch{return PAKET_DEFAULT;}})();
 fetch('https://xtmpiqpmwirsrcsphsto.supabase.co/rest/v1/bgy_settings?key=eq.paket_soal&select=value',{headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w'}})
-  .then(r=>r.ok?r.json():[]).then(rows=>{const v=rows&&rows[0]&&rows[0].value;if(!v)return;PAKET=Object.assign({},PAKET_DEFAULT,v);try{localStorage.setItem('bgy_paket_soal',JSON.stringify(v));}catch{}updateLimitDisplay();renderPaketBox();}).catch(()=>{});
+  .then(r=>r.ok?r.json():[]).then(rows=>{const v=rows&&rows[0]&&rows[0].value;if(!v)return;PAKET=Object.assign({},PAKET_DEFAULT,v);try{localStorage.setItem('bgy_paket_soal',JSON.stringify(v));}catch{}updateLimitDisplay();renderPaketBox();bukaPaketDariPromo();}).catch(()=>{});
 // free | plus | pro | lama (pembeli Pro sebelum paket: tanpa batas sampai masa aktif habis)
 function tier(){if(!isPro())return'free';try{const t=JSON.parse(localStorage.getItem('bgy_pro')||'{}').tier;return t==='plus'||t==='pro'?t:'lama';}catch{return'lama';}}
 function batas(){
@@ -3925,6 +3925,14 @@ async function affTarik(){
     _aff=null;renderAffiliateTab();showGenerateFeedback(p.ok,3000);
   }catch(e){msg.textContent='Gagal mengirim. Coba lagi.';btn.disabled=false;}
 }
+// Dari promo "Lihat paket" (?v=pro): buka tab Upgrade Paket sekali, kalau paket aktif.
+let _promoPaketDone=false;
+function bukaPaketDariPromo(){
+  if(_promoPaketDone||!PAKET.aktif)return;
+  try{if(new URLSearchParams(location.search).get('v')!=='pro')return;}catch{return;}
+  _promoPaketDone=true;showTab('upgrade');
+}
+window.addEventListener('load',()=>setTimeout(bukaPaketDariPromo,300));
 function renderPaketBox(){
   const box=document.getElementById('paketBox');if(!box)return;
   const on=!!PAKET.aktif;box.hidden=!on;

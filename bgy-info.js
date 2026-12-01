@@ -1379,6 +1379,99 @@
   window.bgyTraktir = openTraktir;
   window.bgyTraktirReady = function () { return traktirSetting().then(function (v) { return !!v; }); };
 
+
+  /* ---- Promo Buat Soal (sementara): kartu kecil di bawah layar, maks 2x sehari per perangkat, jeda 3 jam.
+     Matikan: PROMO_SOAL.aktif = false. Tidak tampil di Buat Soal & admin, dan berhenti sendiri setelah 'selesai'. ---- */
+  var PROMO_SOAL = {
+    aktif: true,
+    mulai: '2026-12-01T00:00:00+07:00',
+    selesai: '2026-12-06T00:00:00+07:00', // sampai Sabtu 5 Des 23.59 WIB
+    maksSehari: 2,
+    jedaJam: 3,
+    url: 'https://www.bantuguruyuk.web.id/soal/',
+    kampanye: 'promo-soal-des26',
+    varian: [
+      { judul: 'Soal ujian akhir semester belum jadi?', isi: 'Buat Soal menyusun soal, kunci jawaban, dan kisi-kisi sekaligus. Tinggal unduh PDF atau Word.', tombol: 'Coba gratis' },
+      { judul: 'Bikin soal gak sampai 10 menit', isi: 'Pilih materi, atur jumlah PG, isian, dan uraian. Kunci dan kisi-kisi ikut jadi.', tombol: 'Buat soal sekarang' },
+      { judul: 'Paket PRO Buat Soal Rp27.000', isi: 'Aktif 6 bulan, 50 kali generate. Versi gratis tetap bisa dipakai 1 kali sehari.', tombol: 'Lihat paket', v: 'pro' }
+    ]
+  };
+  var promoCss = [
+    '.bgyx{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99980;max-width:400px;margin:0 auto;',
+    'background:#fff;color:#1e293b;border:1.5px solid rgba(14,165,160,.35);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.25);',
+    'padding:14px 46px 14px 14px;display:flex;gap:12px;align-items:flex-start;font-family:inherit;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}',
+    '.bgyx.on{opacity:1;transform:none}',
+    'html.bgyi-docked .bgyx{bottom:calc(58px + env(safe-area-inset-bottom))}',
+    'html.bgnv-on .bgyx{bottom:calc(70px + env(safe-area-inset-bottom))}',
+    'html.bgnv-on.bgyi-docked .bgyx{bottom:calc(116px + env(safe-area-inset-bottom))}',
+    '@media (min-width:720px){.bgyx{left:auto;right:20px;margin:0}}',
+    '@media (prefers-reduced-motion:reduce){.bgyx{transition:none;transform:none}}',
+    '.bgyx-ic{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0ea5a0,#0d7a8a);color:#fff;display:flex;align-items:center;justify-content:center}',
+    '.bgyx-ic svg{width:24px;height:24px}',
+    '.bgyx b{display:block;font-size:15px;font-weight:800;line-height:1.3}',
+    '.bgyx p{margin:4px 0 10px;font-size:13px;line-height:1.45;color:#475569}',
+    '.bgyx .go{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff!important;font-weight:800;font-size:14px;text-decoration:none!important}',
+    '.bgyx .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:none;background:none;color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:0}',
+    'body.dark .bgyx,html.dark .bgyx,[data-theme="dark"] .bgyx{background:#1e293b;color:#f1f5f9;border-color:rgba(94,234,212,.3)}',
+    'body.dark .bgyx p,html.dark .bgyx p,[data-theme="dark"] .bgyx p{color:#cbd5e1}'
+  ].join('');
+  function promoSoal() {
+    var P = PROMO_SOAL, now = Date.now();
+    if (!P.aktif || now < Date.parse(P.mulai) || now >= Date.parse(P.selesai)) return;
+    if (/^\/(soal|admin)(\/|$)/.test(here)) return;
+    var KEY = 'bgy_promo_soal', store = null, s;
+    try { localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t'); store = localStorage; } catch (e) {
+      try { store = sessionStorage; } catch (e2) { return; }
+    }
+    try { s = JSON.parse(store.getItem(KEY) || '{}') || {}; } catch (e) { s = {}; }
+    var hari = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+    if (s.klik === hari) return;
+    var n = s.d === hari ? (s.n || 0) : 0;
+    if (n >= (store === localStorage ? P.maksSehari : 1)) return;
+    if (s.last && now - s.last < P.jedaJam * 3600e3) return;
+    function sibuk() {
+      var a = document.activeElement;
+      if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
+      return !!document.querySelector('.bgyr-bg,.bgyt-bg,.bgyt-chip,.bgyn,.bgnv-sheet.open,[aria-modal="true"],.modal-overlay.open,.modal-bg:not([hidden]),#installPopup.show,.bgyx');
+    }
+    var coba = 0;
+    function tampil() {
+      if (sibuk()) { if (++coba < 8) setTimeout(tampil, 15000); return; }
+      var pilihan = [];
+      for (var i = 0; i < P.varian.length; i++) if (i !== s.v) pilihan.push(i);
+      var idx = pilihan[Math.floor(Math.random() * pilihan.length)], V = P.varian[idx];
+      s = { d: hari, n: n + 1, last: Date.now(), v: idx, klik: s.klik };
+      try { store.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+      if (!document.getElementById('bgyx-css')) {
+        var st = document.createElement('style'); st.id = 'bgyx-css'; st.textContent = promoCss; document.head.appendChild(st);
+      }
+      var url = P.url + '?utm_source=' + encodeURIComponent('bgy-' + page) + '&utm_medium=popup&utm_campaign=' + P.kampanye + (V.v ? '&v=' + V.v : '');
+      var box = document.createElement('div');
+      box.className = 'bgyx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'bgyx-t');
+      box.innerHTML = '<span class="bgyx-ic">' + svgIcon(ICONS.soal) + '</span><div><b id="bgyx-t"></b><p></p><a class="go" target="_blank" rel="noopener"></a></div>' +
+        '<button type="button" class="x" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>';
+      box.querySelector('b').textContent = V.judul;
+      box.querySelector('p').textContent = V.isi;
+      var go = box.querySelector('.go'); go.textContent = V.tombol; go.href = url;
+      function tutup() {
+        box.classList.remove('on'); document.removeEventListener('keydown', onKey);
+        setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 350);
+      }
+      function onKey(e) { if (e.key === 'Escape') tutup(); }
+      go.addEventListener('click', function () {
+        s.klik = hari; try { store.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+        track('promo_soal', V.tombol + ' #' + (idx + 1), url); tutup();
+      });
+      box.querySelector('.x').addEventListener('click', tutup);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(box);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); }); });
+    }
+    function mulai() { setTimeout(tampil, 4000); }
+    if (document.readyState === 'complete') mulai(); else window.addEventListener('load', mulai);
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); mountNav(); });
   else { mount(); mountNav(); }
+  try { promoSoal(); } catch (e) {}
 })();
