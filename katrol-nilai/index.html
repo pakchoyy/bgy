@@ -972,7 +972,9 @@ function prosesKatrol(){
           <button class="btn-sm btn-excel" onclick="exportExcel()"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Excel</button>
           <button class="btn-sm btn-copy" onclick="copyTabel()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
         </div>
+        <div data-bgy-traktir></div>
       `;
+      window.bgyTraktirIsi&&bgyTraktirIsi();
 
       window._hasil = hasil; window._kkm = kkm; window._judulKelas = judulKelas; window._mLabel = mLabel[metode];
       gaEvent('katrol_nilai_selesai', {

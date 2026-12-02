@@ -1377,6 +1377,31 @@
     });
   }
   window.bgyTraktir = openTraktir;
+  // Baris "Terbantu? Traktir kopi Pak Choy" di dalam tool: taruh <div data-bgy-traktir></div>,
+  // lalu panggil bgyTraktirIsi() kalau elemennya dibuat belakangan. Hanya tampil kalau Traktir aktif.
+  var traktirBarisCss = '.bgytr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;' +
+    'border-radius:12px;background:rgba(245,158,11,.08);border:1.5px solid rgba(245,158,11,.35);font-size:13px;font-weight:600;line-height:1.4}' +
+    '.bgytr button{min-height:40px;padding:0 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;' +
+    'font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}.bgytr svg{width:18px;height:18px}';
+  window.bgyTraktirIsi = function (wadah) {
+    traktirSetting().then(function (v) {
+      if (!v) return;
+      var els = (wadah || document).querySelectorAll('[data-bgy-traktir]:not([data-isi])');
+      if (!els.length) return;
+      if (!document.getElementById('bgytr-css')) {
+        var st = document.createElement('style'); st.id = 'bgytr-css'; st.textContent = traktirBarisCss; document.head.appendChild(st);
+      }
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        el.setAttribute('data-isi', '1');
+        el.className = 'bgytr';
+        el.innerHTML = '<span>Terbantu? Traktir kopi Pak Choy</span><button type="button">' + svgIcon(CUP) + '<span>Traktir</span></button>';
+        el.querySelector('button').addEventListener('click', function () { openTraktir(page); });
+      }
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.bgyTraktirIsi(); });
+  else window.bgyTraktirIsi();
   window.bgyTraktirReady = function () { return traktirSetting().then(function (v) { return !!v; }); };
 
 
