@@ -450,6 +450,29 @@ body.dark .rk-pr-A{color:#34d399;} body.dark .rk-pr-B{color:#60a5fa;} body.dark 
 .rk-step{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--input-bg);}
 .rk-step b{color:var(--blue);}
 .rk-sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.8125rem;}
+.rk-stepper{padding:4px 0 6px;margin:0 0 8px;}
+.rk-stepper ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative;}
+.rk-stepper ol::before{content:"";position:absolute;left:10%;right:10%;top:20px;height:2px;background:var(--border);}
+.rk-stepper button{position:relative;width:100%;min-height:52px;border:0;background:none;color:var(--text-light);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;}
+.rk-sc{width:28px;height:28px;margin-top:6px;border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:700;background:var(--card-bg);border:2px solid var(--border);font-variant-numeric:tabular-nums;}
+.rk-sc .ic{width:14px;height:14px;}
+.rk-st{font-size:.75rem;font-weight:600;white-space:nowrap;}
+.rk-stepper .ok .rk-sc{background:#10b981;border-color:#10b981;color:#fff;}
+.rk-stepper .cur .rk-sc{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(14,165,160,.2);}
+.rk-stepper .cur{color:var(--text);}
+.rk-stephead{background:rgba(14,165,160,.08);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:14px;}
+.rk-sk{font-size:.75rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;}
+.rk-sj{font-size:1.125rem;font-weight:800;color:var(--text);margin:2px 0 4px;text-wrap:balance;}
+.rk-stephead p{margin:0;font-size:.875rem;line-height:1.55;color:var(--text);text-wrap:pretty;}
+#wrapRapor [data-step]{display:none;}
+#wrapRapor [data-step].rk-on{display:block;}
+#wrapRapor .rk-two{display:block;}
+.rk-nav{display:flex;justify-content:space-between;gap:10px;margin:14px 0 4px;}
+.rk-nav button{min-height:48px;border-radius:12px;font:inherit;font-weight:700;font-size:.9375rem;display:flex;align-items:center;gap:6px;padding:0 18px;cursor:pointer;transition:transform .15s;}
+.rk-nav button:active{transform:scale(.97);}
+.rk-back{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
+.rk-next{background:var(--blue);border:0;color:#fff;flex:1;justify-content:center;max-width:320px;margin-left:auto;}
+.rk-nav .ic{width:18px;height:18px;}
 .rk-rs{font-weight:700;font-variant-numeric:tabular-nums;}
 .rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
 .rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
@@ -464,7 +487,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 </head>
 <body>
 <!-- Ikon Lucide (lucide.dev, ISC) -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-petunjuk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-petunjuk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol><symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol><symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol></defs></svg>
 
 <!-- ══ LOADING SCREEN (awal) ══ -->
 <div id="loadingScreen">
@@ -593,7 +616,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.13.1</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.14.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -623,12 +646,13 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
 <!-- ══ MODE NILAI RAPOR ══ -->
 <div id="wrapRapor">
-  <div class="hint-bar">
-    <svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> <span>Atur Bobot</span> → <span>Pilih Mode</span> → <span>Pilih Mapel</span> → <span>Isi Tabel Nilai</span> → <span>Ringkasan &amp; Peringkat</span> → <span>Download Excel</span>
-  </div>
+  <nav class="rk-stepper" aria-label="Langkah">
+    <ol id="rkSteps"></ol>
+  </nav>
+  <div class="rk-stephead" id="rkStepHead" aria-live="polite"></div>
   <div class="two-col rk-two">
     <div class="col-left">
-      <div class="card">
+      <div class="card" data-step="1">
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg> Kelas, KKTP &amp; Predikat</div>
         <div class="row-2">
           <div class="form-group"><label for="rk-kelas">Kelas</label><input type="text" id="rk-kelas" placeholder="Contoh: 5A"/></div>
@@ -645,7 +669,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-step="2">
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Bobot Komponen</div>
         <div class="hint" style="margin:0 0 6px;">Centang komponen yang dipakai. Komponen yang tidak dipakai cukup dimatikan.</div>
         <div id="rkBobot"></div>
@@ -656,7 +680,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
     </div>
     <div class="col-right">
-      <div class="card">
+      <div class="card" data-step="3">
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Mau dikatrol atau tidak?</div>
         <div class="rk-modes" role="radiogroup" aria-label="Mode pengolahan">
           <div class="mc active" role="radio" tabindex="0" aria-checked="true" data-rk-mode="A" onclick="rkPilihMode('A')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rkPilihMode('A')}">
@@ -684,7 +708,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-step="3">
         <details class="rk-adv">
           <summary>Pengaturan nilai tambah &amp; hasil</summary>
           <div class="form-group" style="margin-top:10px;">
@@ -737,8 +761,8 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
     </div>
   </div>
-  <div class="card rk-sheet-card">
-    <div class="mode-sw rk-views" role="group" aria-label="Tampilan">
+  <div class="card rk-sheet-card" data-step="4 5">
+    <div class="mode-sw rk-views" role="group" aria-label="Tampilan" style="display:none;">
       <button type="button" id="rkTab-nilai" class="active" aria-pressed="true" onclick="rkSetView('nilai')"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Isi Nilai per Mapel</button>
       <button type="button" id="rkTab-ringkas" aria-pressed="false" onclick="rkSetView('ringkas')"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Ringkasan &amp; Peringkat</button>
     </div>
@@ -760,7 +784,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
       </div>
       <button type="button" class="btn-sm btn-excel" onclick="rkTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Template</button>
       <button type="button" class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Contoh</button>
-      <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan mapel ini</button>
+      <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan</button>
     </div>
     <div class="rk-bar2">
       <label for="rk-nh">Kolom nilai harian</label>
@@ -788,6 +812,10 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     </div>
     <div data-bgy-traktir id="rkTraktir"></div>
   </div>
+  <div class="rk-nav">
+    <button type="button" class="rk-back" id="rkPrev" onclick="rkLangkah(RK_STEP-1)"><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg> Kembali</button>
+    <button type="button" class="rk-next" id="rkNext" onclick="rkLangkah(RK_STEP+1)">Lanjut <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
 </div>
 </main>
 </div>
@@ -796,7 +824,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.13.1</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.14.0</div>
 </footer>
 
 <script>
@@ -1677,6 +1705,42 @@ function rkRingkas(){
     '<div class="rk-wrap"><table class="rk-sheet rk-sum"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
     '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><span class="rk-rn">${rkEsc(b.nama)}</span><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+anHtml+chart+perluHtml;
 }
+/* ── Langkah-langkah (wizard) supaya guru tidak bingung ── */
+const RK_LANGKAH=[
+  {t:'Kelas',j:'Isi data kelas',d:'Tulis kelas dan semester. KKTP dan batas predikat sudah terisi umum, ubah kalau sekolah memakai angka lain.'},
+  {t:'Bobot',j:'Atur bobot nilai',d:'Centang nilai apa saja yang dipakai dan berapa persen. Kalau bingung, biarkan saja, sudah diisi yang umum dipakai.'},
+  {t:'Katrol',j:'Mau dikatrol?',d:'Pilih A kalau tidak mau dikatrol. Pilih C kalau nilai rapor mau dinaikkan. Bisa diubah kapan saja, nilai asli tetap aman.'},
+  {t:'Isi Nilai',j:'Isi nilai siswa',d:'Pilih mapel di atas tabel, lalu ketik nama dan nilai seperti di Excel. Kotak kuning diisi, kotak abu-abu terhitung sendiri.'},
+  {t:'Hasil',j:'Lihat hasil & download',d:'Leger semua mapel, peringkat, dan murid yang perlu pendampingan. Tekan Download Excel untuk menyimpan.'}];
+let RK_STEP=1;
+function rkLangkahOk(n){
+  if(n===1)return !!rkEl('rk-kelas').value.trim();
+  if(n===2)return Object.keys(rkCfg().bobot).length>0;
+  if(n===3)return RK_STEP>3||!!localStorage.getItem('bgy_katrol_step_lewat3');
+  if(n===4)return RK.mapel.some(m=>Object.values(RK.nilai[m.id]||{}).some(rkAdaNilai));
+  return false;
+}
+function rkLangkah(n){
+  n=Math.max(1,Math.min(5,n));
+  if(n===4&&!Object.keys(rkCfg().bobot).length){showToast('Centang minimal satu nilai di langkah Bobot dulu.');n=2;}
+  if(n===5&&!rkLangkahOk(4)){showToast('Isi nilai siswa dulu ya, minimal satu.');n=4;}
+  if(RK_STEP===3&&n>3)try{localStorage.setItem('bgy_katrol_step_lewat3','1');}catch(e){}
+  RK_STEP=n;try{localStorage.setItem('bgy_katrol_step',n);}catch(e){}
+  document.querySelectorAll('#wrapRapor [data-step]').forEach(el=>el.classList.toggle('rk-on',el.dataset.step.split(' ').includes(String(n))));
+  if(n>=4)rkSetView(n===4?'nilai':'ringkas');
+  rkStepUI();
+  const top=rkEl('wrapRapor').getBoundingClientRect().top+scrollY-70;if(scrollY>top)scrollTo({top,behavior:'smooth'});
+  gaEvent('katrol_langkah',{n});
+}
+function rkStepUI(){
+  rkEl('rkSteps').innerHTML=RK_LANGKAH.map((s,i)=>{const n=i+1,ok=n<RK_STEP||(n!==RK_STEP&&rkLangkahOk(n));
+    return `<li><button type="button" class="${n===RK_STEP?'cur':ok?'ok':''}" ${n===RK_STEP?'aria-current="step"':''} onclick="rkLangkah(${n})"><span class="rk-sc">${ok&&n!==RK_STEP?'<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>':n}</span><span class="rk-st">${s.t}</span></button></li>`;}).join('');
+  const s=RK_LANGKAH[RK_STEP-1];
+  rkEl('rkStepHead').innerHTML=`<div class="rk-sk">Langkah ${RK_STEP} dari 5</div><div class="rk-sj">${s.j}</div><p>${s.d}</p>`;
+  rkEl('rkPrev').style.visibility=RK_STEP>1?'':'hidden';
+  const nx=rkEl('rkNext');nx.style.display=RK_STEP<5?'':'none';
+  if(RK_STEP<5)nx.innerHTML=(RK_STEP===4?'Lihat Hasil':'Lanjut: '+RK_LANGKAH[RK_STEP].t)+' <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>';
+}
 function rkSetView(v){
   RK.view=v;['nilai','ringkas'].forEach(x=>{rkEl('rkView-'+x).style.display=x===v?'':'none';rkEl('rkTab-'+x).classList.toggle('active',x===v);rkEl('rkTab-'+x).setAttribute('aria-pressed',x===v);});
   if(v==='ringkas')rkRingkas();
@@ -1830,6 +1894,8 @@ function rkExport(jenis){
 }
 document.addEventListener('DOMContentLoaded',()=>{
   rkBuatBobot();rkMuat();rkMetodeUI();rkHadirUI();rkTotalUI();rkMuatData();rkChips();rkRender();rkSetView('nilai');
+  let st=0;try{st=+localStorage.getItem('bgy_katrol_step')||0;}catch(e){}
+  rkLangkah(st||(rkLangkahOk(4)?4:1));
   const w=rkEl('wrapRapor');
   w.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('rk-c')){rkSet(+t.dataset.r,t.dataset.f,t.value);rkJadwal();return;}
     rkTotalUI();rkSimpan();rkJadwal();});
