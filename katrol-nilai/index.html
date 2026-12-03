@@ -255,7 +255,7 @@ footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.8);}
 footer a{color:inherit;text-decoration:underline;}
 
 /* ══ TOAST ══ */
-#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 22px;border-radius:99px;font-size:.81rem;font-weight:600;z-index:9999;opacity:0;transition:all .35s;white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center;}
+#toast{position:fixed;bottom:calc(var(--rkbot,0px) + 96px);left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 22px;border-radius:99px;font-size:.81rem;font-weight:600;z-index:9999;opacity:0;transition:all .35s;white-space:nowrap;pointer-events:none;max-width:90vw;text-align:center;}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 body.dark #toast{background:#f1f5f9;color:#1e293b;}
 
@@ -474,9 +474,11 @@ body.dark .rk-pr-A{color:#34d399;} body.dark .rk-pr-B{color:#60a5fa;} body.dark 
 #wrapRapor [data-step]{display:none;}
 #wrapRapor [data-step].rk-on{display:block;}
 #wrapRapor .rk-two{display:block;}
-.rk-nav{display:flex;justify-content:space-between;gap:10px;margin:14px 0 4px;}
+#wrapRapor{padding-bottom:84px;}
+.rk-nav{display:flex;justify-content:space-between;gap:10px;position:fixed;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),720px);bottom:calc(var(--rkbot,0px) + 8px);z-index:60;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--card-bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.16);border:1px solid var(--border);}
 .rk-nav button{min-height:48px;border-radius:12px;font:inherit;font-weight:700;font-size:.9375rem;display:flex;align-items:center;gap:6px;padding:0 18px;cursor:pointer;transition:transform .15s;}
 .rk-nav button:active{transform:scale(.97);}
+#tab-home:not([style*="none"]) .rk-nav{display:flex;}
 .rk-back{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
 .rk-next{background:var(--blue);border:0;color:#fff;flex:1;justify-content:center;max-width:320px;margin-left:auto;}
 .rk-nav .ic{width:18px;height:18px;}
@@ -657,7 +659,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.15.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.15.1</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -864,7 +866,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
   </div>
   <div class="rk-nav">
     <button type="button" class="rk-back" id="rkPrev" onclick="rkLangkah(RK_STEP-1)"><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg> Kembali</button>
-    <button type="button" class="rk-next" id="rkNext" onclick="rkLangkah(RK_STEP+1)">Lanjut <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button type="button" class="rk-next" id="rkNext" >Lanjut <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
   </div>
 </div>
 </main>
@@ -874,7 +876,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.15.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.15.1</div>
 </footer>
 
 <script>
@@ -1798,14 +1800,16 @@ function rkLangkah(n){
   const top=rkEl('wrapRapor').getBoundingClientRect().top+scrollY-70;if(scrollY>top)scrollTo({top,behavior:'smooth'});
   gaEvent('katrol_langkah',{n});
 }
+function rkUkurBawah(){let t=innerHeight;document.querySelectorAll('body *').forEach(e=>{if(e.closest('.rk-nav,.rk-dlg,#toast'))return;const s=getComputedStyle(e);if(s.position!=='fixed'||!e.offsetHeight)return;const r=e.getBoundingClientRect();if(r.width>=innerWidth*.9&&r.bottom>=innerHeight-2&&r.top>innerHeight*.6)t=Math.min(t,r.top);});document.querySelectorAll('[data-bgy-info],[data-bgy-info] *,.bgnv').forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&r.top>innerHeight*.6&&r.top<innerHeight)t=Math.min(t,r.top);});document.documentElement.style.setProperty('--rkbot',(innerHeight-t)+'px');}
+addEventListener('resize',rkUkurBawah);addEventListener('load',()=>{rkUkurBawah();setTimeout(rkUkurBawah,1500);setTimeout(rkUkurBawah,4000);});
 function rkStepUI(){
   rkEl('rkSteps').innerHTML=RK_LANGKAH.map((s,i)=>{const n=i+1,ok=n<RK_STEP||(n!==RK_STEP&&rkLangkahOk(n));
     return `<li><button type="button" class="${n===RK_STEP?'cur':ok?'ok':''}" ${n===RK_STEP?'aria-current="step"':''} onclick="rkLangkah(${n})"><span class="rk-sc">${ok&&n!==RK_STEP?'<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>':n}</span><span class="rk-st">${s.t}</span></button></li>`;}).join('');
   const s=RK_LANGKAH[RK_STEP-1];
   rkEl('rkStepHead').innerHTML=`<div class="rk-sk">Langkah ${RK_STEP} dari 5</div><div class="rk-sj">${s.j}</div><p>${s.d}</p>`;
-  rkEl('rkPrev').style.visibility=RK_STEP>1?'':'hidden';
-  const nx=rkEl('rkNext');nx.style.display=RK_STEP<5?'':'none';
-  if(RK_STEP<5)nx.innerHTML=(RK_STEP===4?'Lihat Hasil':'Lanjut: '+RK_LANGKAH[RK_STEP].t)+' <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>';
+  rkEl('rkPrev').style.display=RK_STEP>1?'':'none';
+  const nx=rkEl('rkNext');if(RK_STEP===5){nx.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Download Excel';nx.onclick=()=>rkExport('xlsx');}else nx.onclick=()=>rkLangkah(RK_STEP+1);
+  if(RK_STEP<5)nx.innerHTML=(RK_STEP===4?'Lanjut: Lihat Hasil':'Lanjut: '+RK_LANGKAH[RK_STEP].t)+' <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>';
 }
 function rkSetView(v){
   RK.view=v;['nilai','ringkas'].forEach(x=>{rkEl('rkView-'+x).style.display=x===v?'':'none';rkEl('rkTab-'+x).classList.toggle('active',x===v);rkEl('rkTab-'+x).setAttribute('aria-pressed',x===v);});
