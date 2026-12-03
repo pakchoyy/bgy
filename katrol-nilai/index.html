@@ -744,7 +744,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
         </div>
         <div class="row-2">
           <div class="form-group">
-            <label>KKM</label>
+            <label>KKTP</label>
             <input type="number" id="kkm" value="75" min="0" max="100"/>
           </div>
           <div class="form-group">
@@ -760,8 +760,8 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
               <div class="md">Semua nilai ditambah angka tetap</div>
             </div>
             <div class="mc" onclick="pilihMetode('kkm',this)">
-              <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div class="mn">Naik ke KKM</div>
-              <div class="md">Bawah KKM dinaikkan pas KKM</div>
+              <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div class="mn">Naik ke KKTP</div>
+              <div class="md">Bawah KKTP dinaikkan pas KKTP</div>
             </div>
             <div class="mc" onclick="pilihMetode('akar',this)">
               <div class="mi">√</div><div class="mn">Rumus Akar</div>
@@ -777,7 +777,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
           <strong>Berapa poin ditambahkan ke semua siswa?</strong>
           <input type="number" id="poin" value="5" min="0" max="50"/>
         </div>
-        <div class="param-box" id="p-kkm">Nilai di bawah KKM akan dinaikkan tepat ke nilai KKM. Nilai yang sudah tuntas tidak berubah.</div>
+        <div class="param-box" id="p-kkm">Nilai di bawah KKTP akan dinaikkan tepat ke nilai KKTP. Nilai yang sudah tuntas tidak berubah.</div>
         <div class="param-box" id="p-akar">Rumus: √nilai × 10. Contoh: nilai 64 → √64 × 10 = <strong style="display:inline;font-weight:800;">80</strong>. Nilai rendah naik lebih banyak secara proporsional.</div>
         <div class="param-box" id="p-skala">Nilai tertinggi dijadikan 100, sisanya proporsional. Cocok jika soal terlalu sulit.</div>
         <div class="max-box">
@@ -1287,7 +1287,7 @@ function hitungKatrol(nilai, maxNilai){
 const _prosesMessages = [
   'Membaca data siswa...',
   'Menghitung nilai katrol...',
-  'Mengecek ketuntasan KKM...',
+  'Mengecek ketuntasan KKTP...',
   'Menyusun tabel hasil...',
   'Merapikan tampilan...',
   'Hampir selesai, sabar ya! ⏳',
@@ -1349,7 +1349,7 @@ function prosesKatrol(){
       const maxNilai = Math.max(...siswa.map(s=>s.nilai));
       const kelas = getKelasValue();
       const mapel = getMapelValue();
-      const mLabel = {tambah:`+${document.getElementById('poin')?document.getElementById('poin').value:5} Poin`,kkm:'Naik ke KKM',akar:'Akar √×10',skala:'Skala Prop.'};
+      const mLabel = {tambah:`+${document.getElementById('poin')?document.getElementById('poin').value:5} Poin`,kkm:'Naik ke KKTP',akar:'Akar √×10',skala:'Skala Prop.'};
 
       const hasil = siswa.map((s,i) => {
         const katrol = hitungKatrol(s.nilai, maxNilai);
@@ -1373,11 +1373,11 @@ function prosesKatrol(){
       });
 
       document.getElementById('panelHasil').innerHTML = `
-        ${judulKelas?`<div class="info-pill">${judulKelas} | KKM: ${kkm} | ${mLabel[metode]}</div>`:`<div class="info-pill">KKM: ${kkm} | ${mLabel[metode]}</div>`}
+        ${judulKelas?`<div class="info-pill">${judulKelas} | KKTP: ${kkm} | ${mLabel[metode]}</div>`:`<div class="info-pill">KKTP: ${kkm} | ${mLabel[metode]}</div>`}
         <div class="stats-row">
           <div class="stat-card"><div class="sv">${hasil.length}</div><div class="sl">Total Siswa</div></div>
           <div class="stat-card bl"><div class="sv">${rataAsli}→<span style="color:#10b981;">${rataKatrol}</span></div><div class="sl">Rata-rata</div></div>
-          <div class="stat-card gr"><div class="sv">${tA}→${tK}</div><div class="sl">Tuntas KKM</div></div>
+          <div class="stat-card gr"><div class="sv">${tA}→${tK}</div><div class="sl">Tuntas KKTP</div></div>
           <div class="stat-card or"><div class="sv">${pct}%</div><div class="sl">% Tuntas</div></div>
         </div>
         <div class="tbl-wrap">
@@ -1434,7 +1434,7 @@ function exportCSV(){
   if(!window._hasil){ showToast('Belum ada data.'); return; }
   // Baris "sep=," membuat Excel (termasuk Excel berbahasa Indonesia) memisah kolom dengan benar.
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
-  let csv = 'sep=,\n'+q('Katrol Nilai'+(window._judulKelas?' - '+window._judulKelas:''))+'\n'+q('KKM: '+window._kkm+' | Metode: '+window._mLabel)+'\n\nNo,Nama,Nilai Asli,Nilai Katrol,Delta,Keterangan\n';
+  let csv = 'sep=,\n'+q('Katrol Nilai'+(window._judulKelas?' - '+window._judulKelas:''))+'\n'+q('KKTP: '+window._kkm+' | Metode: '+window._mLabel)+'\n\nNo,Nama,Nilai Asli,Nilai Katrol,Delta,Keterangan\n';
   window._hasil.forEach(h => { csv += `${h.no},${q(h.nama)},${h.asli},${h.katrol},${h.delta>0?'+'+h.delta:h.delta},${h.katrol>=window._kkm?'Tuntas':'Belum Tuntas'}\n`; });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
