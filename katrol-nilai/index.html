@@ -914,9 +914,9 @@ function parseSiswa(raw){
    HITUNG KATROL
 ═══════════════════════ */
 function hitungKatrol(nilai, maxNilai){
-  const kkm = parseFloat(document.getElementById('kkm').value)||75;
-  const maxK = parseFloat(document.getElementById('maxKatrol').value)||100;
-  const poin = parseFloat(document.getElementById('poin')?document.getElementById('poin').value:5)||5;
+  // Angka 0 tetap dipakai; hanya isian kosong/tidak valid yang memakai nilai bawaan.
+  const angka=(id,def)=>{const e=document.getElementById(id);const v=e?parseFloat(e.value):NaN;return isNaN(v)?def:v;};
+  const kkm = angka('kkm',75), maxK = angka('maxKatrol',100), poin = angka('poin',5);
   let h;
   switch(metode){
     case 'tambah': h = nilai + poin; break;
@@ -925,7 +925,8 @@ function hitungKatrol(nilai, maxNilai){
     case 'skala':  h = maxNilai > 0 ? (nilai/maxNilai)*100 : nilai; break;
     default:       h = nilai;
   }
-  return Math.min(maxK, Math.round(h*10)/10);
+  // Hasil katrol tidak pernah lebih kecil dari nilai asli (batas maksimal hanya membatasi kenaikan).
+  return Math.max(nilai, Math.min(maxK, Math.round(h*10)/10));
 }
 
 /* ═══════════════════════
@@ -973,6 +974,8 @@ function prosesKatrol(){
   if(!raw.trim()){ showToast('Data siswa belum diisi!'); return; }
   const siswa = parseSiswa(raw);
   if(!siswa.length){ showToast('Format tidak dikenali. Gunakan: Nama, Nilai'); return; }
+  const aneh=siswa.filter(s=>s.nilai<0||s.nilai>100);
+  if(aneh.length&&!confirm(aneh.length+' nilai di luar 0-100 (contoh: '+aneh[0].nama+' = '+aneh[0].nilai+'). Tetap lanjut?'))return;
 
   // GA4: track tombol katrol ditekan
   gaEvent('katrol_nilai_click', {
@@ -1076,13 +1079,17 @@ function prosesKatrol(){
    EXPORT
 ═══════════════════════ */
 function exportCSV(){
-  if(!window._hasil) return;
-  let csv = `Katrol Nilai${window._judulKelas?' — '+window._judulKelas:''}\nKKM: ${window._kkm} | Metode: ${window._mLabel}\n\nNo,Nama,Nilai Asli,Nilai Katrol,Delta,Keterangan\n`;
-  window._hasil.forEach(h => { csv += `${h.no},"${h.nama}",${h.asli},${h.katrol},${h.delta>0?'+'+h.delta:h.delta},${h.katrol>=window._kkm?'Tuntas':'Belum Tuntas'}\n`; });
+  if(!window._hasil){ showToast('Belum ada data.'); return; }
+  // Baris "sep=," membuat Excel (termasuk Excel berbahasa Indonesia) memisah kolom dengan benar.
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  let csv = 'sep=,\n'+q('Katrol Nilai'+(window._judulKelas?' - '+window._judulKelas:''))+'\n'+q('KKM: '+window._kkm+' | Metode: '+window._mLabel)+'\n\nNo,Nama,Nilai Asli,Nilai Katrol,Delta,Keterangan\n';
+  window._hasil.forEach(h => { csv += `${h.no},${q(h.nama)},${h.asli},${h.katrol},${h.delta>0?'+'+h.delta:h.delta},${h.katrol>=window._kkm?'Tuntas':'Belum Tuntas'}\n`; });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
   a.download = 'katrol_nilai.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   showToast('File CSV berhasil didownload!');
+  window.bgyAskReview&&bgyAskReview({delay:2500});
 }
 function exportExcel(){
   if(!window._hasil){ showToast('Belum ada data.'); return; }
