@@ -390,6 +390,41 @@ body.dark .rk-ket-t{color:#6ee7b7;} body.dark .rk-ket-b{color:#fcd34d;}
 .rk-tbl th:nth-child(2){background:#0d8a92;}
 .rk-note{font-size:.75rem;color:var(--text-light);margin:10px 0 0;line-height:1.5;}
 .rk-fin{font-weight:800;color:#0d7a8a;} body.dark .rk-fin{color:#5eead4;}
+/* ── Tabel nilai ala Excel ── */
+.rk-sheet-card{margin-top:16px;}
+.rk-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;}
+.rk-bar .btn-sm{min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;}
+.rk-up.upload-area{grid-column:1/-1;padding:0 12px;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.8rem;font-weight:700;color:#0d7a8a;}
+body.dark .rk-up.upload-area{color:#5eead4;}
+@media(min-width:700px){.rk-bar{grid-template-columns:2fr 1fr 1fr 1fr;}.rk-up.upload-area{grid-column:auto;}}
+.rk-bar2{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.8rem;font-weight:600;color:var(--text);}
+.rk-bar2 select{width:auto;min-height:40px;}
+.rk-wrap{overflow:auto;max-height:72vh;border:1px solid var(--border);border-radius:8px;-webkit-overflow-scrolling:touch;background:var(--card-bg);}
+.rk-sheet{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.8rem;}
+.rk-sheet th,.rk-sheet td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:0;white-space:nowrap;}
+.rk-sheet thead th{position:sticky;top:0;z-index:2;background:#0d8a92;color:#fff;font-size:.75rem;font-weight:700;padding:0 6px;height:30px;text-align:center;}
+.rk-sheet thead tr:nth-child(2) th{top:30px;}
+.rk-sheet thead th.rk-g{background:#0b6f76;}
+.rk-sheet thead th.rk-og,.rk-sheet thead th.rk-o{background:#4b5563;}
+.rk-sheet .rk-no{position:sticky;left:0;z-index:1;width:36px;min-width:36px;text-align:center;font-size:.75rem;color:var(--text-light);background:var(--input-bg);}
+.rk-sheet td.rk-nm{position:sticky;left:36px;z-index:1;background:var(--card-bg);box-shadow:1px 0 0 var(--border);}
+.rk-sheet thead th.rk-no,.rk-sheet thead th.rk-nm{z-index:3;background:#0d8a92;color:#fff;}
+.rk-sheet thead th.rk-nm{position:sticky;left:36px;}
+input.rk-c{display:block;width:56px;height:40px;border:0;border-radius:0;background:transparent;padding:0 4px;text-align:center;font-size:16px;color:var(--text);font-family:inherit;font-variant-numeric:tabular-nums;outline:none;}
+input.rk-cn{width:150px;text-align:left;padding:0 8px;}
+input.rk-c:focus{box-shadow:inset 0 0 0 2px #0ea5a0;background:rgba(14,165,160,.08);}
+.rk-sheet td:not(.rk-o):not(.rk-no){background:#fffbeb;}
+body.dark .rk-sheet td:not(.rk-o):not(.rk-no){background:rgba(250,204,21,.06);}
+.rk-leg{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:.75rem;font-weight:600;}
+.rk-leg span{padding:4px 10px;border-radius:6px;color:var(--text);}
+.rk-leg .k{background:#fef3c7;} body.dark .rk-leg .k{background:rgba(250,204,21,.15);}
+.rk-leg .a{background:rgba(100,116,139,.15);}
+.rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
+.rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
+body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
+.rk-sheet tbody tr:hover td{background-color:rgba(14,165,160,.04);}
+.rk-add{width:100%;margin-top:8px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;}
+.rk-warn{color:#b45309;font-weight:600;} body.dark .rk-warn{color:#fcd34d;}
 </style>
 <link rel="stylesheet" href="/fonts/bgy-font.css?v=2">
 <script src="/kontak.js"></script>
@@ -700,11 +735,10 @@ body.dark .rk-ket-t{color:#6ee7b7;} body.dark .rk-ket-b{color:#fcd34d;}
 <!-- ══ MODE NILAI RAPOR ══ -->
 <div id="wrapRapor" style="display:none;">
   <div class="hint-bar">
-    <svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> <span>Atur Bobot</span> → <span>Pilih Mode</span> → <span>Isi / Upload Nilai</span> → <span>Hitung</span> → <span>Download Excel</span>
+    <svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> <span>Atur Bobot</span> → <span>Pilih Mode</span> → <span>Isi Tabel Nilai</span> → <span>Hasil Langsung Muncul</span> → <span>Download Excel</span>
   </div>
-  <div class="two-col">
+  <div class="two-col rk-two">
     <div class="col-left">
-
       <div class="card">
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg> Identitas &amp; Ketuntasan</div>
         <div class="row-2">
@@ -726,6 +760,8 @@ body.dark .rk-ket-t{color:#6ee7b7;} body.dark .rk-ket-b{color:#fcd34d;}
         <label class="rk-cek"><input type="checkbox" id="rk-normal" checked/> <span>Kalau nilai sebuah komponen kosong (misal siswa tidak ikut ASTS), bagi bobotnya ke komponen lain supaya nilai tidak anjlok.</span></label>
       </div>
 
+    </div>
+    <div class="col-right">
       <div class="card">
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Mode Pengolahan</div>
         <div class="rk-modes" role="radiogroup" aria-label="Mode pengolahan">
@@ -798,43 +834,35 @@ body.dark .rk-ket-t{color:#6ee7b7;} body.dark .rk-ket-b{color:#fcd34d;}
         </details>
       </div>
 
-      <div class="card">
-        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Data Nilai Siswa</div>
-        <div class="form-group">
-          <div class="upload-area" id="rkUploadArea">
-            <input type="file" accept=".xlsx,.xls,.csv" onchange="rkHandleFile(this)" aria-label="Pilih file Excel atau CSV nilai rapor"/>
-            <div class="ui"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></div>
-            <div class="ut" id="rkUploadText">Klik atau seret file ke sini</div>
-            <div class="us">Excel (.xlsx/.xls) atau CSV dengan baris judul<br/>Nama Murid, Nilai 1..12, ASTS, ASAS, S, I, A, Sikap, Keaktifan</div>
-          </div>
-          <button type="button" class="btn-sm btn-excel" style="width:100%;margin-top:8px;" onclick="rkTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Unduh Template Excel Nilai Rapor</button>
-        </div>
-        <div class="divider">atau paste dari Excel</div>
-        <div class="form-group">
-          <label for="rkInput">Paste tabel nilai (termasuk baris judul)</label>
-          <textarea class="ta-siswa" id="rkInput" wrap="off" placeholder="Nama Murid&#9;Nilai 1&#9;Nilai 2&#9;ASTS&#9;ASAS&#9;S&#9;I&#9;A&#9;Sikap&#9;Keaktifan"></textarea>
-          <div class="hint" id="rkJumlah" aria-live="polite" style="font-weight:700;"></div>
-        </div>
-        <div class="btn-row">
-          <button class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Isi Contoh</button>
-          <button class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua</button>
-        </div>
-      </div>
-
-      <button class="btn btn-primary" onclick="rkProses()"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Hitung Nilai Rapor</button>
     </div>
-
-    <div class="col-right">
-      <div class="card">
-        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Hasil Nilai Rapor</div>
-        <div id="rkHasil">
-          <div class="prompt-placeholder">
-            <div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
-            <p>Isi data nilai siswa, lalu klik<br/><b>Hitung Nilai Rapor</b></p>
-          </div>
-        </div>
+  </div>
+  <div class="card rk-sheet-card">
+    <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Tabel Nilai</div>
+    <div class="rk-bar">
+      <div class="upload-area rk-up" id="rkUploadArea">
+        <input type="file" accept=".xlsx,.xls,.csv" onchange="rkHandleFile(this)" aria-label="Upload file Excel atau CSV nilai rapor"/>
+        <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> <span id="rkUploadText">Upload Excel / CSV</span>
       </div>
+      <button type="button" class="btn-sm btn-excel" onclick="rkTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Template</button>
+      <button type="button" class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Contoh</button>
+      <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan</button>
     </div>
+    <div class="rk-bar2">
+      <label for="rk-nh">Kolom nilai harian</label>
+      <select id="rk-nh" onchange="rkRender()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+    </div>
+    <div class="hint" style="margin:0 0 8px;">Ketik langsung seperti di Excel, Enter untuk turun. Bisa juga copy blok nilai dari Excel lalu paste di sel mana pun. Data tersimpan di perangkat ini.</div>
+    <div class="rk-leg"><span class="k">Kuning = isi nilai</span><span class="a">Abu-abu = hitung otomatis</span></div>
+    <div id="rkStats"></div>
+    <div class="rk-wrap" id="rkWrap"></div>
+    <button type="button" class="btn-sm rk-add" onclick="rkTambahBaris(5)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah 5 baris</button>
+    <div id="rkInfo"></div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn-sm btn-csv" onclick="rkExport('csv')"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> CSV</button>
+      <button class="btn-sm btn-excel" onclick="rkExport('xlsx')"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Download Excel</button>
+      <button class="btn-sm btn-copy" onclick="rkExport('copy')"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
+    </div>
+    <div data-bgy-traktir id="rkTraktir"></div>
   </div>
 </div>
 </main>
@@ -1581,7 +1609,7 @@ function rkPilihMode(m){
   rkMode=m;
   document.querySelectorAll('[data-rk-mode]').forEach(c=>{const on=c.dataset.rkMode===m;c.classList.toggle('active',on);c.setAttribute('aria-checked',on);});
   rkEl('rk-katrolbox').classList.toggle('show',m!=='A');
-  rkSimpan();
+  rkSimpan();rkJadwal();
 }
 function rkHadirUI(){const p=rkEl('rk-hadirmode').value==='pertemuan';rkEl('rk-h-pertemuan').style.display=p?'':'none';rkEl('rk-h-poin').style.display=p?'none':'';}
 function rkSetMode(m){
@@ -1593,30 +1621,119 @@ function rkSetMode(m){
   gaEvent('katrol_mode',{mode:m});
 }
 /* Simpan pengaturan (bukan data siswa) di HP/laptop guru supaya tidak diisi ulang. */
-const RK_ID=()=>[...document.querySelectorAll('#wrapRapor input:not([type=file]),#wrapRapor select')].map(e=>e.id).filter(i=>i&&i!=='rkInput');
+const RK_ID=()=>[...document.querySelectorAll('#wrapRapor input:not([type=file]):not(.rk-c),#wrapRapor select')].map(e=>e.id).filter(Boolean);
 function rkSimpan(){try{const o={mode:rkMode};RK_ID().forEach(i=>{const e=rkEl(i);o[i]=e.type==='checkbox'?e.checked:e.value;});localStorage.setItem('bgy_katrol_rapor_v1',JSON.stringify(o));}catch(e){}}
 function rkMuat(){try{const o=JSON.parse(localStorage.getItem('bgy_katrol_rapor_v1')||'null');if(!o)return;RK_ID().forEach(i=>{if(!(i in o))return;const e=rkEl(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i];});if(o.mode)rkPilihMode(o.mode);}catch(e){}}
 
-/* ── Input ── */
-function rkTeksKeBaris(teks){
-  const lines=teks.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim());
-  const contoh=lines.slice(0,5).join('\n');
-  const p=contoh.includes('\t')?'\t':((contoh.match(/;/g)||[]).length>(contoh.match(/,/g)||[]).length?';':',');
-  return lines.map(l=>l.split(p).map(c=>c.trim().replace(/^"(.*)"$/,'$1')));
+/* ── Tabel nilai ala Excel ── */
+let rkData=[];
+const RK_BARIS_AWAL=10;
+const rkKosong=()=>({nama:'',h:[],f:[],asts:'',asas:'',s:'',i:'',a:'',sikap:'',aktif:''});
+function rkKolom(){
+  const c=rkCfg(),nh=+rkEl('rk-nh').value||6,on=k=>!!c.bobot[k];
+  const col=[{f:'nama',t:'Nama Murid',w:'nama'}];
+  for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'NH '+(n+1),g:'Harian'});
+  if(on('formatif'))for(let n=0;n<3;n++)col.push({f:'f'+n,t:'F'+(n+1),g:'Formatif'});
+  if(on('asts'))col.push({f:'asts',t:'ASTS',g:'Semester'});
+  if(on('asas'))col.push({f:'asas',t:'ASAS',g:'Semester'});
+  if(on('hadir'))['s','i','a'].forEach(k=>col.push({f:k,t:k.toUpperCase(),g:'Absen'}));
+  if(on('sikap'))col.push({f:'sikap',t:'Sikap',g:'Afirmasi',dl:'rkDlSikap'});
+  if(on('aktif'))col.push({f:'aktif',t:'Aktif',g:'Afirmasi',dl:'rkDlAktif'});
+  return col;
 }
-function rkUpdateJumlah(){
-  const t=rkEl('rkInput').value,el=rkEl('rkJumlah');
-  if(!t.trim()){el.textContent='';return;}
-  const r=rkBacaTabel(rkTeksKeBaris(t));
-  el.textContent=r.err?r.err:r.siswa.length+' siswa terbaca';
+const RK_OUT=[['rH','Rata NH'],['rHd','Hadir'],['rG','Gabungan'],['rN','Nilai Rapor'],['rR','Rank'],['rK','Ket']];
+function rkGet(r,f){const d=rkData[r];if(f[0]==='h'&&f!=='h')return d.h[+f.slice(1)]??'';if(f[0]==='f'&&f.length<=2)return d.f[+f.slice(1)]??'';return d[f]??'';}
+function rkSet(r,f,v){const d=rkData[r];if(/^h\d+$/.test(f))d.h[+f.slice(1)]=v;else if(/^f\d$/.test(f))d.f[+f.slice(1)]=v;else d[f]=v;}
+function rkRender(){
+  while(rkData.length<RK_BARIS_AWAL)rkData.push(rkKosong());
+  const col=rkKolom();
+  const grup=[];col.slice(1).forEach(c=>{const l=grup[grup.length-1];if(l&&l.g===c.g)l.n++;else grup.push({g:c.g,n:1});});
+  let th1='<tr><th class="rk-no" rowspan="2">No</th><th class="rk-nm" rowspan="2">Nama Murid</th>'+grup.map(g=>`<th colspan="${g.n}" class="rk-g">${g.g}</th>`).join('')+'<th colspan="6" class="rk-g rk-og">Hasil (otomatis)</th></tr>';
+  let th2='<tr>'+col.slice(1).map(c=>`<th>${c.t}</th>`).join('')+RK_OUT.map(o=>`<th class="rk-o">${o[1]}</th>`).join('')+'</tr>';
+  const body=rkData.map((d,r)=>'<tr><td class="rk-no">'+(r+1)+'</td>'+col.map((c,ci)=>`<td class="${ci?'':'rk-nm'}"><input class="rk-c${ci?'':' rk-cn'}" data-r="${r}" data-f="${c.f}" value="${rkEsc(rkGet(r,c.f))}" ${ci?'inputmode="decimal"':''} ${c.dl?`list="${c.dl}"`:''} autocomplete="off" aria-label="${rkEsc(c.t)} baris ${r+1}"/></td>`).join('')+RK_OUT.map(o=>`<td class="rk-o" data-o="${o[0]}" data-r="${r}"></td>`).join('')+'</tr>').join('');
+  rkEl('rkWrap').innerHTML='<table class="rk-sheet"><thead>'+th1+th2+'</thead><tbody>'+body+'</tbody></table><datalist id="rkDlSikap"><option>A</option><option>B</option><option>C</option><option>D</option></datalist><datalist id="rkDlAktif"><option>4</option><option>3</option><option>2</option><option>1</option></datalist>';
+  rkHitungLive();
+}
+function rkTambahBaris(n){for(let k=0;k<n;k++)rkData.push(rkKosong());rkRender();}
+const rkIsi=d=>d.nama.trim()||d.h.some(x=>String(x??'').trim())||d.f.some(x=>String(x??'').trim())||['asts','asas','s','i','a','sikap','aktif'].some(k=>String(d[k]??'').trim());
+function rkKeSiswa(){
+  return rkData.map((d,r)=>({d,r})).filter(x=>rkIsi(x.d)).map(({d,r})=>({r,nama:d.nama.trim()||'(Tanpa nama '+(r+1)+')',harian:d.h.map(rkAngka),formatif:d.f.map(rkAngka),asts:rkAngka(d.asts),asas:rkAngka(d.asas),s:d.s,i:d.i,a:d.a,sikap:d.sikap,aktif:d.aktif,hadir:null}));
+}
+let _rkT=null;
+function rkJadwal(){clearTimeout(_rkT);_rkT=setTimeout(rkHitungLive,120);}
+function rkHitungLive(){
+  const cfg=rkCfg(),siswa=rkKeSiswa();
+  document.querySelectorAll('#rkWrap td.rk-o').forEach(td=>{td.textContent='';td.className='rk-o';});
+  const st=rkEl('rkStats'),inf=rkEl('rkInfo');
+  if(!siswa.length||!Object.keys(cfg.bobot).length){st.innerHTML='';inf.innerHTML='';window._rk=null;rkSimpanData();return;}
+  const out=rkHitung(siswa,cfg),rows=out.rows;
+  rows.forEach((x,i)=>{
+    const r=siswa[i].r,set=(o,v,cls)=>{const td=document.querySelector(`#rkWrap td[data-o="${o}"][data-r="${r}"]`);if(td){td.textContent=v;if(cls)td.classList.add(cls);}};
+    set('rH',rkFmt(x.v.harian));set('rHd',rkFmt(x.v.hadir));set('rG',rkFmt(x.asli));
+    set('rN',x.final===null?'-':rkFmt(x.final),'rk-fin');set('rR',x.rank||'-');
+    if(x.final!==null)set('rK',x.final>=cfg.kktp?'Tuntas':'Perlu Bimbingan',x.final>=cfg.kktp?'rk-ket-t':'rk-ket-b');
+  });
+  const ada=rows.filter(x=>x.final!==null),nilai=ada.map(x=>x.final);
+  const rata=nilai.length?nilai.reduce((a,b)=>a+b,0)/nilai.length:null,rataAsli=ada.length?ada.reduce((a,x)=>a+x.asli,0)/ada.length:null;
+  const tuntas=ada.filter(x=>x.final>=cfg.kktp).length;
+  st.innerHTML='<div class="stats-row">'+
+    '<div class="stat-card"><div class="sv">'+rows.length+'</div><div class="sl">Siswa</div></div>'+
+    '<div class="stat-card bl"><div class="sv">'+rkFmt(rataAsli)+(cfg.mode==='A'?'':'<span style="color:var(--text-light);font-weight:600;"> &rarr; </span><span style="color:#10b981;">'+rkFmt(rata)+'</span>')+'</div><div class="sl">Rata-rata</div></div>'+
+    '<div class="stat-card gr"><div class="sv">'+tuntas+' / '+ada.length+'</div><div class="sl">Tuntas KKTP '+cfg.kktp+'</div></div>'+
+    '<div class="stat-card or"><div class="sv">'+(nilai.length?rkFmt(Math.max(...nilai))+' / '+rkFmt(Math.min(...nilai)):'-')+'</div><div class="sl">Tertinggi / Terendah</div></div></div>';
+  let info='';
+  if(cfg.mode==='C'&&out.amin!==null)info='Mode C: nilai gabungan '+rkFmt(out.amin)+' - '+rkFmt(out.amax)+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+'.';
+  if(cfg.mode==='B'&&out.infoB)info='Mode B: ASTS '+rkFmt(out.infoB.asts[0])+' - '+rkFmt(out.infoB.asts[1])+' dan ASAS '+rkFmt(out.infoB.asas[0])+' - '+rkFmt(out.infoB.asas[1])+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+' sebelum digabung.';
+  if(cfg.mode==='A')info='Mode A: tanpa katrol. Nilai tambah (kehadiran, sikap, keaktifan) mengangkat nilai lewat bobotnya.';
+  const lbl={harian:'Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
+  const kosong=Object.keys(cfg.bobot).filter(k=>rows.every(x=>x.v[k]===null||x.v[k]===undefined));
+  inf.innerHTML='<p class="rk-note">'+rkEsc(info)+'</p>'+(kosong.length?'<p class="rk-note rk-warn">Kolom '+rkEsc(kosong.map(k=>lbl[k]).join(', '))+' belum diisi, jadi belum ikut dihitung.</p>':'');
+  const modeLbl={A:'Tanpa katrol',B:'Katrol ASTS & ASAS',C:'Katrol nilai akhir'}[cfg.mode];
+  const judul=[rkEl('rk-mapel').value.trim(),rkEl('rk-kelas').value.trim()&&'Kelas '+rkEl('rk-kelas').value.trim(),rkEl('rk-smt').value.trim()].filter(Boolean).join(' | ');
+  window._rk={rows,cfg,pakai:RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k])=>k),lbl:{harian:'Rata NH',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Hadir',sikap:'Sikap',aktif:'Aktif'},judul,modeLbl,info};
+  if(!rkHitungLive._t){rkHitungLive._t=1;window.bgyTraktirIsi&&bgyTraktirIsi();}
+  rkSimpanData();
+}
+/* Data nilai disimpan hanya di perangkat ini supaya tidak hilang kalau halaman tertutup. */
+function rkSimpanData(){try{localStorage.setItem('bgy_katrol_rapor_data',JSON.stringify(rkData.filter(rkIsi)));}catch(e){}}
+function rkMuatData(){try{const d=JSON.parse(localStorage.getItem('bgy_katrol_rapor_data')||'[]');if(Array.isArray(d))rkData=d.map(x=>Object.assign(rkKosong(),x));}catch(e){}}
+function rkPindah(inp,dr,dc){
+  const td=inp.closest('td'),tr=td.parentElement,ci=[...tr.children].indexOf(td),rows=[...tr.parentElement.children],ri=rows.indexOf(tr)+dr;
+  if(ri>=rows.length&&dr>0){rkTambahBaris(1);const n=document.querySelectorAll('#rkWrap tbody tr')[ri];n&&n.children[ci].querySelector('input')?.focus();return;}
+  const t=rows[ri]&&rows[ri].children[ci+dc];const i=t&&t.querySelector('input');if(i){i.focus();i.select();}
+}
+function rkPasteBlok(inp,teks){
+  const m=rkTeksKeBaris(teks);
+  if(!m.length)return;
+  if(m.some(r=>r.some(c=>/^nama/i.test(String(c).trim())))){rkMuatBaris(m,'Paste');return;}
+  const col=rkKolom().map(c=>c.f),r0=+inp.dataset.r,c0=col.indexOf(inp.dataset.f);
+  while(rkData.length<r0+m.length)rkData.push(rkKosong());
+  m.forEach((row,dr)=>row.forEach((v,dc)=>{const f=col[c0+dc];if(f)rkSet(r0+dr,f,String(v).trim());}));
+  rkRender();showToast(m.length+' baris ditempel.');
+}
+function rkMuatBaris(rows,nama){
+  const r=rkBacaTabel(rows);
+  if(r.err||!r.siswa.length){showToast(r.err||'Tidak ada data siswa terbaca.');return false;}
+  const s=v=>v===null||v===undefined?'':String(v);
+  rkData=r.siswa.map(x=>({nama:x.nama,h:x.harian.map(s),f:x.formatif.map(s),asts:s(x.asts),asas:s(x.asas),s:s(x.s),i:s(x.i),a:s(x.a),sikap:s(x.sikap),aktif:s(x.aktif)}));
+  const nh=Math.max(1,...r.siswa.map(x=>x.harian.length));rkEl('rk-nh').value=String(Math.min(12,Math.max(nh,1)));
+  // komponen yang ada isinya di file otomatis dicentang
+  const ada=k=>r.siswa.some(x=>k==='hadir'?[x.s,x.i,x.a].some(v=>v!==null&&String(v).trim()!==''):k==='harian'?x.harian.some(v=>v!==null):k==='formatif'?x.formatif.some(v=>v!==null):x[k]!==null&&String(x[k]??'').trim()!=='');
+  RK_KOMP.forEach(([k])=>{if(ada(k)&&!rkEl('rk-'+k+'-on').checked){rkEl('rk-'+k+'-on').checked=true;if(!(rkNum('rk-'+k+'-w',0)>0))rkEl('rk-'+k+'-w').value=10;}});
+  rkTotalUI();rkSimpan();rkRender();
+  showToast(r.siswa.length+' siswa dimuat dari '+nama+'.');
+  return true;
 }
 function rkSelesaiImport(input,nama,rows){
   input.value='';
-  const r=rkBacaTabel(rows);
-  if(r.err||!r.siswa.length){rkEl('rkUploadArea').classList.remove('has-file');rkEl('rkUploadText').textContent='Tidak ada data terbaca';showToast(r.err||'Tidak ada data siswa terbaca.');return;}
-  rkEl('rkInput').value=rows.map(x=>(x||[]).map(c=>String(c==null?'':c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');
-  rkEl('rkUploadArea').classList.add('has-file');rkEl('rkUploadText').textContent=nama+' ('+r.siswa.length+' siswa)';
-  rkUpdateJumlah();showToast(r.siswa.length+' siswa berhasil diimport!');
+  if(rkMuatBaris(rows,nama)){rkEl('rkUploadArea').classList.add('has-file');rkEl('rkUploadText').textContent=nama;}
+  else{rkEl('rkUploadArea').classList.remove('has-file');rkEl('rkUploadText').textContent='Upload Excel / CSV';}
+}
+function rkTeksKeBaris(teks){
+  const lines=teks.replace(/^﻿/,'').split(/\r?\n/);while(lines.length&&!lines[lines.length-1].trim())lines.pop();
+  const contoh=lines.slice(0,5).join('\n');
+  const p=contoh.includes('\t')?'\t':((contoh.match(/;/g)||[]).length>(contoh.match(/,/g)||[]).length?';':',');
+  return lines.map(l=>l.split(p).map(c=>c.trim().replace(/^"(.*)"$/,'$1')));
 }
 function rkHandleFile(input){
   const f=input.files[0];if(!f)return;const rd=new FileReader();
@@ -1626,7 +1743,7 @@ function rkHandleFile(input){
     rd.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array'});
       const nm=wb.SheetNames.find(n=>/nilai/i.test(n))||wb.SheetNames[0];
       rkSelesaiImport(input,f.name,XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:''}));}
-      catch(err){input.value='';rkEl('rkUploadText').textContent='Gagal membaca. Coba CSV.';showToast('Gagal baca file.');}};
+      catch(err){input.value='';showToast('Gagal baca file. Coba simpan sebagai CSV.');}};
     rd.readAsArrayBuffer(f);
   }
 }
@@ -1648,79 +1765,18 @@ function rkTemplate(){
   XLSX.writeFile(wb,'template_nilai_rapor.xlsx');showToast('Template diunduh. Isi nilai, lalu unggah lagi.');gaEvent('katrol_rapor_template',{});
 }
 function rkContoh(){
-  const nama=['Andi Firmansyah','Budi Santoso','Citra Dewi','Dian Pratiwi','Eko Wahyudi','Fitri Amalia','Galih Nugroho','Hana Puspita','Ilham Saputra','Joko Prabowo'];
-  const baris=[['Nama Murid','Nilai 1','Nilai 2','Nilai 3','Nilai 4','ASTS','ASAS','S','I','A','Sikap','Keaktifan'],
-    ['Andi Firmansyah',70,65,72,'',55,60,1,0,0,'B',3],['Budi Santoso',80,78,85,82,70,73,0,0,1,'A',4],['Citra Dewi',90,88,92,95,85,88,0,0,0,'A',4],
-    ['Dian Pratiwi',60,55,'',58,48,52,2,1,0,'C',2],['Eko Wahyudi',75,72,78,74,'',68,0,1,0,'B',3],['Fitri Amalia',95,92,96,94,90,93,0,0,0,'A',4],
-    ['Galih Nugroho',55,50,58,52,45,50,3,0,2,'C',2],['Hana Puspita',82,80,84,'',75,78,1,0,0,'B',3],['Ilham Saputra',68,70,65,66,60,62,0,2,0,'B',2],['Joko Prabowo',88,85,90,87,80,84,0,0,0,'A',3]];
-  rkEl('rkInput').value=baris.map(r=>r.join('\t')).join('\n');rkUpdateJumlah();showToast('Data contoh berhasil diisi!');
+  const b=[['Nama Murid','Nilai 1','Nilai 2','Nilai 3','Nilai 4','ASTS','ASAS','S','I','A','Sikap','Keaktifan'],
+    ['Andi Firmansyah',70,65,72,'',55,60,1,'','','B',3],['Budi Santoso',80,78,85,82,70,73,'','',1,'A',4],['Citra Dewi',90,88,92,95,85,88,'','','','A',4],
+    ['Dian Pratiwi',60,55,'',58,48,52,2,1,'','C',2],['Eko Wahyudi',75,72,78,74,'',68,'',1,'','B',3],['Fitri Amalia',95,92,96,94,90,93,'','','','A',4],
+    ['Galih Nugroho',55,50,58,52,45,50,3,'',2,'C',2],['Hana Puspita',82,80,84,'',75,78,1,'','','B',3],['Ilham Saputra',68,70,65,66,60,62,'',2,'','B',2],['Joko Prabowo',88,85,90,87,80,84,'','','','A',3]];
+  rkMuatBaris(b,'contoh');
 }
 function rkHapus(){
-  rkEl('rkInput').value='';rkEl('rkUploadArea').classList.remove('has-file');rkEl('rkUploadText').textContent='Klik atau seret file ke sini';
-  rkEl('rkHasil').innerHTML='<div class="prompt-placeholder"><div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><p>Isi data nilai siswa, lalu klik<br/><b>Hitung Nilai Rapor</b></p></div>';
-  window._rk=null;rkUpdateJumlah();showToast('Data berhasil dihapus.');
-}
-
-/* ── Proses & tampilan hasil ── */
-function rkProses(){
-  const t=rkEl('rkInput').value;
-  if(!t.trim()){showToast('Data siswa belum diisi!');return;}
-  const r=rkBacaTabel(rkTeksKeBaris(t));
-  if(r.err){showToast(r.err);return;}
-  if(!r.siswa.length){showToast('Tidak ada data siswa terbaca.');return;}
-  const cfg=rkCfg();
-  if(!Object.keys(cfg.bobot).length){showToast('Centang minimal satu komponen dan isi bobotnya.');return;}
-  const tot=Object.values(cfg.bobot).reduce((a,b)=>a+b,0);
-  if(Math.abs(tot-100)>0.001&&!cfg.normal&&!confirm('Total bobot '+tot+'%, bukan 100%. Nilai akan lebih kecil/besar dari seharusnya. Tetap lanjut?'))return;
-  if(cfg.mode!=='A'&&cfg.hmin===cfg.hmax&&!confirm('Target terendah dan tertinggi sama ('+cfg.hmin+'), semua nilai akan sama. Tetap lanjut?'))return;
-  const out=rkHitung(r.siswa,cfg);
-  const kosongKomp=Object.keys(cfg.bobot).filter(k=>out.rows.every(x=>x.v[k]===null||x.v[k]===undefined));
-  const rows=out.rows,ada=rows.filter(x=>x.final!==null);
-  const nilai=ada.map(x=>x.final),rata=nilai.length?nilai.reduce((a,b)=>a+b,0)/nilai.length:null;
-  const rataAsli=ada.length?ada.reduce((a,x)=>a+x.asli,0)/ada.length:null;
-  const tuntas=ada.filter(x=>x.final>=cfg.kktp).length;
-  const judul=[rkEl('rk-mapel').value.trim(),rkEl('rk-kelas').value.trim()&&'Kelas '+rkEl('rk-kelas').value.trim(),rkEl('rk-smt').value.trim()].filter(Boolean).join(' | ');
-  const modeLbl={A:'Tanpa katrol',B:'Katrol ASTS & ASAS',C:'Katrol nilai akhir'}[cfg.mode];
-  const pakai=RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k])=>k);
-  const lbl={harian:'Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Hadir',sikap:'Sikap',aktif:'Aktif'};
-  const cell=(x,k)=>x.v[k]===null||x.v[k]===undefined?'-':rkFmt(x.v[k]);
-  const head='<tr><th>No</th><th>Nama Murid</th>'+pakai.map(k=>'<th>'+lbl[k]+'</th>').join('')+'<th>Gabungan</th><th>Nilai Rapor</th><th>Rank</th><th>Ket</th></tr>';
-  const body=rows.map((x,i)=>{
-    const ket=x.final===null?'-':(x.final>=cfg.kktp?'<span class="rk-ket-t">Tuntas</span>':'<span class="rk-ket-b">Perlu Bimbingan</span>');
-    return '<tr><td style="color:var(--text-light);font-size:.75rem;">'+(i+1)+'</td><td style="font-weight:600;">'+rkEsc(x.nama)+'</td>'+pakai.map(k=>'<td>'+cell(x,k)+'</td>').join('')+'<td>'+rkFmt(x.asli)+'</td><td class="rk-fin">'+(x.final===null?'-':rkFmt(x.final))+'</td><td>'+(x.rank||'-')+'</td><td>'+ket+'</td></tr>';
-  }).join('');
-  let info='';
-  if(cfg.mode==='C'&&out.amin!==null)info='Rentang asli '+rkFmt(out.amin)+' - '+rkFmt(out.amax)+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+'.';
-  if(cfg.mode==='B'&&out.infoB)info='ASTS '+rkFmt(out.infoB.asts[0])+' - '+rkFmt(out.infoB.asts[1])+' dan ASAS '+rkFmt(out.infoB.asas[0])+' - '+rkFmt(out.infoB.asas[1])+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+'.';
-  const peringatan=[];
-  if(kosongKomp.length)peringatan.push('Komponen '+kosongKomp.map(k=>lbl[k]).join(', ')+' kosong untuk semua siswa, jadi tidak ikut dihitung. Cek kolom di file Anda.');
-  const tanpaNilai=rows.length-ada.length;if(tanpaNilai)peringatan.push(tanpaNilai+' siswa tidak punya satu pun nilai, jadi tanpa nilai rapor.');
-  if(cfg.mode==='A')peringatan.push('Mode A tidak mengkatrol. Nilai tambah (kehadiran, sikap, keaktifan) ikut mengangkat nilai lewat bobotnya.');
-  rkEl('rkHasil').innerHTML=
-    '<div class="info-pill">'+rkEsc((judul?judul+' | ':'')+'KKTP '+cfg.kktp+' | '+modeLbl)+'</div>'+
-    '<div class="stats-row">'+
-      '<div class="stat-card"><div class="sv">'+rows.length+'</div><div class="sl">Total Siswa</div></div>'+
-      '<div class="stat-card bl"><div class="sv">'+rkFmt(rataAsli)+'<span style="color:var(--text-light);font-weight:600;"> &rarr; </span><span style="color:#10b981;">'+rkFmt(rata)+'</span></div><div class="sl">Rata-rata</div></div>'+
-      '<div class="stat-card gr"><div class="sv">'+tuntas+' / '+ada.length+'</div><div class="sl">Tuntas KKTP</div></div>'+
-      '<div class="stat-card or"><div class="sv">'+(nilai.length?rkFmt(Math.max(...nilai))+' / '+rkFmt(Math.min(...nilai)):'-')+'</div><div class="sl">Tertinggi / Terendah</div></div>'+
-    '</div>'+
-    (info?'<div class="hint" style="margin:0 0 8px;font-weight:600;">'+rkEsc(info)+'</div>':'')+
-    '<div class="tbl-wrap"><table class="rk-tbl"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
-    '<div class="btn-row" style="margin-top:12px;">'+
-      '<button class="btn-sm btn-csv" onclick="rkExport(\'csv\')"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> CSV</button>'+
-      '<button class="btn-sm btn-excel" onclick="rkExport(\'xlsx\')"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Excel</button>'+
-      '<button class="btn-sm btn-copy" onclick="rkExport(\'copy\')"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>'+
-    '</div>'+
-    peringatan.map(p=>'<p class="rk-note">'+rkEsc(p)+'</p>').join('')+
-    '<div data-bgy-traktir></div>';
-  window.bgyTraktirIsi&&bgyTraktirIsi();
-  window._rk={rows,cfg,pakai,lbl,judul,modeLbl,info};
-  gaEvent('katrol_rapor_selesai',{mode:cfg.mode,jumlah_siswa:rows.length,komponen:pakai.length,tuntas:tuntas});
-  if(window.innerWidth<961)setTimeout(()=>document.querySelector('#wrapRapor .col-right').scrollIntoView({behavior:'smooth',block:'start'}),150);
-  showToast('Nilai rapor selesai dihitung');
+  if(rkData.some(rkIsi)&&!confirm('Kosongkan semua nilai di tabel?'))return;
+  rkData=[];rkEl('rkUploadArea').classList.remove('has-file');rkEl('rkUploadText').textContent='Upload Excel / CSV';rkRender();showToast('Tabel dikosongkan.');
 }
 function rkTabel(){
-  const {rows,cfg,pakai,lbl}=window._rk;
+  const {rows,cfg,pakai,lbl}=window._rk;gaEvent('katrol_rapor_export',{mode:cfg.mode,jumlah_siswa:rows.length});
   const h=['No','Nama Murid',...pakai.map(k=>lbl[k]),...(cfg.mode==='B'?['ASTS Asli','ASAS Asli']:[]),'Nilai Gabungan (sebelum katrol)','Nilai Rapor','Peringkat','Keterangan'];
   const v=x=>x===null||x===undefined?'':Math.round(x*10)/10;
   const d=rows.map((x,i)=>[i+1,x.nama,...pakai.map(k=>v(x.v[k])),...(cfg.mode==='B'?[v(x.mentah.asts),v(x.mentah.asas)]:[]),v(x.asli),x.final===null?'':x.final,x.rank||'',x.final===null?'':(x.final>=cfg.kktp?'Tuntas':'Perlu Bimbingan')]);
@@ -1749,10 +1805,18 @@ function rkExport(jenis){
   window.bgyAskReview&&bgyAskReview({delay:2500});
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  rkBuatBobot();rkMuat();rkHadirUI();rkTotalUI();rkUpdateJumlah();
+  rkBuatBobot();rkMuat();rkHadirUI();rkTotalUI();rkMuatData();rkRender();
   const w=rkEl('wrapRapor');
-  w.addEventListener('input',e=>{if(e.target.id==='rkInput')rkUpdateJumlah();else{rkTotalUI();rkSimpan();}});
-  w.addEventListener('change',e=>{if(e.target.id!=='rkInput'){rkTotalUI();rkSimpan();}});
+  w.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('rk-c')){rkSet(+t.dataset.r,t.dataset.f,t.value);rkJadwal();return;}
+    rkTotalUI();rkSimpan();rkJadwal();});
+  w.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('rk-c'))return;
+    rkTotalUI();rkSimpan();if(/^rk-\w+-on$/.test(t.id))rkRender();else rkJadwal();});
+  rkEl('rkWrap').addEventListener('keydown',e=>{const t=e.target;if(!t.classList.contains('rk-c'))return;
+    if(e.key==='Enter'){e.preventDefault();rkPindah(t,e.shiftKey?-1:1,0);}
+    else if(e.key==='ArrowDown'){e.preventDefault();rkPindah(t,1,0);}else if(e.key==='ArrowUp'){e.preventDefault();rkPindah(t,-1,0);}});
+  rkEl('rkWrap').addEventListener('paste',e=>{const t=e.target;if(!t.classList.contains('rk-c'))return;
+    const teks=(e.clipboardData||window.clipboardData).getData('text');if(/[\t\n]/.test(teks.trim())){e.preventDefault();rkPasteBlok(t,teks);}});
+  rkEl('rkWrap').addEventListener('focusin',e=>{if(e.target.classList.contains('rk-c'))e.target.select();});
   let m='cepat';try{m=localStorage.getItem('bgy_katrol_mode')||'cepat';}catch(e){}
   if(m==='rapor')rkSetMode('rapor');
 });
