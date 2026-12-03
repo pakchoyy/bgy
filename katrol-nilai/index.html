@@ -624,17 +624,19 @@ body.dark #toast{background:#f1f5f9;color:#1e293b;}
         <div class="form-group">
           <label>Upload File Excel / CSV</label>
           <div class="upload-area" id="uploadArea">
-            <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFile(this)"/>
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFile(this)" aria-label="Pilih file Excel atau CSV"/>
             <div class="ui"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></div>
             <div class="ut" id="uploadText">Klik atau seret file ke sini</div>
-            <div class="us">Excel (.xlsx/.xls) atau CSV<br/>Kolom A: Nama | Kolom B: Nilai</div>
+            <div class="us">Excel (.xlsx/.xls) atau CSV<br/>Cukup ada kolom Nama dan Nilai (kolom No boleh ada)</div>
           </div>
+          <button type="button" class="btn-sm btn-excel" style="width:100%;margin-top:8px;" onclick="unduhTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Unduh Template Excel</button>
         </div>
         <div class="divider">atau input manual</div>
         <div class="form-group">
           <label>Ketik / Paste Nilai Siswa</label>
           <textarea class="ta-siswa" id="inputSiswa" placeholder="Format: Nama, Nilai&#10;Budi Santoso, 70&#10;Siti Rahma, 85&#10;Andi Putra, 60"></textarea>
           <div class="hint">Satu baris = satu siswa. Pisah koma atau tab. Bisa paste langsung dari Excel.</div>
+          <div class="hint" id="jmlTerbaca" aria-live="polite" style="font-weight:700;"></div>
         </div>
         <div class="btn-row">
           <button class="btn-sm" onclick="contohData()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Isi Contoh</button>
@@ -652,7 +654,7 @@ body.dark #toast{background:#f1f5f9;color:#1e293b;}
         <div id="panelHasil">
           <div class="prompt-placeholder">
             <div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
-            <p>Isi form di kiri lalu klik<br/><b>Katrol Nilai Sekarang</b></p>
+            <p>Isi data nilai siswa, lalu klik<br/><b>Katrol Nilai Sekarang</b></p>
           </div>
         </div>
       </div>
@@ -805,16 +807,56 @@ function pilihMetode(m, el){
 /* ═══════════════════════
    FILE UPLOAD
 ═══════════════════════ */
+// Ubah baris tabel (Excel/CSV) jadi "Nama<TAB>Nilai". Kolom dicari dari judul (Nama, Nilai/Skor);
+// tanpa judul: nama = sel teks pertama, nilai = sel angka terakhir. Jadi format "No | Nama | Nilai" juga terbaca.
+function angkaSel(v){
+  if(typeof v==='number')return isFinite(v)?v:NaN;
+  const s=String(v==null?'':v).trim().replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;
+}
+function barisKeTeks(rows){
+  rows=rows.map(r=>(r||[]).map(c=>c==null?'':c));
+  let iNama=-1,iNilai=-1,mulai=0;
+  for(let k=0;k<Math.min(rows.length,10);k++){
+    const low=rows[k].map(c=>String(c).trim().toLowerCase());
+    const n=low.findIndex(c=>/^nama/.test(c)),v=low.findIndex(c=>/^(nilai|skor|score)/.test(c));
+    if(n>=0&&v>=0){iNama=n;iNilai=v;mulai=k+1;break;}
+  }
+  const out=[];
+  for(const r of rows.slice(mulai)){
+    let nama,nilai;
+    if(iNama>=0){nama=String(r[iNama]).trim();nilai=angkaSel(r[iNilai]);}
+    else{
+      nama=(r.find(c=>String(c).trim()&&isNaN(angkaSel(c)))||'').toString().trim();
+      const angka=r.map(angkaSel).filter(x=>!isNaN(x));nilai=angka.length?angka[angka.length-1]:NaN;
+    }
+    if(nama&&!isNaN(nilai))out.push(nama.replace(/[\t\r\n]+/g,' ')+'\t'+nilai);
+  }
+  return out;
+}
+function selesaiImport(input,nama,baris){
+  const area=document.getElementById('uploadArea'),txt=document.getElementById('uploadText');
+  input.value='';// supaya file yang sama bisa diunggah ulang
+  if(!baris.length){
+    area.classList.remove('has-file');txt.textContent='Tidak ada data terbaca';
+    showToast('Tidak ada data terbaca. Pastikan ada kolom Nama dan Nilai.');return;
+  }
+  document.getElementById('inputSiswa').value=baris.join('\n');
+  area.classList.add('has-file');txt.textContent=nama+' ('+baris.length+' siswa)';
+  updateJumlah();showToast(baris.length+' siswa berhasil diimport!');
+}
 function handleFile(input){
   const file = input.files[0]; if(!file) return;
-  const area = document.getElementById('uploadArea'), txt = document.getElementById('uploadText');
   const reader = new FileReader();
   if(file.name.toLowerCase().endsWith('.csv')){
     reader.onload = e => {
-      const rows = e.target.result.split('\n').filter(r=>r.trim());
-      document.getElementById('inputSiswa').value = rows.map(r=>r.split(',').slice(0,2).join(',')).join('\n');
-      area.classList.add('has-file'); txt.textContent = file.name;
-      showToast('File CSV berhasil diimport!');
+      const teks=String(e.target.result).replace(/^﻿/,'');
+      const lines=teks.split(/\r?\n/).filter(l=>l.trim());
+      // Excel berbahasa Indonesia menyimpan CSV dengan titik koma
+      const contoh=lines.slice(0,5).join('\n');
+      const pemisah=(contoh.match(/;/g)||[]).length>(contoh.match(/,/g)||[]).length?';':(contoh.includes('\t')?'\t':',');
+      const rows=lines.map(l=>l.split(pemisah).map(c=>c.trim().replace(/^"(.*)"$/,'$1')));
+      selesaiImport(input,file.name,barisKeTeks(rows));
     };
     reader.readAsText(file);
   } else {
@@ -822,25 +864,47 @@ function handleFile(input){
       try{
         const wb = XLSX.read(e.target.result, {type:'array'});
         const ws = wb.Sheets[wb.SheetNames[0]];
-        const data = XLSX.utils.sheet_to_json(ws, {header:1});
-        const lines = data.filter(r=>r.length>=2&&r[0]&&!isNaN(parseFloat(r[1]))).map(r=>r[0]+','+r[1]).join('\n');
-        document.getElementById('inputSiswa').value = lines;
-        area.classList.add('has-file'); txt.textContent = file.name+' ('+data.length+' baris)';
-        showToast('File Excel berhasil diimport!');
-      } catch(err){ txt.textContent='Gagal membaca. Coba CSV.'; showToast('Gagal baca file.'); }
+        selesaiImport(input,file.name,barisKeTeks(XLSX.utils.sheet_to_json(ws, {header:1, defval:''})));
+      } catch(err){ input.value='';document.getElementById('uploadText').textContent='Gagal membaca. Coba CSV.'; showToast('Gagal baca file.'); }
     };
     reader.readAsArrayBuffer(file);
   }
 }
+function unduhTemplate(){
+  if(typeof XLSX==='undefined'){showToast('Library belum siap, coba lagi.');return;}
+  const data=[['No','Nama Siswa','Nilai']];
+  for(let n=1;n<=40;n++)data.push([n,'','']);
+  const ws=XLSX.utils.aoa_to_sheet(data);ws['!cols']=[{wch:5},{wch:30},{wch:10}];
+  const petunjuk=XLSX.utils.aoa_to_sheet([
+    ['Cara pakai template Katrol Nilai'],[''],
+    ['1. Isi nama siswa di kolom "Nama Siswa" dan nilainya di kolom "Nilai" (sheet Nilai Siswa).'],
+    ['2. Baris yang tidak dipakai biarkan kosong.'],
+    ['3. Simpan, lalu unggah file ini di Katrol Nilai: bantuguruyuk.web.id/katrol-nilai'],
+    ['Nilai boleh desimal, misalnya 72,5.']]);
+  petunjuk['!cols']=[{wch:90}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Nilai Siswa');XLSX.utils.book_append_sheet(wb,petunjuk,'Petunjuk');
+  XLSX.writeFile(wb,'template_katrol_nilai.xlsx');
+  showToast('Template diunduh. Isi nama & nilai, lalu unggah lagi.');
+  gaEvent('katrol_template_download',{});
+}
+function updateJumlah(){
+  const el=document.getElementById('jmlTerbaca');if(!el)return;
+  const raw=document.getElementById('inputSiswa').value;
+  const n=raw.trim()?parseSiswa(raw).length:0;
+  el.textContent=n?n+' siswa terbaca':'';
+}
+document.addEventListener('DOMContentLoaded',()=>{const ta=document.getElementById('inputSiswa');if(ta)ta.addEventListener('input',updateJumlah);});
 
 /* ═══════════════════════
    PARSE
 ═══════════════════════ */
 function parseSiswa(raw){
   return raw.trim().split('\n').filter(b=>b.trim()).map(b=>{
-    const p = b.split(/[,\t]/);
+    const p = b.split(b.includes('\t')?'\t':(b.includes(';')?';':',')).map(x=>x.trim()).filter(x=>x!=='');
     if(p.length < 2) return null;
-    const nama = p[0].trim(), nilai = parseFloat(p[p.length-1].trim());
+    const nilai = angkaSel(p[p.length-1]);
+    // Kolom angka di depan (mis. No urut) bukan bagian nama; sisa teks digabung (nama boleh berisi koma).
+    const nama = p.slice(0,-1).filter(x=>isNaN(angkaSel(x))).join(', ');
     if(!nama || isNaN(nilai)) return null;
     return {nama, nilai};
   }).filter(Boolean);
@@ -987,9 +1051,9 @@ function prosesKatrol(){
         rata_katrol: rataKatrol,
       });
 
-      // Pastikan overlay tampil minimal 4 detik
+      // Animasi proses cukup sebentar supaya terasa, tanpa membuat guru menunggu
       const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, 4000 - elapsed);
+      const remaining = Math.max(0, 1200 - elapsed);
       setTimeout(() => {
         hideProsesOverlay();
         // Di mobile: scroll ke hasil
@@ -1051,6 +1115,7 @@ function contohData(){
     onMapelChange();
   }, 50);
   document.getElementById('inputSiswa').value = 'Andi Firmansyah,68\nBudi Santoso,72\nCitra Dewi,80\nDian Pratiwi,55\nEko Wahyudi,74\nFitri Amalia,90\nGalih Nugroho,48\nHana Puspita,77\nIlham Saputra,63\nJoko Prabowo,85\nKartika Sari,58\nLina Marlina,70';
+  updateJumlah();
   showToast('Data contoh berhasil diisi!');
 }
 function clearAll(){
@@ -1062,8 +1127,9 @@ function clearAll(){
   document.getElementById('mapelCustom').style.display='none';
   document.getElementById('uploadArea').classList.remove('has-file');
   document.getElementById('uploadText').textContent = 'Klik atau seret file ke sini';
-  document.getElementById('panelHasil').innerHTML = '<div class="prompt-placeholder"><div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><p>Isi form di kiri lalu klik<br/><b>Katrol Nilai Sekarang</b></p></div>';
+  document.getElementById('panelHasil').innerHTML = '<div class="prompt-placeholder"><div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><p>Isi data nilai siswa, lalu klik<br/><b>Katrol Nilai Sekarang</b></p></div>';
   window._hasil = null;
+  updateJumlah();
   showToast('Data berhasil dihapus.');
 }
 
