@@ -516,6 +516,21 @@ body.dark .rk-saved{color:#34d399;}
 .rk-saved .ic{width:14px;height:14px;}
 .rk-savebt{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .rk-savebt .btn-sm{font-size:.8125rem;color:var(--text);font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;}
+.rk-chip-add{border-style:dashed;color:var(--blue);display:inline-flex;align-items:center;gap:4px;}
+.rk-chip-add .ic{width:14px;height:14px;}
+.rk-mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.rk-mtop .card-title{margin:0;border:0;padding:0;}
+.rk-more{position:relative;}
+.rk-more summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:4px;font-size:.8125rem;font-weight:700;color:var(--blue);padding:0 4px;}
+.rk-more summary::-webkit-details-marker{display:none;}
+.rk-more .rk-chev{width:16px;height:16px;}
+.rk-more[open] .rk-chev{transform:rotate(-90deg);}
+.rk-moreb{display:flex;flex-wrap:wrap;gap:6px;width:100%;padding:6px 0;}
+.rk-more[open]{flex-basis:100%;}
+.rk-moreb .btn-sm{min-height:40px;}
+.rk-tools{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:4px 12px;}
+.rk-demo{margin-top:10px;min-height:44px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px dashed var(--blue);background:var(--card-bg);color:var(--blue);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer;}
+.rk-demo .ic{width:18px;height:18px;}
 .rk-rs{font-weight:700;font-variant-numeric:tabular-nums;}
 .rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
 .rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
@@ -659,7 +674,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.15.1</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.16.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -813,37 +828,39 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     <div id="rkView-nilai">
     <div class="rk-mapelbar">
       <div class="rk-chips" id="rkChips" role="group" aria-label="Pilih mapel"></div>
-      <div class="rk-mapelact">
-        <button type="button" class="btn-sm" onclick="rkTambahMapel()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Mapel</button>
-        <button type="button" class="btn-sm" onclick="rkMapelSD()">Isi 9 mapel SD</button>
-        <button type="button" class="btn-sm" onclick="rkUbahMapel()">Ubah nama</button>
-        <button type="button" class="btn-sm r" onclick="rkHapusMapel()">Hapus mapel</button>
-      </div>
     </div>
-    <div class="card-title rk-mjudul"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Nilai <span id="rkMapelJudul"></span></div>
-    <div class="rk-bar">
-      <div class="upload-area rk-up" id="rkUploadArea">
-        <input type="file" accept=".xlsx,.xls,.csv" onchange="rkHandleFile(this)" aria-label="Upload file Excel atau CSV nilai rapor"/>
-        <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> <span id="rkUploadText">Upload Excel / CSV</span>
-      </div>
-      <button type="button" class="btn-sm btn-excel" onclick="rkTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Template</button>
-      <button type="button" class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Contoh</button>
-      <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan</button>
+    <div class="rk-mtop">
+      <div class="card-title rk-mjudul"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Nilai <span id="rkMapelJudul"></span></div>
+      <details class="rk-more"><summary aria-label="Atur mapel">Atur mapel <svg class="ic rk-chev" aria-hidden="true"><use href="#i-next"/></svg></summary>
+        <div class="rk-moreb">
+          <button type="button" class="btn-sm" onclick="rkMapelSD()">Isi 9 mapel SD</button>
+          <button type="button" class="btn-sm" onclick="rkUbahMapel()">Ubah nama mapel</button>
+          <button type="button" class="btn-sm r" onclick="rkHapusMapel()">Hapus mapel ini</button>
+        </div>
+      </details>
     </div>
-    <div class="rk-bar2">
-      <label for="rk-nh">Kolom nilai harian</label>
-      <select id="rk-nh" onchange="rkRender()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
-    </div>
-    <div class="hint" style="margin:0 0 8px;">Ketik langsung seperti di Excel, Enter untuk turun. Bisa juga copy blok nilai dari Excel lalu paste di sel mana pun. Kolom abu-abu terisi otomatis.</div>
+    <div class="hint" style="margin:0 0 8px;">Ketik nama dan nilai di kotak kuning. Enter untuk turun. Kotak abu-abu terisi sendiri.</div>
     <div id="rkStats"></div>
     <div class="rk-wrap" id="rkWrap"></div>
     <button type="button" class="btn-sm rk-add" onclick="rkTambahBaris(5)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah 5 baris</button>
     <div id="rkInfo"></div>
-    <div class="btn-row" style="margin-top:12px;">
-      <button class="btn-sm btn-csv" onclick="rkExport('csv')"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> CSV</button>
-      <button class="btn-sm btn-excel" onclick="rkExport('xlsx')"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Download Excel</button>
-      <button class="btn-sm btn-copy" onclick="rkExport('copy')"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
-    </div>
+    <details class="rk-adv rk-tools">
+      <summary><svg class="ic rk-adv-ic" aria-hidden="true"><use href="#i-upload"/></svg><span class="rk-adv-t"><b>Isi dari Excel &amp; alat lain</b><small>Upload file, unduh template, isi contoh, atur jumlah kolom nilai harian.</small></span><svg class="ic rk-chev" aria-hidden="true"><use href="#i-next"/></svg></summary>
+      <div class="rk-bar" style="margin-top:10px;">
+        <div class="upload-area rk-up" id="rkUploadArea">
+          <input type="file" accept=".xlsx,.xls,.csv" onchange="rkHandleFile(this)" aria-label="Upload file Excel atau CSV nilai rapor"/>
+          <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> <span id="rkUploadText">Upload Excel / CSV</span>
+        </div>
+        <button type="button" class="btn-sm btn-excel" onclick="rkTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Template</button>
+        <button type="button" class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Contoh</button>
+        <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan</button>
+      </div>
+      <div class="rk-bar2">
+        <label for="rk-nh">Kolom nilai harian</label>
+        <select id="rk-nh" onchange="rkRender()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+      </div>
+      <div class="hint">Bisa juga copy blok nilai dari Excel lalu paste di kotak mana pun di tabel.</div>
+    </details>
     </div>
     <div id="rkView-ringkas" style="display:none;">
       <div class="hint" style="margin:0 0 8px;">Nilai rapor semua mapel per siswa, rata-rata, dan peringkat kelas. Terhitung otomatis dari tab Isi Nilai per Mapel.</div>
@@ -876,7 +893,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.15.1</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.16.0</div>
 </footer>
 
 <script>
@@ -1653,7 +1670,7 @@ function rkKolom(){
 const RK_OUT=[['rH','Rata NH'],['rHd','Hadir'],['rG','Sblm Katrol'],['rN','Nilai Rapor'],['rP','Predikat'],['rR','Rank'],['rK','Ket']];
 const rkPred=(x,c)=>x===null||x===undefined?'':(x>=c.pred.A?'A':x>=c.pred.B?'B':x>=c.pred.C?'C':'D');
 function rkChips(){
-  rkEl('rkChips').innerHTML=RK.mapel.map(m=>`<button type="button" class="rk-chip${m.id===rkM().id?' on':''}" aria-pressed="${m.id===rkM().id}" onclick="rkPilihMapel('${m.id}')">${rkEsc(m.nama)}</button>`).join('');
+  rkEl('rkChips').innerHTML=RK.mapel.map(m=>`<button type="button" class="rk-chip${m.id===rkM().id?' on':''}" aria-pressed="${m.id===rkM().id}" onclick="rkPilihMapel('${m.id}')">${rkEsc(m.nama)}</button>`).join('')+'<button type="button" class="rk-chip rk-chip-add" onclick="rkTambahMapel()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Mapel</button>';
   rkEl('rkMapelJudul').textContent=rkM().nama;
 }
 /* ── Dialog modern (ganti alert/confirm/prompt bawaan browser) ── */
@@ -1806,7 +1823,7 @@ function rkStepUI(){
   rkEl('rkSteps').innerHTML=RK_LANGKAH.map((s,i)=>{const n=i+1,ok=n<RK_STEP||(n!==RK_STEP&&rkLangkahOk(n));
     return `<li><button type="button" class="${n===RK_STEP?'cur':ok?'ok':''}" ${n===RK_STEP?'aria-current="step"':''} onclick="rkLangkah(${n})"><span class="rk-sc">${ok&&n!==RK_STEP?'<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>':n}</span><span class="rk-st">${s.t}</span></button></li>`;}).join('');
   const s=RK_LANGKAH[RK_STEP-1];
-  rkEl('rkStepHead').innerHTML=`<div class="rk-sk">Langkah ${RK_STEP} dari 5</div><div class="rk-sj">${s.j}</div><p>${s.d}</p>`;
+  rkEl('rkStepHead').innerHTML=`<div class="rk-sk">Langkah ${RK_STEP} dari 5</div><div class="rk-sj">${s.j}</div><p>${s.d}</p>`+((RK_STEP===1||RK_STEP===4)&&!rkLangkahOk(4)?'<button type="button" class="rk-demo" onclick="rkDemoLengkap()"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> Coba pakai contoh dulu</button>':'');
   rkEl('rkPrev').style.display=RK_STEP>1?'':'none';
   const nx=rkEl('rkNext');if(RK_STEP===5){nx.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg> Download Excel';nx.onclick=()=>rkExport('xlsx');}else nx.onclick=()=>rkLangkah(RK_STEP+1);
   if(RK_STEP<5)nx.innerHTML=(RK_STEP===4?'Lanjut: Lihat Hasil':'Lanjut: '+RK_LANGKAH[RK_STEP].t)+' <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>';
@@ -1915,6 +1932,18 @@ function rkTemplate(){
   pt['!cols']=[{wch:100}];
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Nilai Rapor');XLSX.utils.book_append_sheet(wb,pt,'Petunjuk');
   XLSX.writeFile(wb,'template_nilai_rapor.xlsx');showToast('Template diunduh. Isi nilai, lalu unggah lagi.');gaEvent('katrol_rapor_template',{});
+}
+async function rkDemoLengkap(){
+  const ada=RK.mapel.some(m=>Object.values(RK.nilai[m.id]||{}).some(rkAdaNilai))||RK.siswa.some(s=>s.nama.trim());
+  if(ada&&!await rkDialog({judul:'Ganti dengan contoh?',teks:'Data yang sekarang akan diganti contoh 10 siswa dan 9 mapel. Simpan cadangan dulu kalau masih perlu.',ok:'Ya, pakai contoh',bahaya:true}))return;
+  const nama=['Andi Firmansyah','Budi Santoso','Citra Dewi','Dian Pratiwi','Eko Wahyudi','Fitri Amalia','Galih Nugroho','Hana Puspita','Ilham Saputra','Joko Prabowo'];
+  const dasar=[68,79,90,58,74,94,54,81,66,86];let sd=7;const acak=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
+  const v=(b,r)=>String(Math.max(30,Math.min(100,Math.round(b+(acak()-.5)*r))));
+  RK.siswa=nama.map(n=>({id:rkUid(),nama:n}));RK.mapel=RK_MAPEL_SD.map(n=>({id:rkUid(),nama:n}));RK.nilai={};
+  RK.mapel.forEach((m,mi)=>{RK.nilai[m.id]={};RK.siswa.forEach((s,i)=>{const b=dasar[i]+(mi%3-1)*3;
+    RK.nilai[m.id][s.id]={h:[0,1,2,3,4,5].map(()=>v(b,14)),f:[],asts:v(b-8,16),asas:v(b-5,16),s:i%4===0?'1':'',i:i%5===2?'1':'',a:i===6?'2':'',sikap:['A','B','C','B'][i%4],aktif:String(1+Math.round(b/30))};});});
+  RK.aktif=RK.mapel[0].id;rkEl('rk-kelas').value||(rkEl('rk-kelas').value='5A (contoh)');rkSimpan();rkChips();rkRender();rkSimpanData();
+  showToast('Contoh 10 siswa, 9 mapel sudah diisi.');gaEvent('katrol_demo',{});rkLangkah(5);
 }
 function rkContoh(){
   const b=[['Nama Murid','Nilai 1','Nilai 2','Nilai 3','Nilai 4','ASTS','ASAS','S','I','A','Sikap','Keaktifan'],
