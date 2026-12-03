@@ -1303,6 +1303,7 @@
     traktirSetting().then(function (v) {
       if (!v || document.querySelector('.bgyt-bg')) return;
       track('traktir', 'open', from || '');
+      usage('traktir'); // Statistik admin: jendela Traktir dibuka, per tool
       traktirStyle();
       var nominal = (v.nominal && v.nominal.length ? v.nominal : [5000, 10000, 25000]).slice(0, 6);
       var amt = nominal[Math.min(1, nominal.length - 1)];
@@ -1346,6 +1347,7 @@
         var a = document.createElement('a'); a.href = lastUrl; a.download = 'QRIS-Traktir-Pak-Choy' + (amt ? '-' + amt : '') + '.png';
         document.body.appendChild(a); a.click(); a.remove();
         track('traktir', 'save', String(amt));
+        usage('traktir_qr'); // Statistik admin: gambar QR disimpan
       });
       function close() { bg.remove(); document.removeEventListener('keydown', onKey); }
       function onKey(e) { if (e.key === 'Escape') close(); }

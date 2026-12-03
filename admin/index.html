@@ -617,8 +617,8 @@ main{padding-bottom:90px!important;}
       <div class="chart-tip" id="chartTip" hidden></div>
       <div class="chart-axis"><span id="axisFrom"></span><span id="axisTo"></span></div>
       <div class="chart-head" style="margin-top:16px"><b>Per tool</b><span id="periodTotal"></span></div>
-      <div class="tbl-wrap"><table class="stat-tbl"><thead><tr><th>Tool</th><th>Guru</th><th>Buka</th><th>Hasil</th><th>Klik Pro</th><th>Install</th><th>Bagikan</th></tr></thead><tbody id="toolRows"></tbody></table></div>
-      <p class="hint" style="margin-top:10px">Guru = browser unik (ID acak anonim, tanpa nama/email). Buka dihitung maks 1x sehari per tool. Hasil = berhasil membuat/menyalin/mengunduh. Klik Pro = klik link Lynk.</p>
+      <div class="tbl-wrap"><table class="stat-tbl"><thead><tr><th>Tool</th><th>Guru</th><th>Buka</th><th>Hasil</th><th>Traktir</th><th>QR</th><th>Klik Pro</th><th>Install</th><th>Bagikan</th></tr></thead><tbody id="toolRows"></tbody></table></div>
+      <p class="hint" style="margin-top:10px">Guru = browser unik (ID acak anonim, tanpa nama/email). Buka dihitung maks 1x sehari per tool. Hasil = berhasil membuat/menyalin/mengunduh. Klik Pro = klik link Lynk. Traktir = guru yang membuka jendela Traktir dari tool itu; QR = yang menyimpan gambar QRIS (tanda niat bayar). Uang yang benar-benar masuk dicek di aplikasi GoPay Merchant / GoBiz.</p>
       <div class="msg" id="statMsg"></div>
     </div></div>
 
@@ -2185,7 +2185,7 @@ async function loadStats(){
   chart.querySelectorAll('.bar').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('click',()=>show(b));});
   chart.onmouseleave=()=>{tip.hidden=true;chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));};
   const rows=data.tools||[];
-  document.getElementById('toolRows').innerHTML=rows.length?rows.map(t=>`<tr><td>${esc(TOOL_NAMES[t.tool]||t.tool)}</td><td><b>${fmtN(t.guru)}</b></td><td>${fmtN(t.buka)}</td><td>${fmtN(t.hasil)}</td><td>${fmtN(t.pro)}</td><td>${fmtN(t.install)}</td><td>${fmtN(t.share)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Belum ada data. Data mulai terkumpul setelah migrasi dijalankan.</td></tr>';
+  document.getElementById('toolRows').innerHTML=rows.length?rows.map(t=>`<tr><td>${esc(TOOL_NAMES[t.tool]||t.tool)}</td><td><b>${fmtN(t.guru)}</b></td><td>${fmtN(t.buka)}</td><td>${fmtN(t.hasil)}</td><td>${fmtN(t.traktir||0)}</td><td>${fmtN(t.traktir_qr||0)}</td><td>${fmtN(t.pro)}</td><td>${fmtN(t.install)}</td><td>${fmtN(t.share)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">Belum ada data. Data mulai terkumpul setelah migrasi dijalankan.</td></tr>';
 }
 
 /* ─── Traktir (QRIS) — bgy_settings key 'traktir', dibaca publik ─── */
