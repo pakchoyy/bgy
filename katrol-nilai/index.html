@@ -380,7 +380,14 @@ body.dark .rk-total.ok{color:#6ee7b7;} body.dark .rk-total.bad{color:#fcd34d;}
 .rk-sl{display:block;font-size:.75rem;font-weight:600;color:var(--text-light);margin-bottom:3px;}
 .rk-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .rk-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.rk-adv summary{cursor:pointer;font-weight:700;font-size:.85rem;min-height:40px;display:flex;align-items:center;color:var(--text);}
+.rk-adv summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;gap:12px;color:var(--text);padding:4px 0;}
+.rk-adv summary::-webkit-details-marker{display:none;}
+.rk-adv-ic{width:22px;height:22px;color:var(--blue);flex:none;}
+.rk-adv-t{flex:1;display:flex;flex-direction:column;gap:2px;}
+.rk-adv-t b{font-size:.9375rem;}
+.rk-adv-t small{font-size:.8125rem;color:var(--text-light);line-height:1.45;}
+.rk-chev{width:20px;height:20px;flex:none;color:var(--text-light);transform:rotate(90deg);transition:transform .2s;}
+.rk-adv[open] .rk-chev{transform:rotate(-90deg);}
 #wrapRapor input[type=number],#wrapRapor input[type=text]{min-height:40px;}
 #wrapRapor .ta-siswa{font-size:.75rem;white-space:pre;overflow:auto;}
 .rk-ket-t{color:#047857;font-weight:700;} .rk-ket-b{color:#b45309;font-weight:700;}
@@ -616,7 +623,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.14.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.14.1</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -710,7 +717,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
       <div class="card" data-step="3">
         <details class="rk-adv">
-          <summary>Pengaturan nilai tambah &amp; hasil</summary>
+          <summary><svg class="ic rk-adv-ic" aria-hidden="true"><use href="#i-settings"/></svg><span class="rk-adv-t"><b>Pengaturan lanjutan</b><small>Hitungan kehadiran, nilai sikap, pembulatan, dan cara peringkat. Boleh dilewati.</small></span><svg class="ic rk-chev" aria-hidden="true"><use href="#i-next"/></svg></summary>
           <div class="form-group" style="margin-top:10px;">
             <label for="rk-hadirmode">Cara hitung kehadiran</label>
             <select id="rk-hadirmode" onchange="rkHadirUI()">
@@ -824,7 +831,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.14.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.14.1</div>
 </footer>
 
 <script>
