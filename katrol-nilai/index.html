@@ -578,7 +578,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="rk-step"><span class="rk-sn">1</span><div><b>Atur kelas, KKTP & predikat</b><br/>Isi kelas, semester, KKTP, dan batas nilai A/B/C.</div></div>
         <div class="rk-step"><span class="rk-sn">2</span><div><b>Atur bobot</b><br/>Centang komponen yang dipakai (harian, ASTS, ASAS, kehadiran, sikap, keaktifan) dan isi bobotnya. Totalnya dihitung otomatis.</div></div>
-        <div class="rk-step"><span class="rk-sn">3</span><div><b>Pilih mode katrol</b><br/>A = tanpa katrol. B = katrol ASTS &amp; ASAS. C = katrol nilai akhir. Untuk B dan C pilih caranya: rentang target (min-max), tambah poin, naik ke KKTP, atau rumus akar.</div></div>
+        <div class="rk-step"><span class="rk-sn">3</span><div><b>Pilih mode katrol</b><br/>Pilih A (tidak dikatrol), B (katrol nilai ujian saja), atau C (katrol nilai rapor). Untuk B dan C, pilih juga cara naiknya.</div></div>
         <div class="rk-step"><span class="rk-sn">4</span><div><b>Pilih mapel lalu isi tabel</b><br/>Tambah mapel atau klik <b>Isi 9 mapel SD</b>. Nama siswa cukup diisi sekali. Ketik nilai seperti di Excel (Enter pindah ke bawah), paste dari Excel, atau upload file.</div></div>
         <div class="rk-step"><span class="rk-sn">5</span><div><b>Lihat ringkasan</b><br/>Tab <b>Ringkasan &amp; Peringkat</b> berisi leger semua mapel, peringkat, analisis per mapel, grafik, dan daftar murid yang perlu pendampingan.</div></div>
         <div class="rk-step"><span class="rk-sn">6</span><div><b>Download</b><br/>Excel berisi sheet Ringkasan, satu sheet per mapel, dan Pengaturan.</div></div>
@@ -593,7 +593,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.13.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.13.1</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -657,30 +657,30 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     </div>
     <div class="col-right">
       <div class="card">
-        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Mode Pengolahan</div>
+        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Mau dikatrol atau tidak?</div>
         <div class="rk-modes" role="radiogroup" aria-label="Mode pengolahan">
           <div class="mc active" role="radio" tabindex="0" aria-checked="true" data-rk-mode="A" onclick="rkPilihMode('A')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rkPilihMode('A')}">
-            <div class="mn">A. Tanpa katrol</div><div class="md">Murni bobot + nilai tambah (kehadiran, sikap, keaktifan).</div></div>
+            <div class="mn">A. Tidak dikatrol</div><div class="md">Nilai rapor = nilai asli sesuai bobot. Cocok kalau nilai kelas sudah bagus.</div></div>
           <div class="mc" role="radio" tabindex="0" aria-checked="false" data-rk-mode="B" onclick="rkPilihMode('B')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rkPilihMode('B')}">
-            <div class="mn">B. Katrol ASTS &amp; ASAS</div><div class="md">Nilai ujian dikonversi dulu, baru digabung dengan nilai harian.</div></div>
+            <div class="mn">B. Katrol nilai ujian saja</div><div class="md">Yang dinaikkan hanya nilai ASTS &amp; ASAS. Nilai harian tetap asli.</div></div>
           <div class="mc" role="radio" tabindex="0" aria-checked="false" data-rk-mode="C" onclick="rkPilihMode('C')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rkPilihMode('C')}">
-            <div class="mn">C. Katrol nilai akhir</div><div class="md">Semua digabung dulu, hasil akhir dikonversi ke rentang target.</div></div>
+            <div class="mn">C. Katrol nilai rapor</div><div class="md">Nilai dihitung dulu, lalu nilai rapornya yang dinaikkan. Paling sering dipakai.</div></div>
         </div>
         <div class="param-box" id="rk-katrolbox">
           <label for="rk-metode"><strong>Cara katrol</strong></label>
           <select id="rk-metode" style="margin:6px 0 10px;">
-            <option value="minmax">Rentang target (min-max), paling adil</option>
-            <option value="tambah">Tambah poin ke semua siswa</option>
-            <option value="kktp">Yang di bawah KKTP dinaikkan ke KKTP</option>
-            <option value="akar">Rumus akar (akar nilai x 10)</option>
+            <option value="minmax">Atur nilai terendah &amp; tertinggi (paling adil)</option>
+            <option value="tambah">Semua siswa ditambah poin</option>
+            <option value="kktp">Yang belum tuntas dinaikkan pas KKTP</option>
+            <option value="akar">Rumus akar (contoh: 49 jadi 70)</option>
           </select>
           <div id="rk-m-poin" style="display:none;"><label for="rk-poin" class="rk-sl">Tambah berapa poin</label><input type="number" id="rk-poin" value="5" min="0" max="50" inputmode="numeric"/></div>
           <div class="row-2" id="rk-m-minmax">
-            <div><label for="rk-hmin" class="rk-sl">Nilai terendah jadi</label><input type="number" id="rk-hmin" value="75" min="0" max="100" inputmode="numeric"/></div>
-            <div><label for="rk-hmax" class="rk-sl">Nilai tertinggi jadi</label><input type="number" id="rk-hmax" value="95" min="0" max="100" inputmode="numeric"/></div>
+            <div><label for="rk-hmin" class="rk-sl">Siswa terendah dapat</label><input type="number" id="rk-hmin" value="75" min="0" max="100" inputmode="numeric"/></div>
+            <div><label for="rk-hmax" class="rk-sl">Siswa tertinggi dapat</label><input type="number" id="rk-hmax" value="95" min="0" max="100" inputmode="numeric"/></div>
           </div>
-          <label class="rk-cek"><input type="checkbox" id="rk-jaga" checked/> <span>Jangan turunkan nilai siswa (yang sudah tinggi tetap).</span></label>
-          <div class="hint" id="rk-m-hint">Rumus: target terendah + (nilai - terendah asli) / (tertinggi asli - terendah asli) x (target tertinggi - target terendah). Batas asli diambil otomatis dari kelas.</div>
+          <label class="rk-cek"><input type="checkbox" id="rk-jaga" checked/> <span>Nilai siswa tidak boleh turun.</span></label>
+          <div class="hint" id="rk-m-hint">Contoh: nilai kelas 50 sampai 90. Diatur 75 dan 95, maka 50 jadi 75, 90 jadi 95, dan nilai di antaranya naik seimbang. Urutan siswa tidak berubah.</div>
         </div>
       </div>
 
@@ -796,7 +796,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.13.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.13.1</div>
 </footer>
 
 <script>
@@ -1569,7 +1569,7 @@ function rkKolom(){
   if(on('aktif'))col.push({f:'aktif',t:'Aktif',g:'Afirmasi',dl:'rkDlAktif'});
   return col;
 }
-const RK_OUT=[['rH','Rata NH'],['rHd','Hadir'],['rG','Gabungan'],['rN','Nilai Rapor'],['rP','Predikat'],['rR','Rank'],['rK','Ket']];
+const RK_OUT=[['rH','Rata NH'],['rHd','Hadir'],['rG','Sblm Katrol'],['rN','Nilai Rapor'],['rP','Predikat'],['rR','Rank'],['rK','Ket']];
 const rkPred=(x,c)=>x===null||x===undefined?'':(x>=c.pred.A?'A':x>=c.pred.B?'B':x>=c.pred.C?'C':'D');
 function rkChips(){
   rkEl('rkChips').innerHTML=RK.mapel.map(m=>`<button type="button" class="rk-chip${m.id===rkM().id?' on':''}" aria-pressed="${m.id===rkM().id}" onclick="rkPilihMapel('${m.id}')">${rkEsc(m.nama)}</button>`).join('');
@@ -1636,9 +1636,9 @@ function rkHitungLive(){
     '<div class="stat-card gr"><div class="sv">'+tuntas+' / '+ada.length+'</div><div class="sl">Tuntas KKTP '+cfg.kktp+'</div></div>'+
     '<div class="stat-card or"><div class="sv">'+(nilai.length?rkFmt(Math.max(...nilai))+' / '+rkFmt(Math.min(...nilai)):'-')+'</div><div class="sl">Tertinggi / Terendah</div></div></div>';
   let info='';
-  if(cfg.mode==='C'&&out.amin!==null)info='Mode C: nilai gabungan '+rkFmt(out.amin)+' - '+rkFmt(out.amax)+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+'.';
-  if(cfg.mode==='B'&&out.infoB)info='Mode B: ASTS '+rkFmt(out.infoB.asts[0])+' - '+rkFmt(out.infoB.asts[1])+' dan ASAS '+rkFmt(out.infoB.asas[0])+' - '+rkFmt(out.infoB.asas[1])+' dikonversi ke '+cfg.hmin+' - '+cfg.hmax+' sebelum digabung.';
-  if(cfg.mode==='A')info='Mode A: tanpa katrol. Nilai tambah (kehadiran, sikap, keaktifan) mengangkat nilai lewat bobotnya.';
+  if(cfg.mode==='C'&&out.amin!==null)info=(cfg.metode==='minmax'||!cfg.metode)?'Nilai kelas tadinya '+rkFmt(out.amin)+' sampai '+rkFmt(out.amax)+', sekarang jadi '+cfg.hmin+' sampai '+cfg.hmax+'.':'Nilai rapor sudah dikatrol.';
+  if(cfg.mode==='B'&&out.infoB)info='Nilai ASTS dan ASAS sudah dikatrol dulu, baru digabung dengan nilai harian.';
+  if(cfg.mode==='A')info='Tidak dikatrol. Kehadiran, sikap, dan keaktifan tetap ikut menambah nilai sesuai bobotnya.';
   const lbl={harian:'Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
   const kosong=Object.keys(cfg.bobot).filter(k=>rows.every(x=>x.v[k]===null||x.v[k]===undefined));
   inf.innerHTML='<p class="rk-note">'+rkEsc(info)+'</p>'+(kosong.length?'<p class="rk-note rk-warn">Kolom '+rkEsc(kosong.map(k=>lbl[k]).join(', '))+' belum diisi di mapel ini, jadi belum ikut dihitung.</p>':'');
@@ -1789,7 +1789,7 @@ function rkTabelMapel(mid,cfg){
   const pakai=RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k])=>k);
   const lbl={harian:'Rata NH',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Hadir',sikap:'Sikap',aktif:'Aktif'};
   const v=x=>x===null||x===undefined?'':Math.round(x*10)/10;
-  const h=['No','Nama Murid',...pakai.map(k=>lbl[k]),...(cfg.mode==='B'?['ASTS Asli','ASAS Asli']:[]),'Nilai Gabungan (sebelum katrol)','Nilai Rapor','Predikat','Peringkat','Keterangan'];
+  const h=['No','Nama Murid',...pakai.map(k=>lbl[k]),...(cfg.mode==='B'?['ASTS Asli','ASAS Asli']:[]),'Nilai Sebelum Katrol','Nilai Rapor','Predikat','Peringkat','Keterangan'];
   const d=out.rows.map((x,i)=>[i+1,x.nama,...pakai.map(k=>v(x.v[k])),...(cfg.mode==='B'?[v(x.mentah.asts),v(x.mentah.asas)]:[]),v(x.asli),x.final===null?'':x.final,rkPred(x.final,cfg),x.rank||'',x.final===null?'':(x.final>=cfg.kktp?'Tuntas':'Perlu Bimbingan')]);
   return {h,d};
 }
@@ -1802,7 +1802,7 @@ function rkExport(jenis){
   const cfg=rkCfg(),ring=RK.view==='ringkas';
   const t=ring?rkTabelRingkas():rkTabelMapel(rkM().id,cfg);
   if(!t||!t.d.length){showToast('Belum ada nilai untuk diunduh.');return;}
-  const modeLbl={A:'Tanpa katrol',B:'Katrol ASTS & ASAS',C:'Katrol nilai akhir'}[cfg.mode];
+  const modeLbl={A:'Tidak dikatrol',B:'Katrol nilai ujian saja',C:'Katrol nilai rapor'}[cfg.mode];
   if(jenis==='xlsx'){
     if(typeof XLSX==='undefined'){showToast('Library belum siap, coba lagi.');return;}
     const wb=XLSX.utils.book_new(),pakaiNama=new Set();
