@@ -489,6 +489,31 @@ body.dark .rk-pr-A{color:#34d399;} body.dark .rk-pr-B{color:#60a5fa;} body.dark 
 .rk-mt b{font-size:.875rem;}
 .rk-mt small{font-size:.8125rem;color:var(--text-light);line-height:1.45;}
 .rk-mt.on{border-color:var(--blue);background:rgba(14,165,160,.1);}
+.rk-dlg{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;opacity:0;transition:opacity .18s;}
+.rk-dlg.on{opacity:1;}
+.rk-dbox{background:var(--card-bg);color:var(--text);width:100%;max-width:420px;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(16px);transition:transform .2s cubic-bezier(.2,.8,.2,1);}
+.rk-dlg.on .rk-dbox{transform:none;}
+@media (min-width:600px){.rk-dlg{align-items:center;}}
+.rk-dic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(14,165,160,.12);color:var(--blue);margin-bottom:12px;}
+.rk-dic.b{background:rgba(239,68,68,.12);color:#dc2626;}
+.rk-dic .ic{width:22px;height:22px;}
+.rk-dt{font-size:1.125rem;font-weight:800;margin:0 0 6px;text-wrap:balance;}
+.rk-dp{font-size:.875rem;line-height:1.55;color:var(--text-light);margin:0 0 12px;text-wrap:pretty;}
+.rk-din{width:100%;min-height:48px;font-size:16px;margin:4px 0 10px;}
+.rk-dsgs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;max-height:180px;overflow-y:auto;}
+.rk-dsg{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;}
+.rk-dbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.rk-dbt button{min-height:48px;border-radius:12px;font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer;}
+.rk-dno{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
+.rk-dok{background:var(--blue);border:0;color:#fff;}
+.rk-dok.b{background:#dc2626;}
+.rk-save{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--border);border-radius:12px;font-size:.8125rem;color:var(--text-light);line-height:1.5;}
+.rk-save p{margin:4px 0 10px;}
+.rk-saved{display:flex;align-items:center;gap:6px;font-weight:700;color:#059669;}
+body.dark .rk-saved{color:#34d399;}
+.rk-saved .ic{width:14px;height:14px;}
+.rk-savebt{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.rk-savebt .btn-sm{font-size:.8125rem;color:var(--text);font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;}
 .rk-rs{font-weight:700;font-variant-numeric:tabular-nums;}
 .rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
 .rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
@@ -632,7 +657,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.14.2</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.15.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -829,6 +854,14 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     </div>
     <div data-bgy-traktir id="rkTraktir"></div>
   </div>
+  <div class="rk-save">
+    <div id="rkSaved" class="rk-saved" aria-live="polite"></div>
+    <p>Data tersimpan di HP/laptop ini saja. Tutup halaman lalu buka lagi, pekerjaan langsung lanjut. Mau pindah perangkat? Pakai cadangan.</p>
+    <div class="rk-savebt">
+      <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan</button>
+      <label class="btn-sm rk-open"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="rkBukaCadangan(this)" hidden/></label>
+    </div>
+  </div>
   <div class="rk-nav">
     <button type="button" class="rk-back" id="rkPrev" onclick="rkLangkah(RK_STEP-1)"><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg> Kembali</button>
     <button type="button" class="rk-next" id="rkNext" onclick="rkLangkah(RK_STEP+1)">Lanjut <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
@@ -841,7 +874,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.14.2</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.15.0</div>
 </footer>
 
 <script>
@@ -1621,10 +1654,25 @@ function rkChips(){
   rkEl('rkChips').innerHTML=RK.mapel.map(m=>`<button type="button" class="rk-chip${m.id===rkM().id?' on':''}" aria-pressed="${m.id===rkM().id}" onclick="rkPilihMapel('${m.id}')">${rkEsc(m.nama)}</button>`).join('');
   rkEl('rkMapelJudul').textContent=rkM().nama;
 }
+/* ── Dialog modern (ganti alert/confirm/prompt bawaan browser) ── */
+function rkDialog(o){return new Promise(res=>{
+  const d=document.createElement('div');d.className='rk-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  const sar=(o.saran||[]).map(s=>`<button type="button" class="rk-dsg">${rkEsc(s)}</button>`).join('');
+  d.innerHTML=`<div class="rk-dbox"><div class="rk-dic${o.bahaya?' b':''}"><svg class="ic" aria-hidden="true"><use href="#${o.ikon||(o.bahaya?'i-trash':'i-sheet')}"/></svg></div><h3 class="rk-dt">${rkEsc(o.judul)}</h3>${o.teks?`<p class="rk-dp">${rkEsc(o.teks)}</p>`:''}${o.input!==undefined?`<input class="rk-din" type="text" maxlength="40" value="${rkEsc(o.input)}" placeholder="${rkEsc(o.ph||'')}" aria-label="${rkEsc(o.judul)}"/>`:''}${sar?`<div class="rk-dsgs">${sar}</div>`:''}<div class="rk-dbt"><button type="button" class="rk-dno">${rkEsc(o.batal||'Batal')}</button><button type="button" class="rk-dok${o.bahaya?' b':''}">${rkEsc(o.ok||'Oke')}</button></div></div>`;
+  document.body.appendChild(d);const inp=d.querySelector('.rk-din'),fokusAwal=document.activeElement;
+  const tutup=v=>{d.classList.remove('on');setTimeout(()=>d.remove(),180);fokusAwal&&fokusAwal.focus&&fokusAwal.focus();res(v);};
+  const ok=()=>{if(inp){const v=inp.value.trim();if(!v){inp.focus();return;}tutup(v);}else tutup(true);};
+  d.querySelector('.rk-dok').onclick=ok;d.querySelector('.rk-dno').onclick=()=>tutup(inp?null:false);
+  d.addEventListener('click',e=>{if(e.target===d)tutup(inp?null:false);});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup(inp?null:false);if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();ok();}});
+  d.querySelectorAll('.rk-dsg').forEach(b=>b.onclick=()=>{inp.value=b.textContent;ok();});
+  requestAnimationFrame(()=>{d.classList.add('on');(inp||d.querySelector('.rk-dok')).focus();if(inp)inp.select();});
+});}
 function rkPilihMapel(id){RK.aktif=id;rkChips();rkRender();rkSimpanData();}
-function rkTambahMapel(nama){
+async function rkTambahMapel(nama){
   if(RK.mapel.length>=RK_MAX_MAPEL){showToast('Maksimal '+RK_MAX_MAPEL+' mapel.');return;}
-  nama=(nama==null?prompt('Nama mata pelajaran:',''):nama);if(nama==null)return;nama=String(nama).trim().slice(0,40);if(!nama)return;
+  if(nama==null){const ada=RK.mapel.map(m=>m.nama.toLowerCase());nama=await rkDialog({judul:'Tambah mata pelajaran',teks:'Ketik nama mapel, atau ketuk salah satu di bawah.',input:'',ph:'Contoh: Matematika',ok:'Tambah',ikon:'i-plus',saran:RK_MAPEL_SD.filter(n=>!ada.includes(n.toLowerCase()))});}
+  if(nama==null)return;nama=String(nama).trim().slice(0,40);if(!nama)return;
   if(RK.mapel.some(m=>m.nama.toLowerCase()===nama.toLowerCase())){showToast('Mapel '+nama+' sudah ada.');return;}
   const m={id:rkUid(),nama};RK.mapel.push(m);RK.aktif=m.id;rkChips();rkRender();rkSimpanData();
 }
@@ -1635,10 +1683,10 @@ function rkMapelSD(){
   RK_MAPEL_SD.filter(n=>!ada.includes(n.toLowerCase())).forEach(n=>{if(RK.mapel.length<RK_MAX_MAPEL)RK.mapel.push({id:rkUid(),nama:n});});
   RK.aktif=RK.mapel[0].id;rkChips();rkRender();rkSimpanData();showToast('Mapel SD ditambahkan. Pilih mapel di atas tabel.');
 }
-function rkUbahMapel(){const m=rkM();const n=prompt('Ubah nama mapel:',m.nama);if(n==null||!n.trim())return;m.nama=n.trim().slice(0,40);rkChips();rkSimpanData();}
-function rkHapusMapel(){
+async function rkUbahMapel(){const m=rkM();const n=await rkDialog({judul:'Ubah nama mapel',input:m.nama,ok:'Simpan',ikon:'i-sheet'});if(n==null||!n.trim())return;m.nama=n.trim().slice(0,40);rkChips();rkSimpanData();}
+async function rkHapusMapel(){
   const m=rkM();if(RK.mapel.length<=1){showToast('Minimal ada satu mapel.');return;}
-  if(!confirm('Hapus mapel '+m.nama+' beserta nilainya?'))return;
+  if(!await rkDialog({judul:'Hapus mapel '+m.nama+'?',teks:'Semua nilai di mapel ini ikut terhapus. Nama siswa tetap ada.',ok:'Ya, hapus',bahaya:true}))return;
   RK.mapel=RK.mapel.filter(x=>x.id!==m.id);delete RK.nilai[m.id];RK.aktif=RK.mapel[0].id;rkChips();rkRender();rkSimpanData();
 }
 function rkRender(){
@@ -1764,7 +1812,21 @@ function rkSetView(v){
   if(v==='ringkas')rkRingkas();
 }
 /* Data nilai disimpan hanya di perangkat ini supaya tidak hilang kalau halaman tertutup. */
-function rkSimpanData(){try{localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify({siswa:RK.siswa.filter((s,r)=>s.nama.trim()||RK.mapel.some(m=>rkAdaNilai((RK.nilai[m.id]||{})[s.id]))),mapel:RK.mapel,nilai:RK.nilai,aktif:RK.aktif}));}catch(e){}}
+function rkTandaSimpan(){const e=rkEl('rkSaved');if(!e)return;const t=new Date();e.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Tersimpan otomatis di perangkat ini, '+String(t.getHours()).padStart(2,'0')+'.'+String(t.getMinutes()).padStart(2,'0');}
+function rkCadangan(){
+  const data={app:'bgy-katrol',versi:2,waktu:new Date().toISOString(),pengaturan:JSON.parse(localStorage.getItem('bgy_katrol_rapor_v1')||'{}'),data:JSON.parse(localStorage.getItem('bgy_katrol_rapor_v2')||'{}')};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download='cadangan_katrol_nilai'+(rkEl('rk-kelas').value.trim()?'_'+rkEl('rk-kelas').value.trim().replace(/[^\w-]+/g,'_'):'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  showToast('Cadangan tersimpan. Buka file ini di HP/laptop lain untuk melanjutkan.');gaEvent('katrol_cadangan',{});
+}
+function rkBukaCadangan(input){
+  const f=input.files[0];input.value='';if(!f)return;const rd=new FileReader();
+  rd.onload=async e=>{try{const o=JSON.parse(e.target.result);if(o.app!=='bgy-katrol'||!o.data||!Array.isArray(o.data.mapel))throw 0;
+    if(!await rkDialog({judul:'Pakai cadangan ini?',teks:'Data di perangkat ini akan diganti dengan isi cadangan ('+o.data.mapel.length+' mapel).',ok:'Ya, pakai'}))return;
+    localStorage.setItem('bgy_katrol_rapor_v1',JSON.stringify(o.pengaturan||{}));localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify(o.data));location.reload();
+  }catch(_){showToast('File cadangan tidak dikenali.');}};rd.readAsText(f);
+}
+function rkSimpanData(){rkTandaSimpan();try{localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify({siswa:RK.siswa.filter((s,r)=>s.nama.trim()||RK.mapel.some(m=>rkAdaNilai((RK.nilai[m.id]||{})[s.id]))),mapel:RK.mapel,nilai:RK.nilai,aktif:RK.aktif}));}catch(e){}}
 function rkMuatData(){
   try{const o=JSON.parse(localStorage.getItem('bgy_katrol_rapor_v2')||'null');
     if(o&&Array.isArray(o.mapel)&&o.mapel.length){RK.siswa=(o.siswa||[]).map(s=>({id:String(s.id||rkUid()),nama:String(s.nama||'')}));RK.mapel=o.mapel.map(m=>({id:String(m.id),nama:String(m.nama||'Mapel')}));
@@ -1857,13 +1919,13 @@ function rkContoh(){
     ['Galih Nugroho',55,50,58,52,45,50,3,'',2,'C',2],['Hana Puspita',82,80,84,'',75,78,1,'','','B',3],['Ilham Saputra',68,70,65,66,60,62,'',2,'','B',2],['Joko Prabowo',88,85,90,87,80,84,'','','','A',3]];
   rkMuatBaris(b,'contoh');
 }
-function rkHapus(){
+async function rkHapus(){
   const m=rkM();
-  if(Object.values(RK.nilai[m.id]||{}).some(rkAdaNilai)&&!confirm('Kosongkan semua nilai mapel '+m.nama+'? Nama siswa tetap.'))return;
+  if(Object.values(RK.nilai[m.id]||{}).some(rkAdaNilai)&&!await rkDialog({judul:'Kosongkan nilai '+m.nama+'?',teks:'Nilai di mapel ini dihapus. Nama siswa dan mapel lain tetap aman.',ok:'Ya, kosongkan',bahaya:true}))return;
   RK.nilai[m.id]={};rkEl('rkUploadArea').classList.remove('has-file');rkEl('rkUploadText').textContent='Upload Excel / CSV';rkRender();showToast('Nilai '+m.nama+' dikosongkan.');
 }
-function rkHapusSemua(){
-  if(!confirm('Hapus SEMUA nama siswa, mapel, dan nilai? Tidak bisa dibatalkan.'))return;
+async function rkHapusSemua(){
+  if(!await rkDialog({judul:'Hapus semua data?',teks:'Semua nama siswa, mapel, dan nilai akan hilang dan tidak bisa dikembalikan. Sebaiknya Download Excel atau Simpan Cadangan dulu.',ok:'Ya, hapus semua',bahaya:true}))return;
   const m={id:rkUid(),nama:'Mapel 1'};RK={siswa:[],mapel:[m],nilai:{},aktif:m.id,view:RK.view};rkChips();rkRender();rkRingkas();showToast('Semua data dihapus.');
 }
 function rkTabelMapel(mid,cfg){
