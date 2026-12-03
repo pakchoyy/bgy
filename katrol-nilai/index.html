@@ -531,6 +531,9 @@ body.dark .rk-saved{color:#34d399;}
 .rk-tools{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:4px 12px;}
 .rk-demo{margin-top:10px;min-height:44px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px dashed var(--blue);background:var(--card-bg);color:var(--blue);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer;}
 .rk-demo .ic{width:18px;height:18px;}
+.mode-sw button span{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25;}
+.mode-sw button small{font-size:.75rem;font-weight:500;color:var(--text-light);}
+#mode-rapor,#mode-cepat{min-height:60px;padding:6px 10px;justify-content:flex-start;}
 .rk-rs{font-weight:700;font-variant-numeric:tabular-nums;}
 .rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
 .rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
@@ -674,7 +677,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.16.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.17.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -702,6 +705,128 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <!-- ══ TAB HOME ══ -->
 <div id="tab-home">
 <main>
+  <div class="mode-sw" role="group" aria-label="Pilih jenis perhitungan">
+    <button type="button" id="mode-rapor" class="active" aria-pressed="true" onclick="rkSetMode('rapor')"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg><span><b>Nilai Rapor</b><small>Banyak nilai &amp; mapel, pakai bobot</small></span></button>
+    <button type="button" id="mode-cepat" aria-pressed="false" onclick="rkSetMode('cepat')"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span><b>Katrol Cepat</b><small>1 nilai per siswa, langsung dikatrol</small></span></button>
+  </div>
+  <div class="hint-bar" id="hintCepat" style="display:none;">
+    <svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> <span><b>Katrol Cepat:</b> cocok untuk satu nilai saja, misal hasil ulangan atau PTS. Tempel nama dan nilai, pilih cara katrol, klik Katrol. Untuk nilai rapor dari banyak nilai, pakai <b>Nilai Rapor</b>.</span>
+  </div>
+
+  <div class="two-col" id="wrapCepat" style="display:none;">
+    <!-- KOLOM KIRI: Form -->
+    <div class="col-left">
+
+      <div class="card">
+        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg> Pengaturan Katrol</div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Kelas SD</label>
+            <select id="kelasSelect" onchange="onKelasChange()">
+              <option value="">— Pilih Kelas —</option>
+              <option value="1">Kelas 1</option>
+              <option value="2">Kelas 2</option>
+              <option value="3">Kelas 3</option>
+              <option value="4">Kelas 4</option>
+              <option value="5">Kelas 5</option>
+              <option value="6">Kelas 6</option>
+              <option value="custom">Isi Sendiri</option>
+            </select>
+            <input type="text" id="kelasCustom" placeholder="Tulis kelas / jenjang lain..." style="display:none;margin-top:5px;"/>
+          </div>
+          <div class="form-group">
+            <label>Mata Pelajaran</label>
+            <select id="mapelSelect" onchange="onMapelChange()">
+              <option value="">— Pilih kelas dulu —</option>
+            </select>
+            <input type="text" id="mapelCustom" placeholder="Tulis mapel..." style="display:none;margin-top:5px;"/>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>KKM</label>
+            <input type="number" id="kkm" value="75" min="0" max="100"/>
+          </div>
+          <div class="form-group">
+            <label>Nilai Maks Katrol</label>
+            <input type="number" id="maxKatrol" value="100" min="0" max="100"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Metode Katrol</label>
+          <div class="metode-grid">
+            <div class="mc active" onclick="pilihMetode('tambah',this)">
+              <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></div><div class="mn">Tambah Poin</div>
+              <div class="md">Semua nilai ditambah angka tetap</div>
+            </div>
+            <div class="mc" onclick="pilihMetode('kkm',this)">
+              <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></div><div class="mn">Naik ke KKM</div>
+              <div class="md">Bawah KKM dinaikkan pas KKM</div>
+            </div>
+            <div class="mc" onclick="pilihMetode('akar',this)">
+              <div class="mi">√</div><div class="mn">Rumus Akar</div>
+              <div class="md">√nilai × 10 (rumus klasik)</div>
+            </div>
+            <div class="mc" onclick="pilihMetode('skala',this)">
+              <div class="mi"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="mn">Skala Proporsional</div>
+              <div class="md">Nilai tertinggi jadi 100</div>
+            </div>
+          </div>
+        </div>
+        <div class="param-box show" id="p-tambah">
+          <strong>Berapa poin ditambahkan ke semua siswa?</strong>
+          <input type="number" id="poin" value="5" min="0" max="50"/>
+        </div>
+        <div class="param-box" id="p-kkm">Nilai di bawah KKM akan dinaikkan tepat ke nilai KKM. Nilai yang sudah tuntas tidak berubah.</div>
+        <div class="param-box" id="p-akar">Rumus: √nilai × 10. Contoh: nilai 64 → √64 × 10 = <strong style="display:inline;font-weight:800;">80</strong>. Nilai rendah naik lebih banyak secara proporsional.</div>
+        <div class="param-box" id="p-skala">Nilai tertinggi dijadikan 100, sisanya proporsional. Cocok jika soal terlalu sulit.</div>
+        <div class="max-box">
+          <div class="mb-label"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Batas Atas Nilai Katrol</div>
+          Nilai katrol tidak akan melebihi <strong id="maxLabel">100</strong>. Atur di kolom "Nilai Maks Katrol" di atas.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Data Nilai Siswa</div>
+        <div class="form-group">
+          <label>Upload File Excel / CSV</label>
+          <div class="upload-area" id="uploadArea">
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFile(this)" aria-label="Pilih file Excel atau CSV"/>
+            <div class="ui"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></div>
+            <div class="ut" id="uploadText">Klik atau seret file ke sini</div>
+            <div class="us">Excel (.xlsx/.xls) atau CSV<br/>Cukup ada kolom Nama dan Nilai (kolom No boleh ada)</div>
+          </div>
+          <button type="button" class="btn-sm btn-excel" style="width:100%;margin-top:8px;" onclick="unduhTemplate()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Unduh Template Excel</button>
+        </div>
+        <div class="divider">atau input manual</div>
+        <div class="form-group">
+          <label>Ketik / Paste Nilai Siswa</label>
+          <textarea class="ta-siswa" id="inputSiswa" placeholder="Format: Nama, Nilai&#10;Budi Santoso, 70&#10;Siti Rahma, 85&#10;Andi Putra, 60"></textarea>
+          <div class="hint">Satu baris = satu siswa. Pisah koma atau tab. Bisa paste langsung dari Excel.</div>
+          <div class="hint" id="jmlTerbaca" aria-live="polite" style="font-weight:700;"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sm" onclick="contohData()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Isi Contoh</button>
+          <button class="btn-sm r" onclick="clearAll()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus Semua</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnKatrol" onclick="prosesKatrol()"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg> Katrol Nilai Sekarang</button>
+    </div>
+
+    <!-- KOLOM KANAN: Hasil -->
+    <div class="col-right">
+      <div class="card">
+        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Hasil Katrol Nilai</div>
+        <div id="panelHasil">
+          <div class="prompt-placeholder">
+            <div class="ph-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
+            <p>Isi data nilai siswa, lalu klik<br/><b>Katrol Nilai Sekarang</b></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 <!-- ══ MODE NILAI RAPOR ══ -->
 <div id="wrapRapor">
   <nav class="rk-stepper" aria-label="Langkah">
@@ -893,7 +1018,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.16.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.17.0</div>
 </footer>
 
 <script>
@@ -918,6 +1043,9 @@ let metode = 'tambah';
   if(saved === 'dark'){ document.body.classList.add('dark'); document.getElementById('darkIcon').setAttribute('href','#i-sun'); }
 
   // Max label sync
+  document.getElementById('maxKatrol').addEventListener('input', function(){
+    document.getElementById('maxLabel').textContent = this.value;
+  });
   
 
   // PWA install prompt — simpan deferredInstallPrompt
@@ -1635,7 +1763,13 @@ function rkPilihMode(m){
   rkSimpan();rkJadwal();
 }
 function rkHadirUI(){const p=rkEl('rk-hadirmode').value==='pertemuan';rkEl('rk-h-pertemuan').style.display=p?'':'none';rkEl('rk-h-poin').style.display=p?'none':'';}
-function rkSetMode(){}
+function rkSetMode(m){
+  const w=m!=='cepat';
+  rkEl('wrapCepat').style.display=w?'none':'';rkEl('hintCepat').style.display=w?'none':'';rkEl('wrapRapor').style.display=w?'':'none';
+  ['rapor','cepat'].forEach(k=>{const on=(k==='rapor')===w;rkEl('mode-'+k).classList.toggle('active',on);rkEl('mode-'+k).setAttribute('aria-pressed',on);});
+  try{localStorage.setItem('bgy_katrol_mode',w?'rapor':'cepat');}catch(e){}
+  gaEvent('katrol_mode',{mode:w?'rapor':'cepat'});
+}
 function rkPilihMetode(v){rkEl('rk-metode').value=v;rkMetodeUI();rkSimpan();rkJadwal();}
 function rkMetodeUI(){const m=rkEl('rk-metode').value;document.querySelectorAll('.rk-mt').forEach(b=>{const on=b.dataset.mt===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});rkEl('rk-m-poin').style.display=m==='tambah'?'':'none';const mm=m==='minmax';rkEl('rk-m-minmax').style.display=mm?'':'none';rkEl('rk-m-hint').style.display=mm?'':'none';}
 /* Simpan pengaturan (bukan data siswa) di HP/laptop guru supaya tidak diisi ulang. */
@@ -2020,8 +2154,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   rkEl('rkWrap').addEventListener('paste',e=>{const t=e.target;if(!t.classList.contains('rk-c'))return;
     const teks=(e.clipboardData||window.clipboardData).getData('text');if(/[\t\n]/.test(teks.trim())){e.preventDefault();rkPasteBlok(t,teks);}});
   rkEl('rkWrap').addEventListener('focusin',e=>{if(e.target.classList.contains('rk-c'))e.target.select();});
-  let m='cepat';try{m=localStorage.getItem('bgy_katrol_mode')||'cepat';}catch(e){}
-  if(m==='rapor')rkSetMode('rapor');
+  let m='rapor';try{m=localStorage.getItem('bgy_katrol_mode')||'rapor';}catch(e){}
+  rkSetMode(m);
 });
 
 </script>
