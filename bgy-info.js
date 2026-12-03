@@ -513,10 +513,13 @@
   function snooze(tool) {
     lsSet('bgy_review_snooze_' + tool, String(Date.now() + REVIEW_SNOOZE_DAYS * 864e5));
   }
+  var TANPA_ULASAN = /^katrol-nilai$/;
   function askReview(opts) {
     opts = opts || {};
     if (!opts.force) usageHasil();
     var tool = String(opts.tool || page).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'home';
+    // Tool tanpa form ulasan (fokus ke Traktir): setelah berhasil, tawarkan Traktir saja.
+    if (!opts.force && TANPA_ULASAN.test(page)) { traktirNudge(opts.delay); return; }
     if (!opts.force) {
       var skip = reviewAsked || nudgeShown || lsGet('bgy_review_done_' + tool) ||
         Number(lsGet('bgy_review_snooze_' + tool) || 0) > Date.now() ||
@@ -1445,7 +1448,7 @@
   function promoSoal() {
     var P = PROMO_SOAL, now = Date.now();
     if (!P.aktif || now < Date.parse(P.mulai) || now >= Date.parse(P.selesai)) return;
-    if (/^\/(soal|admin)(\/|$)/.test(here)) return;
+    if (/^\/(soal|admin|katrol-nilai)(\/|$)/.test(here)) return; // Katrol Nilai: fokus ke Traktir
     var KEY = 'bgy_promo_soal', store = null, s;
     try { localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t'); store = localStorage; } catch (e) {
       try { store = sessionStorage; } catch (e2) { return; }
