@@ -79,10 +79,10 @@ main{max-width:1100px;margin:0 auto;padding:20px;width:100%;flex:1;}
 .cw-head{background:rgba(14,165,160,.08);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;}
 .cw-head b{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px;}
 .cw-head p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--text);}
-.cw-next{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 14px;border:0;border-radius:10px;background:var(--grad);color:#fff;font:inherit;font-weight:800;font-size:.875rem;cursor:pointer;white-space:nowrap;}
+.cw-next{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:10px;background:var(--grad);color:#fff;font:inherit;font-weight:800;font-size:.875rem;cursor:pointer;white-space:nowrap;}
 .cw-next:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .cw-stepnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
-.cw-stepnav .btn-sec{min-height:44px;width:100%;}
+.cw-stepnav .btn-sec,.cw-stepnav .btn-primary{min-height:48px;width:100%;margin:0;}
 .cw-stat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:12px;font-size:.875rem;}
 .cw-stat b{font-size:1rem;}
 .cw-stat .btn-sec{margin-left:auto;min-height:40px;}
@@ -135,7 +135,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .nav-wrap{position:sticky;top:60px;z-index:20;background:var(--card-bg);margin:-4px -18px 0;padding:8px 18px 8px;border-bottom:1px solid var(--border);}
 @media(max-width:640px){.nav-wrap{margin:-4px -12px 0;padding:8px 12px;}}
 .nav-sis{display:flex;gap:8px;align-items:center;}
-.more{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--border);background:none;color:var(--accent);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;}
+.more{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--blue);background:rgba(14,165,160,.12);color:var(--accent);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;}
 .nav-sis select{flex:1;min-width:0;font-weight:700;}
 .prog{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;color:var(--text-light);font-weight:700;}
 .prog .bar{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden;}
@@ -280,7 +280,7 @@ body.dark .tag.w{color:#fcd34d;}
       <div class="nav-wrap"><div class="nav-sis">
         <button class="ibtn" type="button" id="btnPrev" onclick="geser(-1)" aria-label="Siswa sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
         <select id="pilihSis" aria-label="Pilih siswa" onchange="buka(+this.value)"></select>
-        <button class="cw-next" type="button" id="btnNext" onclick="majuAtauHasil()"><span id="nextTxt">Lanjut</span> <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button class="cw-next" type="button" id="btnNext" onclick="majuAtauHasil()" aria-label="Siswa berikutnya"><span id="nextTxt" hidden></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
       <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div></div>
 
@@ -315,7 +315,7 @@ body.dark .tag.w{color:#fcd34d;}
       </div>
       <div class="cw-stepnav">
         <button class="btn-sec" type="button" onclick="lompat('cardNama')"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Daftar siswa</button>
-        <button class="btn-sec" type="button" onclick="lompat('cardHasil')">Download <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button class="btn-primary cw-fwd" type="button" onclick="lompat('cardHasil')">Download <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
     </div>
 
@@ -371,7 +371,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.8.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.9.0</div>
 </footer>
 <script>
 'use strict';
@@ -554,10 +554,10 @@ function ambilKatrol(){
 const UTAMA=10;let SEMUA={pos:false,neg:false};
 function chipHtml(list,sel,jenis){const all=SEMUA[jenis],hid=tersembunyi(jenis),ur=urutChip(jenis).filter(i=>!hid.includes(i)||sel.includes(i));
   let h=ur.map((i,p)=>{const x=list[i];return (all||p<UTAMA||sel.includes(i))?`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`:''}).join('');
-  const sisa=ur.filter((i,p)=>p>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}">+ ${sisa} pilihan lain</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}">Ringkas pilihan</button>`;return h;}
+  const sisa=ur.filter((i,p)=>p>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}" aria-expanded="false">Lihat ${sisa} pilihan lain ▾</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}" aria-expanded="true">Sembunyikan ▴</button>`;return h;}
 function buka(i){
   if(!D.sis.length)return;CUR=Math.max(0,Math.min(D.sis.length-1,i));const s=D.sis[CUR];
-  $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('nextTxt').textContent=CUR===D.sis.length-1?'Lihat hasil':'Lanjut';$('hintKosong').hidden=!!s.teks;
+  $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;{const last=CUR===D.sis.length-1;$('nextTxt').textContent=last?'Hasil':'';$('nextTxt').hidden=!last;$('btnNext').setAttribute('aria-label',last?'Lihat hasil':'Siswa berikutnya');}$('hintKosong').hidden=!!s.teks;
   $('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');
   $('manPos').value=s.mp;$('manNeg').value=s.mn;
   document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
@@ -601,7 +601,7 @@ function tampil(){
   {const jadi=D.sis.filter(x=>x.teks).length,bel=D.sis.map((x,i)=>[x,i]).filter(([x])=>!x.teks);
    $('cwStat').innerHTML=`<span><b>${jadi} dari ${D.sis.length}</b> catatan sudah jadi</span>`+(bel.length?`<button class="btn-sec" type="button" onclick="buka(${bel[0][1]});lompat('cardIsi')">Isi yang belum (${bel.length})</button>`:'');
    $('daftar').dataset.belum=bel.length?`<div class="it"><div class="it-h"><b>Belum diisi (${bel.length})</b></div><div class="cw-belum">${bel.map(([x,i])=>`<button type="button" data-a="isi" data-i="${i}">${esc(x.nama)}</button>`).join('')}</div></div>`:'';}
-  $('daftar').innerHTML=D.sis.map((s,i)=>!s.teks?'':`<div class"="it${mirip[i]?' mirip':''}"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}${mirip[i]?`<span class="tag w">mirip no. ${mirip[i].slice(0,3).join(', ')}</span>`:''}
+  $('daftar').innerHTML=D.sis.map((s,i)=>!s.teks?'':`<div class="it${mirip[i]?' mirip':''}"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}${mirip[i]?`<span class="tag w">mirip no. ${mirip[i].slice(0,3).join(', ')}</span>`:''}
     <button class="ibtn" type="button" data-a="isi" data-i="${i}" aria-label="Isi catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button>
     ${s.teks?`<button class="ibtn" type="button" data-a="salin" data-i="${i}" aria-label="Salin catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="ibtn" type="button" data-a="hapus" data-i="${i}" aria-label="Hapus catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>`:''}</div>
     <p class="${s.teks?'':'kosong'}">${s.teks?esc(s.teks):''}</p></div>`).join('')+$('daftar').dataset.belum;
@@ -684,7 +684,7 @@ let _ht;$('hasilTeks').addEventListener('input',e=>{const s=D.sis[CUR];s.teks=e.
 /* ── Halaman ── */
 let LANGKAH=0;const KARTU={1:'cardNama',2:'cardIsi',3:'cardHasil'};
 const PANDU={1:['Langkah 1: Masukkan nama siswa','Ketik atau tempel nama, impor dari Excel, atau ambil dari Katrol Nilai. Pilih jenjang supaya bahasanya pas.'],
- 2:['Langkah 2: Ketuk sikap tiap siswa','Pilih nilai umumnya, lalu ketuk sikap baik dan yang perlu ditingkatkan. Catatannya muncul di bawah. Pindah siswa lewat tombol di atas.'],
+ 2:['Langkah 2: Ketuk sikap tiap siswa','Pilih nilai umumnya, lalu ketuk sikap baik dan yang perlu ditingkatkan. Catatannya muncul di bawah. Tombol ‹ › di samping nama untuk pindah siswa.'],
  3:['Langkah 3: Download hasilnya','Download Word, lalu salin catatan tiap siswa ke e-Rapor. Data hanya ada di HP/laptop ini.']};
 function aturLangkah(){const ada=D.sis.length>0;if(!LANGKAH)LANGKAH=ada?2:1;if(!ada)LANGKAH=1;
   Object.entries(KARTU).forEach(([n,id])=>{const el=$(id);if(el)el.hidden=+n!==LANGKAH||(!ada&&+n>1);});
