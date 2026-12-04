@@ -509,6 +509,9 @@ body.dark .rk-pr-A{color:#34d399;} body.dark .rk-pr-B{color:#60a5fa;} body.dark 
 .rk-dno{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
 .rk-dok{background:var(--blue);border:0;color:#fff;}
 .rk-dok.b{background:#dc2626;}
+.rk-fbt{width:100%;min-height:88px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);resize:vertical;margin-bottom:10px;}
+.rk-dsg.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.rk-fbl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:14px;border:1px dashed var(--border);border-radius:12px;background:none;color:var(--blue);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;}
 .rk-save{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--border);border-radius:12px;font-size:.8125rem;color:var(--text-light);line-height:1.5;}
 .rk-save p{margin:4px 0 10px;}
 .rk-saved{display:flex;align-items:center;gap:6px;font-weight:700;color:#059669;}
@@ -722,7 +725,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.19.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.20.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -1066,7 +1069,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.19.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.20.0</div>
 </footer>
 
 <script>
@@ -1881,6 +1884,30 @@ function rkChips(){
   rkEl('rkMapelJudul').textContent=rkM().nama;
 }
 /* ── Dialog modern (ganti alert/confirm/prompt bawaan browser) ── */
+/* ── Kritik & saran: muncul sekali setelah berhasil download Excel, tidak di awal buka ── */
+const RK_FB='bgy_katrol_saran';
+function rkSaranOtomatis(){let s={};try{s=JSON.parse(localStorage.getItem(RK_FB))||{};}catch(e){}if(s.sampai>Date.now()||document.querySelector('.rk-dlg'))return;setTimeout(()=>rkSaran(),2500);}
+function rkSaranTunda(hari){try{localStorage.setItem(RK_FB,JSON.stringify({sampai:Date.now()+hari*864e5}));}catch(e){}}
+function rkSaran(){
+  if(document.querySelector('.rk-dlg'))return;
+  const d=document.createElement('div');d.className='rk-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','rkFbT');
+  const pil=['Lancar, mudah dipakai','Ada yang bikin bingung','Punya saran / ide'];
+  d.innerHTML=`<div class="rk-dbox"><div class="rk-dic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div><h3 class="rk-dt" id="rkFbT">Gimana, gampang dipakai?</h3><p class="rk-dp">Kalau ada langkah yang bikin bingung atau punya saran, ceritakan saja. Masukan Bapak/Ibu langsung dipakai untuk memperbaiki tool ini.</p><div class="rk-dsgs" role="group" aria-label="Pilih salah satu">${pil.map((p,i)=>`<button type="button" class="rk-dsg" data-p="${i}">${p}</button>`).join('')}</div><textarea class="rk-fbt" maxlength="500" placeholder="Contoh: saya bingung di langkah Bobot, maksud persen itu apa?" aria-label="Tulis kritik atau saran" hidden></textarea><div class="rk-dbt"><button type="button" class="rk-dno">Nanti saja</button><button type="button" class="rk-dok" disabled>Kirim lewat WA</button></div></div>`;
+  document.body.appendChild(d);
+  const ta=d.querySelector('.rk-fbt'),ok=d.querySelector('.rk-dok');let p=-1;
+  const tutup=hari=>{rkSaranTunda(hari);d.classList.remove('on');setTimeout(()=>d.remove(),180);};
+  d.querySelectorAll('.rk-dsg').forEach(b=>b.onclick=()=>{p=+b.dataset.p;d.querySelectorAll('.rk-dsg').forEach(x=>x.classList.toggle('on',x===b));
+    if(p===0){ta.hidden=true;ok.disabled=false;ok.textContent='Selesai';}else{ta.hidden=false;ok.disabled=false;ok.textContent='Kirim lewat WA';ta.focus();}});
+  ok.onclick=()=>{if(p===0){gaEvent('katrol_saran',{p:'lancar'});tutup(60);showToast('Terima kasih, Bapak/Ibu!');return;}
+    const isi=ta.value.trim();if(isi.length<3){ta.focus();showToast('Tulis sedikit dulu ya, biar kami paham.');return;}
+    gaEvent('katrol_saran',{p:p===1?'bingung':'saran'});
+    window.open(window.bgyWaUrl?bgyWaUrl('Halo Pak Choy, saya pakai Katrol Nilai.\n'+pil[p]+':\n'+isi):'https://wa.me/','_blank','noopener');tutup(60);};
+  d.querySelector('.rk-dno').onclick=()=>tutup(30);
+  d.addEventListener('click',e=>{if(e.target===d)tutup(30);});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup(30);});
+  requestAnimationFrame(()=>{d.classList.add('on');d.querySelector('.rk-dsg').focus();});
+  gaEvent('katrol_saran',{p:'tampil'});
+}
 function rkDialog(o){return new Promise(res=>{
   const d=document.createElement('div');d.className='rk-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   const sar=(o.saran||[]).map(s=>`<button type="button" class="rk-dsg">${rkEsc(s)}</button>`).join('');
@@ -2025,7 +2052,7 @@ function rkRingkas(){
   const erapor='<h3 class="rk-h3">Salin nilai ke e-Rapor</h3><p class="rk-note">Ketuk mapel untuk menyalin nilai rapornya (satu nilai per baris, urut seperti tabel di atas). Di template e-Rapor, klik sel nilai siswa pertama lalu tempel. Pastikan <b>urutan nama siswa sama</b> dengan e-Rapor.</p><div class="rk-erg">'+kol.map(m=>`<button type="button" class="btn-sm" data-er="${m.id}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> ${rkEsc(RK_SINGKAT[m.nama]||m.nama)}</button>`).join('')+'</div>';
   el.innerHTML='<p class="rk-note">Ketuk nama siswa untuk melihat semua nilainya.</p><div class="rk-leg"><span class="l">Merah muda = di bawah KKTP '+cfg.kktp+'</span><span class="a">'+kol.length+' mapel</span></div>'+
     '<div class="rk-wrap"><table class="rk-sheet rk-sum"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
-    '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><button type="button" class="rk-rn rk-sbtn" data-sis="${baris.indexOf(b)}">${rkEsc(b.nama)}</button><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+erapor+anHtml+chart+perluHtml;
+    '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><button type="button" class="rk-rn rk-sbtn" data-sis="${baris.indexOf(b)}">${rkEsc(b.nama)}</button><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+erapor+anHtml+chart+perluHtml+'<button type="button" class="rk-fbl" onclick="rkSaran()"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Bingung atau punya saran? Ceritakan ke kami</button>';
   el.onclick=e=>{const t=e.target.closest('[data-sis]');if(t)rkKartuSiswa(+t.dataset.sis);const c=e.target.closest('[data-er]');if(c)rkSalinERapor(c.dataset.er);};
 }
 /* ── Langkah-langkah (wizard) supaya guru tidak bingung ── */
@@ -2295,7 +2322,7 @@ function rkExport(jenis){
       ...RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k,n])=>[n,cfg.bobot[k]])]);
     set['!cols']=[{wch:22},{wch:50}];XLSX.utils.book_append_sheet(wb,set,'Pengaturan');
     XLSX.writeFile(wb,'nilai_rapor'+(rkEl('rk-kelas').value.trim()?'_'+rkEl('rk-kelas').value.trim().replace(/[^\w-]+/g,'_'):'')+'.xlsx');
-    showToast('Excel diunduh: Ringkasan + '+RK.mapel.filter(m=>rkTabelMapel(m.id,cfg)).length+' sheet mapel.');
+    showToast('Excel diunduh: Ringkasan + '+RK.mapel.filter(m=>rkTabelMapel(m.id,cfg)).length+' sheet mapel.');rkSaranOtomatis();
   }else if(jenis==='csv'){
     const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
     const judul=(ring?'Ringkasan Nilai Rapor':'Nilai Rapor '+rkM().nama)+(rkJudul()?' - '+rkJudul():'');
