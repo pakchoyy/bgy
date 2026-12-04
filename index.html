@@ -1162,7 +1162,7 @@ a { text-decoration: none; color: inherit; }
     <div class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-katrol"/></svg></div>
     Katrol Nilai
   </a>
-  <a href="/catatan-wali/" class="nav-item">
+  <a href="/catatan-walas/" class="nav-item">
     <div class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-catatan"/></svg></div>
     Catatan Wali Kelas
   </a>
@@ -1431,7 +1431,7 @@ a { text-decoration: none; color: inherit; }
       <div class="tool-desc">Hitung &amp; katrol nilai siswa otomatis — input nilai mentah, dapatkan hasil akhir yang adil &amp; proporsional.</div>
       <div class="tool-arrow">→</div>
     </a>
-    <a data-cat="administrasi" href="/catatan-wali/" class="tool-card" data-icon="catatan">
+    <a data-cat="administrasi" href="/catatan-walas/" class="tool-card" data-icon="catatan">
       <div class="tool-card-top">
         <div class="tool-icon-wrap"><svg class="ic" aria-hidden="true"><use href="#i-catatan"/></svg></div>
         <span class="tool-badge badge-free">Gratis Full</span>
@@ -1775,7 +1775,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const URL_='https://xtmpiqpmwirsrcsphsto.supabase.co';
   const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w';
   const H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
-  const TOOLS={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-wali':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','home':'Bantu Guru Yuk'};
+  const TOOLS={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','home':'Bantu Guru Yuk'};
   const COLORS=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stars=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(5-n)+'</span>';

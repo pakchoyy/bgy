@@ -132,23 +132,33 @@
   },
   "redirects": [
     {
-      "source": "/catatan-walas",
-      "destination": "/catatan-wali/",
-      "permanent": true
-    },
-    {
-      "source": "/catatan-walas/",
-      "destination": "/catatan-wali/",
-      "permanent": true
-    },
-    {
       "source": "/walas",
-      "destination": "/catatan-wali/",
+      "destination": "/catatan-walas/",
       "permanent": true
     },
     {
       "source": "/walas/",
-      "destination": "/catatan-wali/",
+      "destination": "/catatan-walas/",
+      "permanent": true
+    },
+    {
+      "source": "/catatan-wali",
+      "destination": "/catatan-walas/",
+      "permanent": true
+    },
+    {
+      "source": "/catatan-wali/",
+      "destination": "/catatan-walas/",
+      "permanent": true
+    },
+    {
+      "source": "/catatan-wali/index.html",
+      "destination": "/catatan-walas/",
+      "permanent": true
+    },
+    {
+      "source": "/catatan-wali/manifest.json",
+      "destination": "/catatan-walas/",
       "permanent": true
     }
   ]

@@ -1,10 +1,10 @@
 {
-  "id": "/catatan-wali/",
+  "id": "/catatan-walas/",
   "name": "Bantu Guru Yuk | Catatan Wali Kelas",
   "short_name": "Catatan Wali",
   "description": "Catatan wali kelas rapor SD otomatis dengan sapaan Ananda.",
-  "start_url": "/catatan-wali/",
-  "scope": "/catatan-wali/",
+  "start_url": "/catatan-walas/",
+  "scope": "/catatan-walas/",
   "display": "standalone",
   "background_color": "#f0f4f8",
   "theme_color": "#0ea5a0",
