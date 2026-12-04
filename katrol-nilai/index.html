@@ -509,6 +509,13 @@ body.dark .rk-pr-A{color:#34d399;} body.dark .rk-pr-B{color:#60a5fa;} body.dark 
 .rk-dno{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
 .rk-dok{background:var(--blue);border:0;color:#fff;}
 .rk-dok.b{background:#dc2626;}
+.rk-ajak{position:fixed;left:50%;width:min(calc(100% - 24px),480px);z-index:61;display:flex;align-items:center;gap:10px;padding:8px 6px 8px 12px;border-radius:14px;background:var(--card-bg);color:var(--text);border:1px solid var(--border);box-shadow:0 6px 20px rgba(15,23,42,.18);transform:translate(-50%,12px);opacity:0;transition:opacity .25s,transform .25s;}
+.rk-ajak.on{opacity:1;transform:translate(-50%,0);}
+.rk-ajak>.ic{flex:none;width:20px;height:20px;color:var(--blue);}
+.rk-ajak p{flex:1;margin:0;font-size:.8125rem;line-height:1.35;}
+.rk-ajak .rk-ajb{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;}
+.rk-ajak .rk-ajx{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--text-light);cursor:pointer;border-radius:10px;}
+@media (prefers-reduced-motion:reduce){.rk-ajak{transition:none;}}
 .rk-fbt{width:100%;min-height:88px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);resize:vertical;margin-bottom:10px;}
 .rk-dsg.on{background:var(--blue);border-color:var(--blue);color:#fff;}
 .rk-fbl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:14px;border:1px dashed var(--border);border-radius:12px;background:none;color:var(--blue);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;}
@@ -725,7 +732,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.20.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.20.1</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -1069,7 +1076,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.20.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.20.1</div>
 </footer>
 
 <script>
@@ -1471,6 +1478,7 @@ async function prosesKatrol(){
       window.bgyTraktirIsi&&bgyTraktirIsi();
 
       window._hasil = hasil; window._kkm = kkm; window._judulKelas = judulKelas; window._mLabel = mLabel[metode];
+      rkSaranOtomatis();
       kcSimpanRiwayat({judul:judulKelas,label:mLabel[metode],n:hasil.length,rata:rataKatrol});
       gaEvent('katrol_nilai_selesai', {
         metode: metode,
@@ -1886,7 +1894,23 @@ function rkChips(){
 /* ── Dialog modern (ganti alert/confirm/prompt bawaan browser) ── */
 /* ── Kritik & saran: muncul sekali setelah berhasil download Excel, tidak di awal buka ── */
 const RK_FB='bgy_katrol_saran';
-function rkSaranOtomatis(){let s={};try{s=JSON.parse(localStorage.getItem(RK_FB))||{};}catch(e){}if(s.sampai>Date.now()||document.querySelector('.rk-dlg'))return;setTimeout(()=>rkSaran(),2500);}
+let RK_AJAK_T=0,RK_AJAK_SUDAH=false;
+/* Ajakan kecil (bukan popup) muncul 6 detik setelah hasil tampil, sekali per kunjungan; tidak menutupi pekerjaan. */
+function rkSaranOtomatis(){let s={};try{s=JSON.parse(localStorage.getItem(RK_FB))||{};}catch(e){}if(RK_AJAK_SUDAH||s.sampai>Date.now())return;clearTimeout(RK_AJAK_T);RK_AJAK_T=setTimeout(rkAjak,6000);}
+function rkAjak(){
+  if(RK_AJAK_SUDAH||document.querySelector('.rk-dlg,.rk-ajak'))return;
+  const diRapor=rkEl('wrapRapor')&&rkEl('wrapRapor').offsetParent!==null;if(diRapor&&RK_STEP!==5)return;
+  RK_AJAK_SUDAH=true;const nav=document.querySelector('.rk-nav');const adaNav=nav&&nav.getBoundingClientRect().height>0;
+  const a=document.createElement('div');a.className='rk-ajak';a.setAttribute('role','status');
+  a.style.bottom=`calc(var(--rkbot,0px) + ${adaNav?nav.offsetHeight+16:12}px)`;
+  a.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><p><b>Ada yang bikin bingung?</b><br>Ceritakan, biar kami perbaiki.</p><button type="button" class="rk-ajb">Ceritakan</button><button type="button" class="rk-ajx" aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>';
+  document.body.appendChild(a);requestAnimationFrame(()=>a.classList.add('on'));
+  const hilang=()=>{a.classList.remove('on');setTimeout(()=>a.remove(),250);};
+  a.querySelector('.rk-ajb').onclick=()=>{hilang();rkSaran();};
+  a.querySelector('.rk-ajx').onclick=()=>{hilang();rkSaranTunda(14);gaEvent('katrol_saran',{p:'tutup_ajak'});};
+  setTimeout(()=>{if(a.isConnected)hilang();},20000);
+  gaEvent('katrol_saran',{p:'ajak'});
+}
 function rkSaranTunda(hari){try{localStorage.setItem(RK_FB,JSON.stringify({sampai:Date.now()+hari*864e5}));}catch(e){}}
 function rkSaran(){
   if(document.querySelector('.rk-dlg'))return;
@@ -2078,6 +2102,7 @@ function rkLangkah(n){
   RK_STEP=n;try{localStorage.setItem('bgy_katrol_step',n);}catch(e){}
   document.querySelectorAll('#wrapRapor [data-step]').forEach(el=>el.classList.toggle('rk-on',el.dataset.step.split(' ').includes(String(n))));
   if(n>=4)rkSetView(n===4?'nilai':'ringkas');
+  if(n===5)rkSaranOtomatis();else{clearTimeout(RK_AJAK_T);const aj=document.querySelector('.rk-ajak');if(aj)aj.remove();}
   rkStepUI();
   const top=rkEl('wrapRapor').getBoundingClientRect().top+scrollY-70;if(scrollY>top)scrollTo({top,behavior:'smooth'});
   gaEvent('katrol_langkah',{n});
@@ -2322,7 +2347,7 @@ function rkExport(jenis){
       ...RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k,n])=>[n,cfg.bobot[k]])]);
     set['!cols']=[{wch:22},{wch:50}];XLSX.utils.book_append_sheet(wb,set,'Pengaturan');
     XLSX.writeFile(wb,'nilai_rapor'+(rkEl('rk-kelas').value.trim()?'_'+rkEl('rk-kelas').value.trim().replace(/[^\w-]+/g,'_'):'')+'.xlsx');
-    showToast('Excel diunduh: Ringkasan + '+RK.mapel.filter(m=>rkTabelMapel(m.id,cfg)).length+' sheet mapel.');rkSaranOtomatis();
+    showToast('Excel diunduh: Ringkasan + '+RK.mapel.filter(m=>rkTabelMapel(m.id,cfg)).length+' sheet mapel.');
   }else if(jenis==='csv'){
     const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
     const judul=(ring?'Ringkasan Nilai Rapor':'Nilai Rapor '+rkM().nama)+(rkJudul()?' - '+rkJudul():'');
