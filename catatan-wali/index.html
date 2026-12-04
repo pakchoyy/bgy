@@ -107,7 +107,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .sum span{font-size:.8rem;color:var(--text-light);}
 .sum .btn-sec{margin-left:auto;}
 /* navigasi siswa */
+.nav-wrap{position:sticky;top:60px;z-index:20;background:var(--card-bg);margin:-4px -18px 0;padding:8px 18px 8px;border-bottom:1px solid var(--border);}
+@media(max-width:640px){.nav-wrap{margin:-4px -12px 0;padding:8px 12px;}}
 .nav-sis{display:flex;gap:8px;align-items:center;}
+.more{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--border);background:none;color:var(--accent);font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer;}
 .nav-sis select{flex:1;min-width:0;font-weight:700;}
 .prog{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;color:var(--text-light);font-weight:700;}
 .prog .bar{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden;}
@@ -233,12 +236,12 @@ body.dark .hasil-h{color:#6ee7b7;}
 
     <div class="card" id="cardIsi" hidden>
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 2. Isi Catatan per Siswa</div>
-      <div class="nav-sis">
+      <div class="nav-wrap"><div class="nav-sis">
         <button class="ibtn" type="button" id="btnPrev" onclick="geser(-1)" aria-label="Siswa sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
         <select id="pilihSis" aria-label="Pilih siswa" onchange="buka(+this.value)"></select>
         <button class="ibtn" type="button" id="btnNext" onclick="geser(1)" aria-label="Siswa berikutnya"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
-      <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div>
+      <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div></div>
 
       <div class="sec">
         <label class="lb">Secara umum, Ananda ini…</label>
@@ -251,15 +254,15 @@ body.dark .hasil-h{color:#6ee7b7;}
       <div class="sec">
         <div class="sec-h pos"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> Sikap baiknya <small id="nPos">0 dipilih</small></div>
         <div class="chips pos" id="chipPos"></div>
-        <input type="text" class="manual" id="manPos" maxlength="120" placeholder="Tambah sendiri, pisah koma. Contoh: pandai menggambar"/>
+        <input type="text" class="manual" id="manPos" maxlength="120" placeholder="Tulis sendiri, contoh: pandai menggambar"/>
       </div>
       <div class="sec">
         <div class="sec-h neg"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Perlu ditingkatkan <small id="nNeg">0 dipilih</small></div>
         <div class="chips neg" id="chipNeg"></div>
-        <input type="text" class="manual" id="manNeg" maxlength="120" placeholder="Tambah sendiri, pisah koma. Contoh: membaca lancar"/>
+        <input type="text" class="manual" id="manNeg" maxlength="120" placeholder="Tulis sendiri, contoh: membaca lancar"/>
       </div>
-      <p class="hint">Pilih 2–4 di tiap bagian supaya catatan tidak terlalu panjang.</p>
-      <button class="btn-primary" type="button" onclick="buat()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Buat Catatan</button>
+      <p class="hint">Pilih 2–4 di tiap bagian. Catatan langsung tersusun di bawah setiap kali Bapak/Ibu mengetuk.</p>
+      <button class="btn-primary" type="button" onclick="buat()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Lihat Catatan</button>
 
       <div class="hasil" id="hasilBox" hidden>
         <div class="hasil-h"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Catatan untuk <b id="hasilNama"></b><span id="hasilCnt"></span></div>
@@ -304,7 +307,7 @@ body.dark .hasil-h{color:#6ee7b7;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.1.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.1.1</div>
 </footer>
 <script>
 'use strict';
@@ -341,9 +344,9 @@ const BUKA={
  b:['Ananda {N} menunjukkan perkembangan yang baik selama semester ini.','Selama semester ini, Ananda {N} mengikuti kegiatan belajar dengan baik.','Ananda {N} telah berusaha dengan baik selama semester ini.','Secara umum, Ananda {N} menjalani semester ini dengan baik.'],
  pb:['Ananda {N} sudah menunjukkan usahanya selama semester ini.','Selama semester ini, Ananda {N} terus belajar dan berkembang.','Ananda {N} memiliki potensi yang masih dapat terus dikembangkan.','Ananda {N} sudah mulai menunjukkan kemajuan selama semester ini.']
 };
-const KUAT=['Di kelas, Ananda {L}.','Ananda dikenal {L}.','Hal yang patut dibanggakan, Ananda {L}.','Sehari-hari, Ananda {L}.','Ananda terlihat {L}.'];
+const KUAT=['Di kelas, Ananda {L}.','Ananda dikenal {L}.','Hal yang patut dibanggakan, Ananda {L}.','Sehari-hari, Ananda {L}.','Selama di sekolah, Ananda {L}.'];
 const SARAN={
- n:['Ananda masih perlu meningkatkan {L}.','Hal yang perlu ditingkatkan adalah {L}.','Ke depan, Ananda perlu terus melatih {L}.'],
+ n:['Ananda masih perlu meningkatkan {L}.','Hal yang perlu ditingkatkan adalah {L}.','Ke depan, Ananda perlu lebih memperhatikan {L}.'],
  v:['Ke depan, Ananda diharapkan dapat {L}.','Ananda masih perlu belajar untuk {L}.','Akan lebih baik lagi jika Ananda dapat {L}.']
 };
 const BANTU={sb:'',b:'',pb:' dengan bimbingan guru dan orang tua'};
@@ -361,6 +364,7 @@ function rangkai(s,idx){
   const nama=sapa(s.nama)||'Ananda';
   let pos=s.pos.map(i=>POS[i][1]).concat(pecah(s.mp));
   let neg=s.neg.map(i=>({n:NEG[i][1],v:NEG[i][2]})).concat(pecah(s.mn).map(x=>({n:x,v:'meningkatkan '+x})));
+  {const b=pos.filter(x=>/^bersikap /.test(x));if(b.length>1){const i=pos.indexOf(b[0]);pos=pos.filter(x=>!/^bersikap /.test(x));pos.splice(i,0,'bersikap '+gabung(b.map(x=>x.slice(9))));}}
   if(ringkas){pos=pos.slice(0,3);neg=neg.slice(0,2);}
   const out=[pilih(BUKA[lv],k).replace('{N}',nama)];
   if(pos.length)out.push(pilih(KUAT,k+s.seed).replace('{L}',gabung(pos)));
@@ -410,7 +414,9 @@ function ambilKatrol(){
 }
 
 /* ── Isi per siswa ── */
-function chipHtml(list,sel,jenis){return list.map((x,i)=>`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`).join('');}
+const UTAMA=10;let SEMUA={pos:false,neg:false};
+function chipHtml(list,sel,jenis){const all=SEMUA[jenis];let h=list.map((x,i)=>(all||i<UTAMA||sel.includes(i))?`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`:'').join('');
+  const sisa=list.filter((x,i)=>i>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}">+ ${sisa} pilihan lain</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}">Ringkas pilihan</button>`;return h;}
 function buka(i){
   if(!D.sis.length)return;CUR=Math.max(0,Math.min(D.sis.length-1,i));const s=D.sis[CUR];
   $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('btnNext').disabled=CUR===D.sis.length-1;
@@ -419,6 +425,7 @@ function buka(i){
   document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
   hitungPilih();tampilHasil();
 }
+function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim();s.teks=ada?rangkai(s,CUR):'';simpan();tampilHasil();tampil();}
 function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pecah(s.mp).length)+' dipilih';$('nNeg').textContent=(s.neg.length+pecah(s.mn).length)+' dipilih';}
 function tampilHasil(){
   const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;if(!s.teks)return;
@@ -426,7 +433,7 @@ function tampilHasil(){
   $('btnLanjut').hidden=CUR===D.sis.length-1;
 }
 function hitungKar(){const n=$('hasilTeks').value.length;$('hasilCnt').textContent=n+' karakter';}
-function geser(d){buka(CUR+d);lompat('cardIsi');}
+function geser(d){SEMUA={pos:false,neg:false};buka(CUR+d);lompat('cardIsi');}
 function buat(){
   const s=D.sis[CUR];
   if(!s.pos.length&&!s.neg.length&&!s.mp.trim()&&!s.mn.trim()){toast('Ketuk minimal satu sikap dulu ya.');return;}
@@ -479,16 +486,18 @@ function dialog(o){return new Promise(res=>{
 
 /* ── Event ── */
 document.addEventListener('click',e=>{
-  const c=e.target.closest('.chip');if(c){const s=D.sis[CUR],arr=c.dataset.j==='pos'?s.pos:s.neg,i=+c.dataset.i,k=arr.indexOf(i);if(k<0)arr.push(i);else arr.splice(k,1);c.setAttribute('aria-pressed',k<0);hitungPilih();simpan();return;}
-  const l=e.target.closest('#segLevel button');if(l){D.sis[CUR].lv=l.dataset.l;document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b===l));simpan();return;}
+  const c=e.target.closest('.chip');if(c){const s=D.sis[CUR],arr=c.dataset.j==='pos'?s.pos:s.neg,i=+c.dataset.i,k=arr.indexOf(i);if(k<0)arr.push(i);else arr.splice(k,1);c.setAttribute('aria-pressed',k<0);hitungPilih();langsung();return;}
+  const m=e.target.closest('[data-more]');if(m){const j=m.dataset.more;SEMUA[j]=!SEMUA[j];const s=D.sis[CUR];$(j==='pos'?'chipPos':'chipNeg').innerHTML=chipHtml(j==='pos'?POS:NEG,j==='pos'?s.pos:s.neg,j);return;}
+  const l=e.target.closest('#segLevel button');if(l){D.sis[CUR].lv=l.dataset.l;document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b===l));langsung();return;}
   const p=e.target.closest('#segPanjang button');if(p){D.panjang=p.dataset.p;simpan();tampil();toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
   const a=e.target.closest('#daftar [data-a]');if(a){const i=+a.dataset.i;
     if(a.dataset.a==='isi'){buka(i);lompat('cardIsi');}
     else if(a.dataset.a==='salin')salinSatu(i);
     else dialog({judul:'Hapus catatan '+sapa(D.sis[i].nama)+'?',teks:'Pilihan sikapnya tetap ada, jadi bisa dibuat lagi.',ok:'Hapus',bahaya:true}).then(ok=>{if(!ok)return;D.sis[i].teks='';D.sis[i].edit=false;simpan();tampil();if(i===CUR)tampilHasil();});}
 });
-$('manPos').addEventListener('input',e=>{D.sis[CUR].mp=e.target.value;hitungPilih();simpan();});
-$('manNeg').addEventListener('input',e=>{D.sis[CUR].mn=e.target.value;hitungPilih();simpan();});
+let _lt;const tunda=()=>{clearTimeout(_lt);_lt=setTimeout(langsung,500);};
+$('manPos').addEventListener('input',e=>{D.sis[CUR].mp=e.target.value;hitungPilih();simpan();tunda();});
+$('manNeg').addEventListener('input',e=>{D.sis[CUR].mn=e.target.value;hitungPilih();simpan();tunda();});
 let _ht;$('hasilTeks').addEventListener('input',e=>{const s=D.sis[CUR];s.teks=e.target.value;s.edit=true;hitungKar();simpan();clearTimeout(_ht);_ht=setTimeout(tampil,600);});
 
 /* ── Halaman ── */
