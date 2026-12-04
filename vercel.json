@@ -129,5 +129,27 @@
     "api/generate-soal.js": {
       "maxDuration": 180
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/catatan-walas",
+      "destination": "/catatan-wali/",
+      "permanent": true
+    },
+    {
+      "source": "/catatan-walas/",
+      "destination": "/catatan-wali/",
+      "permanent": true
+    },
+    {
+      "source": "/walas",
+      "destination": "/catatan-wali/",
+      "permanent": true
+    },
+    {
+      "source": "/walas/",
+      "destination": "/catatan-wali/",
+      "permanent": true
+    }
+  ]
 }
