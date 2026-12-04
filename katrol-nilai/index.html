@@ -553,6 +553,32 @@ body.dark .rk-saved{color:#34d399;}
 .kc-rwh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 6px;font-size:.875rem;}
 .kc-rwh span{font-size:.75rem;color:var(--text-light);}
 .kc-it{display:flex;align-items:center;gap:4px;border-top:1px solid var(--border);}
+.rk-cadinfo{font-size:.75rem;color:var(--text-light);margin:-4px 0 8px;}
+.rk-cadinfo.w{display:flex;gap:6px;align-items:flex-start;color:#b45309;background:rgba(245,158,11,.1);border-radius:8px;padding:8px 10px;margin:0 0 10px;font-weight:600;}
+body.dark .rk-cadinfo.w{color:#fbbf24;}
+.rk-cadinfo .ic{width:16px;height:16px;flex:none;margin-top:1px;}
+#rkWrap input.rk-c.rk-miss{background:#ffedd5;box-shadow:inset 0 0 0 2px #fb923c;}
+body.dark #rkWrap input.rk-c.rk-miss{background:rgba(251,146,60,.2);}
+.rk-misswarn{display:flex;gap:6px;align-items:flex-start;color:#9a3412;}
+body.dark .rk-misswarn{color:#fdba74;}
+.rk-misskot{flex:none;width:14px;height:14px;border-radius:3px;background:#ffedd5;box-shadow:inset 0 0 0 2px #fb923c;margin-top:2px;}
+.rk-sbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(14,165,160,.45);text-underline-offset:3px;min-height:40px;}
+.rk-rank .rk-sbtn{min-height:0;}
+.rk-erg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.rk-erg .btn-sm{min-height:40px;display:inline-flex;align-items:center;gap:5px;}
+.rk-sis{max-height:88vh;overflow-y:auto;}
+.rk-sish{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;}
+.rk-sisr{text-align:center;flex:none;background:rgba(14,165,160,.12);color:var(--blue);border-radius:12px;padding:6px 12px;}
+.rk-sisr b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;}
+.rk-sisr small{font-size:.75rem;}
+.rk-sisg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px;}
+.rk-sisg div{border:1px solid var(--border);border-radius:10px;padding:8px;text-align:center;}
+.rk-sisg b{display:block;font-size:1rem;font-variant-numeric:tabular-nums;}
+.rk-sisg small{font-size:.75rem;color:var(--text-light);}
+.rk-sist table{width:100%;border-collapse:collapse;font-size:.8125rem;}
+.rk-sist th{text-align:left;font-size:.75rem;color:var(--text-light);padding:4px 6px;border-bottom:1px solid var(--border);}
+.rk-sist td{padding:8px 6px;border-bottom:1px solid var(--border);}
+.rk-sist td.n{font-variant-numeric:tabular-nums;font-weight:700;}
 .rk-rs{font-weight:700;font-variant-numeric:tabular-nums;}
 .rk-sheet td.rk-o{background:rgba(100,116,139,.1);text-align:center;padding:0 8px;min-width:60px;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600;}
 .rk-sheet td.rk-o.rk-fin{color:#0d7a8a;font-weight:800;background:rgba(14,165,160,.12);}
@@ -696,7 +722,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 <main>
   <div class="card">
     <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Aplikasi</div>
-    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.18.0</p>
+    <p style="font-size:.82rem;color:var(--text-light);margin-bottom:10px;">Bantu Guru Yuk — Katrol Nilai · v26.19.0</p>
     <p style="font-size:.85rem;color:var(--text);line-height:1.8;margin-bottom:12px;"><b>Aplikasi Katrol Nilai</b> hadir untuk membantu guru SD mengolah nilai siswa secara otomatis, cepat, dan akurat menggunakan berbagai metode katrol.</p>
     <h4 style="font-size:.82rem;font-weight:700;margin:12px 0 6px;">Fitur</h4>
     <ul style="font-size:.82rem;color:var(--text);line-height:2.2;padding-left:18px;">
@@ -1021,9 +1047,10 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
   </div>
   <div class="rk-save">
     <div id="rkSaved" class="rk-saved" aria-live="polite"></div>
-    <p>Data tersimpan di HP/laptop ini saja. Tutup halaman lalu buka lagi, pekerjaan langsung lanjut. Mau pindah perangkat? Pakai cadangan.</p>
+    <p>Data tersimpan di HP/laptop ini saja. Tutup halaman lalu buka lagi, pekerjaan langsung lanjut. Cadangan menyimpan <b>semua kelas</b> sekaligus, buka di perangkat lain untuk melanjutkan.</p>
+    <div id="rkCadInfo" class="rk-cadinfo"></div>
     <div class="rk-savebt">
-      <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan</button>
+      <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan semua kelas</button>
       <label class="btn-sm rk-open"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="rkBukaCadangan(this)" hidden/></label>
     </div>
   </div>
@@ -1039,7 +1066,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
 
 <div data-bgy-info></div><footer>
   <div class="footer-title">Katrol Nilai</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.18.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank">pak.choyy</a> &bull; v26.19.0</div>
 </footer>
 
 <script>
@@ -1913,6 +1940,11 @@ function rkHitungLive(){
   document.querySelectorAll('#rkWrap td.rk-o').forEach(td=>{td.textContent='';td.className='rk-o';});
   const {siswa,out}=rkHitungMapel(rkM().id,cfg);
   if(!out||!Object.keys(cfg.bobot).length){st.innerHTML='';inf.innerHTML=Object.keys(cfg.bobot).length?'':'<p class="rk-note rk-warn">Centang minimal satu komponen di Bobot Komponen.</p>';rkSimpanData();return;}
+  document.querySelectorAll('#rkWrap input.rk-miss').forEach(e=>e.classList.remove('rk-miss'));
+  let kurang=0;
+  rkKolom().slice(1).forEach(c=>{if(['s','i','a'].includes(c.f))return;
+    const isi=siswa.filter(s=>String(rkGet(s.r,c.f)??'').trim()!=='');if(!isi.length)return;
+    siswa.forEach(s=>{if(String(rkGet(s.r,c.f)??'').trim()===''&&RK.siswa[s.r].nama.trim()){const e=document.querySelector(`#rkWrap input[data-r="${s.r}"][data-f="${c.f}"]`);if(e){e.classList.add('rk-miss');kurang++;}}});});
   const rows=out.rows;
   rows.forEach((x,i)=>{
     const r=siswa[i].r,set=(o,v,cls)=>{const td=document.querySelector(`#rkWrap td[data-o="${o}"][data-r="${r}"]`);if(td){td.textContent=v;if(cls)td.classList.add(cls);}};
@@ -1934,7 +1966,7 @@ function rkHitungLive(){
   if(cfg.mode==='A')info='Tidak dikatrol. Kehadiran, sikap, dan keaktifan tetap ikut menambah nilai sesuai bobotnya.';
   const lbl={harian:'Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
   const kosong=Object.keys(cfg.bobot).filter(k=>rows.every(x=>x.v[k]===null||x.v[k]===undefined));
-  inf.innerHTML='<p class="rk-note">'+rkEsc(info)+'</p>'+(kosong.length?'<p class="rk-note rk-warn">Kolom '+rkEsc(kosong.map(k=>lbl[k]).join(', '))+' belum diisi di mapel ini, jadi belum ikut dihitung.</p>':'');
+  inf.innerHTML=(kurang?'<p class="rk-note rk-misswarn"><span class="rk-misskot"></span> '+kurang+' kotak nilai masih kosong (warna oranye). Isi dulu kalau memang ada nilainya, atau biarkan kalau siswa memang tidak ikut.</p>':'')+'<p class="rk-note">'+rkEsc(info)+'</p>'+(kosong.length?'<p class="rk-note rk-warn">Kolom '+rkEsc(kosong.map(k=>lbl[k]).join(', '))+' belum diisi di mapel ini, jadi belum ikut dihitung.</p>':'');
   if(!rkHitungLive._t){rkHitungLive._t=1;window.bgyTraktirIsi&&bgyTraktirIsi();}
   rkSimpanData();
 }
@@ -1943,17 +1975,41 @@ function rkDataRingkas(){
   const cfg=rkCfg(),per={},kol=[];
   RK.mapel.forEach(m=>{const {siswa,out}=rkHitungMapel(m.id,cfg);if(!out)return;const map={};out.rows.forEach((x,i)=>map[siswa[i].sid]=x.final);if(Object.values(map).some(v=>v!==null)){per[m.id]=map;kol.push(m);}});
   const baris=RK.siswa.map((s,r)=>({s,r,v:kol.map(m=>per[m.id][s.id]??null)})).filter(x=>x.s.nama.trim()||x.v.some(v=>v!==null)).map(x=>{
-    const a=x.v.filter(v=>v!==null);return {nama:x.s.nama.trim()||'(Tanpa nama '+(x.r+1)+')',v:x.v,rata:a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length*100)/100:null,jml:a.length?Math.round(a.reduce((p,q)=>p+q,0)*100)/100:null};});
+    const a=x.v.filter(v=>v!==null);return {sid:x.s.id,nama:x.s.nama.trim()||'(Tanpa nama '+(x.r+1)+')',v:x.v,rata:a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length*100)/100:null,jml:a.length?Math.round(a.reduce((p,q)=>p+q,0)*100)/100:null};});
   const rank=rkPeringkat(baris.map(b=>({final:b.rata})),'sama');baris.forEach((b,i)=>b.rank=rank[i]);
   return {cfg,kol,baris};
 }
 const rkF2=x=>x===null||x===undefined?'-':x.toFixed(2).replace('.',',');
+function rkSalinERapor(mid){
+  const cfg=rkCfg(),{baris}=rkDataRingkas(),{siswa,out}=rkHitungMapel(mid,cfg),m=RK.mapel.find(x=>x.id===mid);
+  const map={};if(out)out.rows.forEach((x,i)=>map[siswa[i].sid]=x.final);
+  const urut=RK.siswa.filter(s=>s.nama.trim());
+  const txt=urut.map(s=>map[s.id]==null?'':String(map[s.id]).replace('.',',')).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>showToast('Nilai '+m.nama+' ('+urut.length+' siswa) disalin. Tempel di e-Rapor.')).catch(()=>showToast('Gagal menyalin. Coba Download Excel.'));
+  gaEvent('katrol_erapor',{});
+}
+function rkKartuSiswa(i){
+  const {cfg,kol,baris}=rkDataRingkas(),b=baris[i];if(!b)return;
+  const s=RK.siswa.find(x=>x.id===b.sid);
+  const rows=kol.map((m,k)=>{const v=b.v[k];const d=s?(RK.nilai[m.id]||{})[s.id]:null;const p=v==null?'':rkPred(v,cfg);
+    return `<tr><td>${rkEsc(m.nama)}</td><td class="n">${v==null?'-':rkFmt(v)}</td><td class="n rk-pr-${p}">${p||'-'}</td><td class="${v!=null&&v<cfg.kktp?'rk-ket-b':'rk-ket-t'}">${v==null?'-':v>=cfg.kktp?'Tuntas':'Perlu bimbingan'}</td></tr>`;}).join('');
+  const d0=s?(RK.nilai[kol[0]?.id]||{})[s.id]:null;
+  const d=document.createElement('div');d.className='rk-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Nilai '+b.nama);
+  d.innerHTML=`<div class="rk-dbox rk-sis"><div class="rk-sish"><div><h3 class="rk-dt">${rkEsc(b.nama)}</h3><p class="rk-dp">${rkEsc(rkkNamaKini()||'')}</p></div><div class="rk-sisr"><b>${b.rank||'-'}</b><small>peringkat</small></div></div>
+  <div class="rk-sisg"><div><b>${rkF2(b.rata)}</b><small>Rata-rata</small></div><div><b>${rkF2(b.jml)}</b><small>Jumlah</small></div><div><b>${b.v.filter(v=>v!=null&&v<cfg.kktp).length}</b><small>Di bawah KKTP</small></div></div>
+  ${d0&&(d0.s||d0.i||d0.a)?`<p class="rk-dp">Absen: S ${d0.s||0}, I ${d0.i||0}, A ${d0.a||0}</p>`:''}
+  <div class="rk-sist"><table><thead><tr><th>Mapel</th><th>Nilai</th><th>Pred</th><th>Ket</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="rk-dbt" style="grid-template-columns:1fr"><button type="button" class="rk-dok">Tutup</button></div></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+  const tutup=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),180);};
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.rk-dok'))tutup();});d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup();});d.querySelector('.rk-dok').focus();
+}
 function rkRingkas(){
   const {cfg,kol,baris}=rkDataRingkas(),el=rkEl('rkRingkas');
   if(!kol.length){el.innerHTML='<p class="rk-note">Belum ada nilai. Isi nilai di tab <b>Isi Nilai per Mapel</b> dulu.</p>';return;}
   const sk=m=>RK_SINGKAT[m.nama]||(m.nama.length>9?m.nama.slice(0,8)+'.':m.nama);
   const head='<tr><th class="rk-no">No</th><th class="rk-nm">Nama Murid</th>'+kol.map(m=>`<th title="${rkEsc(m.nama)}">${rkEsc(sk(m))}</th>`).join('')+'<th class="rk-o">Jumlah</th><th class="rk-o">Rata-rata</th><th class="rk-o">Rank</th></tr>';
-  const body=baris.map((b,i)=>'<tr><td class="rk-no">'+(i+1)+'</td><td class="rk-nm rk-nmt">'+rkEsc(b.nama)+'</td>'+b.v.map(v=>`<td class="rk-rv${v!==null&&v<cfg.kktp?' rk-low':''}">${v===null?'-':rkFmt(v)}</td>`).join('')+'<td class="rk-o">'+rkF2(b.jml)+'</td><td class="rk-o rk-fin">'+rkF2(b.rata)+'</td><td class="rk-o">'+(b.rank||'-')+'</td></tr>').join('');
+  const body=baris.map((b,i)=>'<tr><td class="rk-no">'+(i+1)+'</td><td class="rk-nm rk-nmt"><button type="button" class="rk-sbtn" data-sis="'+i+'">'+rkEsc(b.nama)+'</button></td>'+b.v.map(v=>`<td class="rk-rv${v!==null&&v<cfg.kktp?' rk-low':''}">${v===null?'-':rkFmt(v)}</td>`).join('')+'<td class="rk-o">'+rkF2(b.jml)+'</td><td class="rk-o rk-fin">'+rkF2(b.rata)+'</td><td class="rk-o">'+(b.rank||'-')+'</td></tr>').join('');
   const urut=baris.filter(b=>b.rata!==null).slice().sort((a,b)=>a.rank-b.rank||b.rata-a.rata);
   // Analisis per mapel: rata asli vs konversi, ketuntasan, sebaran predikat
   const an=kol.map(m=>{const {out}=rkHitungMapel(m.id,cfg);const ok=out.rows.filter(x=>x.final!==null),f=ok.map(x=>x.final),av=a=>a.reduce((p,q)=>p+q,0)/a.length;
@@ -1966,9 +2022,11 @@ function rkRingkas(){
   const chart='<h3 class="rk-h3">Grafik Rata-rata Asli vs Rapor</h3><div class="rk-chart" role="img" aria-label="Grafik rata-rata per mapel">'+an.map(a=>`<div class="rk-cb"><span class="rk-cl">${rkEsc(RK_SINGKAT[a.m.nama]||a.m.nama)}</span><div class="rk-ct"><i class="as" style="width:${Math.max(0,Math.min(100,a.asli))}%"></i><b>${rkF2(a.asli)}</b></div><div class="rk-ct"><i class="kv" style="width:${Math.max(0,Math.min(100,a.konv))}%"></i><b>${rkF2(a.konv)}</b></div></div>`).join('')+'</div><div class="rk-leg"><span><i class="rk-dot as"></i>Rata asli</span><span><i class="rk-dot kv"></i>Rata rapor</span></div>';
   const perlu=baris.filter(b=>b.v.some(v=>v!==null&&v<cfg.kktp)).map(b=>({nama:b.nama,m:kol.filter((m,i)=>b.v[i]!==null&&b.v[i]<cfg.kktp).map(m=>RK_SINGKAT[m.nama]||m.nama)}));
   const perluHtml='<h3 class="rk-h3">Perlu Pendampingan (di bawah KKTP)</h3>'+(perlu.length?'<ul class="rk-rank">'+perlu.map(p=>`<li><span class="rk-rn">${rkEsc(p.nama)}</span><span class="rk-rs rk-pr-D">${rkEsc(p.m.join(', '))}</span></li>`).join('')+'</ul>':'<p class="rk-note">Semua murid sudah tuntas di semua mapel.</p>');
-  el.innerHTML='<div class="rk-leg"><span class="l">Merah muda = di bawah KKTP '+cfg.kktp+'</span><span class="a">'+kol.length+' mapel</span></div>'+
+  const erapor='<h3 class="rk-h3">Salin nilai ke e-Rapor</h3><p class="rk-note">Ketuk mapel untuk menyalin nilai rapornya (satu nilai per baris, urut seperti tabel di atas). Di template e-Rapor, klik sel nilai siswa pertama lalu tempel. Pastikan <b>urutan nama siswa sama</b> dengan e-Rapor.</p><div class="rk-erg">'+kol.map(m=>`<button type="button" class="btn-sm" data-er="${m.id}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> ${rkEsc(RK_SINGKAT[m.nama]||m.nama)}</button>`).join('')+'</div>';
+  el.innerHTML='<p class="rk-note">Ketuk nama siswa untuk melihat semua nilainya.</p><div class="rk-leg"><span class="l">Merah muda = di bawah KKTP '+cfg.kktp+'</span><span class="a">'+kol.length+' mapel</span></div>'+
     '<div class="rk-wrap"><table class="rk-sheet rk-sum"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
-    '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><span class="rk-rn">${rkEsc(b.nama)}</span><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+anHtml+chart+perluHtml;
+    '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><button type="button" class="rk-rn rk-sbtn" data-sis="${baris.indexOf(b)}">${rkEsc(b.nama)}</button><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+erapor+anHtml+chart+perluHtml;
+  el.onclick=e=>{const t=e.target.closest('[data-sis]');if(t)rkKartuSiswa(+t.dataset.sis);const c=e.target.closest('[data-er]');if(c)rkSalinERapor(c.dataset.er);};
 }
 /* ── Langkah-langkah (wizard) supaya guru tidak bingung ── */
 const RK_LANGKAH=[
@@ -2060,17 +2118,36 @@ function rkkDaftar(){
   });
   d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup();});d.querySelector('.rk-dno').focus();
 }
-function rkTandaSimpan(){const e=rkEl('rkSaved');if(!e)return;const t=new Date();e.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Tersimpan otomatis di perangkat ini, '+String(t.getHours()).padStart(2,'0')+'.'+String(t.getMinutes()).padStart(2,'0');}
+function rkTandaSimpan(){const e=rkEl('rkSaved');if(!e)return;clearTimeout(rkTandaSimpan._c);rkTandaSimpan._c=setTimeout(()=>window.rkCadInfo&&rkCadInfo(),600);const t=new Date();e.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Tersimpan otomatis di perangkat ini, '+String(t.getHours()).padStart(2,'0')+'.'+String(t.getMinutes()).padStart(2,'0');}
+const RK_CAD_T='bgy_katrol_cadangan_terakhir';
 function rkCadangan(){
-  const data={app:'bgy-katrol',versi:2,waktu:new Date().toISOString(),pengaturan:JSON.parse(localStorage.getItem('bgy_katrol_rapor_v1')||'{}'),data:JSON.parse(localStorage.getItem('bgy_katrol_rapor_v2')||'{}')};
+  rkkSimpanKini();const idx=rkkIdx();
+  const kelas=idx.list.map(x=>{let b={};try{b=JSON.parse(localStorage.getItem(RKK_PRE+x.id)||'{}');}catch(e){}return {meta:x,isi:b};});
+  const data={app:'bgy-katrol',versi:3,waktu:new Date().toISOString(),aktif:idx.aktif,kelas};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-  a.download='cadangan_katrol_nilai'+(rkEl('rk-kelas').value.trim()?'_'+rkEl('rk-kelas').value.trim().replace(/[^\w-]+/g,'_'):'')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  showToast('Cadangan tersimpan. Buka file ini di HP/laptop lain untuk melanjutkan.');gaEvent('katrol_cadangan',{});
+  const t=new Date();a.download='cadangan_katrol_nilai_'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  try{localStorage.setItem(RK_CAD_T,String(Date.now()));}catch(e){}rkCadInfo();
+  showToast('Cadangan '+kelas.length+' kelas tersimpan. Buka file ini di HP/laptop lain.');gaEvent('katrol_cadangan',{kelas:kelas.length});
+}
+function rkCadInfo(){
+  const e=rkEl('rkCadInfo');if(!e)return;let t=0;try{t=+localStorage.getItem(RK_CAD_T)||0;}catch(_){}
+  const ada=RK.mapel.some(m=>Object.values(RK.nilai[m.id]||{}).some(rkAdaNilai));
+  const hari=t?Math.floor((Date.now()-t)/864e5):null;
+  if(!ada||(hari!==null&&hari<7)){e.innerHTML=t?'Cadangan terakhir: '+(hari===0?'hari ini':hari+' hari lalu')+'.':'';e.className='rk-cadinfo';return;}
+  e.className='rk-cadinfo w';e.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> '+(t?'Sudah '+hari+' hari belum simpan cadangan.':'Belum pernah simpan cadangan.')+' Simpan sekarang supaya nilai aman kalau HP rusak atau data browser terhapus.';
 }
 function rkBukaCadangan(input){
   const f=input.files[0];input.value='';if(!f)return;const rd=new FileReader();
-  rd.onload=async e=>{try{const o=JSON.parse(e.target.result);if(o.app!=='bgy-katrol'||!o.data||!Array.isArray(o.data.mapel))throw 0;
-    if(!await rkDialog({judul:'Pakai cadangan ini?',teks:'Data di perangkat ini akan diganti dengan isi cadangan ('+o.data.mapel.length+' mapel).',ok:'Ya, pakai'}))return;
+  rd.onload=async e=>{try{const o=JSON.parse(e.target.result);if(o.app!=='bgy-katrol')throw 0;
+    if(o.versi>=3&&Array.isArray(o.kelas)&&o.kelas.length){
+      const nm=o.kelas.map(k=>k.meta.nama||'Kelas tanpa nama').slice(0,4).join(', ')+(o.kelas.length>4?', ...':'');
+      if(!await rkDialog({judul:'Pakai cadangan '+o.kelas.length+' kelas?',teks:'Isi: '+nm+'. Kelas di cadangan ditambahkan ke perangkat ini. Kelas dengan data yang sama akan diganti isi cadangan.',ok:'Ya, pakai'}))return;
+      const idx=rkkIdx()||{aktif:null,list:[]};
+      o.kelas.forEach(k=>{const m=k.meta;const ada=idx.list.findIndex(x=>x.id===m.id);if(ada>=0)idx.list[ada]=m;else idx.list.push(m);localStorage.setItem(RKK_PRE+m.id,JSON.stringify(k.isi||{}));});
+      rkkTulis(idx);rkkMuat(o.aktif&&o.kelas.some(k=>k.meta.id===o.aktif)?o.aktif:o.kelas[0].meta.id);return;
+    }
+    if(!o.data||!Array.isArray(o.data.mapel))throw 0;
+    if(!await rkDialog({judul:'Pakai cadangan ini?',teks:'Kelas yang sedang dibuka akan diganti isi cadangan ('+o.data.mapel.length+' mapel).',ok:'Ya, pakai'}))return;
     localStorage.setItem('bgy_katrol_rapor_v1',JSON.stringify(o.pengaturan||{}));localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify(o.data));location.reload();
   }catch(_){showToast('File cadangan tidak dikenali.');}};rd.readAsText(f);
 }
