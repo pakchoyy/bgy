@@ -31,7 +31,7 @@
     { text: 'Undangan rapor jadi dalam 1 menit', url: 'https://www.bantuguruyuk.web.id/teks-sekolah/', path: '/teks-sekolah' },
     { text: 'Simpan akun digital guru, aman & offline', url: 'https://www.bantuguruyuk.web.id/sandi/', path: '/sandi' },
     { text: 'Gabung, kompres & TTD PDF gratis', url: 'https://www.bantuguruyuk.web.id/pdf/', path: '/pdf' },
-    { text: 'Catatan wali kelas rapor sekali ketuk', url: 'https://www.bantuguruyuk.web.id/catatan-walas/', path: '/catatan-walas' },
+    { text: 'Bantu susun catatan wali kelas', url: 'https://www.bantuguruyuk.web.id/catatan-walas/', path: '/catatan-walas' },
     { text: 'Bagi kelompok & roda nama siswa', url: 'https://www.bantuguruyuk.web.id/acak/', path: '/acak' },
     { text: 'Pas foto latar merah/biru, gratis', url: 'https://www.bantuguruyuk.web.id/foto/', path: '/foto' }
   ];
@@ -300,7 +300,7 @@
     'draft-tp': 'Cobain Draft TP dari Bantu Guru Yuk: TP siap tempel ke e-Rapor, plus ATP, Prota & Prosem otomatis.',
     'teks-sekolah': 'Cobain Teks Sekolah dari Bantu Guru Yuk: undangan rapor, rapat, dan pemberitahuan sekolah jadi dalam 1 menit.',
     dokumen: 'Cobain Dokumen Resmi dari Bantu Guru Yuk: peraturan & panduan kementerian untuk guru, lengkap dengan ringkasan, tinggal unduh.',
-    'catatan-walas': 'Cobain Catatan Wali Kelas dari Bantu Guru Yuk: ketuk sikap siswa, catatan rapor SD, SMP, SMA langsung jadi. Gratis.',
+    'catatan-walas': 'Cobain Catatan Wali Kelas dari Bantu Guru Yuk: ketuk sikap siswa, draf catatan rapor SD, SMP, SMA tersusun otomatis, tinggal disesuaikan. Gratis.',
     acak: 'Cobain Acak Kelas dari Bantu Guru Yuk: bagi kelompok siswa, roda putar nama, dan urutan maju acak. Gratis, bisa layar penuh di IFP.',
     foto: 'Cobain Foto Tools dari Bantu Guru Yuk: kompres foto untuk upload PMM/SPMB dan pas foto latar merah/biru siap cetak. Gratis.',
     pdf: 'Cobain PDF Tools dari Bantu Guru Yuk: gabung, pisah, kompres, foto ke PDF, sampai tanda tangan PDF. Gratis dan file tidak diunggah.',

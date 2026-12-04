@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../guru-cibisd2.png"/>
 <meta name="theme-color" content="#0ea5a0"/>
 <link rel="manifest" href="./manifest.json"/>
-<meta name="description" content="Catatan Wali Kelas otomatis untuk SD, SMP, dan SMA/SMK. Ketuk sikap siswa, catatan rapor langsung jadi. Gratis dan bisa offline."/>
+<meta name="description" content="Catatan Wali Kelas otomatis untuk SD, SMP, dan SMA/SMK. Ketuk sikap siswa, draf catatan rapor tersusun otomatis, tinggal dicek dan disesuaikan. Gratis dan bisa offline."/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
 <script>
   window.dataLayer=window.dataLayer||[];
@@ -322,7 +322,7 @@ body.dark .tag.w{color:#fcd34d;}
       <div class="hasil" id="hasilBox" hidden>
         <div class="hasil-h"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Catatan untuk <b id="hasilNama"></b><span id="hasilCnt"></span></div>
         <textarea id="hasilTeks" aria-label="Catatan wali kelas, boleh diedit"></textarea>
-        <p class="hint">Boleh diketik ulang. Kurang pas? Ketuk <b>Kalimat lain</b>.</p>
+        <p class="hint">Ini draf, silakan sesuaikan. Kurang pas? Ketuk <b>Kalimat lain</b> atau ketik langsung.</p>
         <div class="row">
           <button class="btn-sec" type="button" onclick="acakUlang()"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg> Kalimat lain</button>
           <button class="btn-sec" type="button" onclick="salinSatu(CUR)"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
@@ -377,7 +377,7 @@ body.dark .tag.w{color:#fcd34d;}
     <div class="card about">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Catatan Wali Kelas</div>
       <p>Catatan Wali Kelas adalah bagian dari <b>Bantu Guru Yuk</b>. Gratis untuk Bapak/Ibu Guru.</p>
-      <p>Catatan dirangkai dari kumpulan kalimat yang sudah disiapkan, bukan AI, jadi langsung jadi dan bisa dipakai tanpa internet. Untuk SD, kalimat memakai sapaan "Ananda". Untuk SMP dan SMA/SMK, kalimat memakai nama siswa dengan bahasa yang lebih dewasa. Tidak perlu memilih jenis kelamin.</p>
+      <p>Catatan dirangkai dari kumpulan kalimat yang sudah disiapkan, bukan AI, jadi cepat dan bisa dipakai tanpa internet. Hasilnya draf: tetap dicek dan disesuaikan dengan kondisi tiap siswa. Untuk SD, kalimat memakai sapaan "Ananda". Untuk SMP dan SMA/SMK, kalimat memakai nama siswa dengan bahasa yang lebih dewasa. Tidak perlu memilih jenis kelamin.</p>
       <p>Nama siswa dan catatan hanya disimpan di perangkat ini, tidak dikirim ke server.</p>
       <p>Bingung atau punya saran? <a href="https://wa.me/" data-bgy-wa="Halo Pak Choy, saya pakai Catatan Wali Kelas. Saran saya: " target="_blank" rel="noopener">Chat WhatsApp Pak Choy</a>.</p>
     </div>
@@ -386,7 +386,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.10.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.10.1</div>
 </footer>
 <script>
 'use strict';
@@ -523,7 +523,7 @@ function daftarKelas(){
     if(k==null)return;if(k===L.length){gantiKelas(uid());toast('Kelas baru dibuat. Isi daftar siswanya.');return;}if(L[k].id!==AKTIF)gantiKelas(L[k].id);});
 }
 
-function cobaContoh(){isiContoh();pakaiNama();toast('Contoh siap. Ketuk sikap siswa, catatannya langsung jadi.');}
+function cobaContoh(){isiContoh();pakaiNama();toast('Contoh siap. Ketuk sikap siswa untuk menyusun draf catatannya.');}
 function isiContoh(){$('kelas').value='5A';$('names').value='Anaya Putri\nBima Saputra\nCitra Lestari\nDimas Pratama\nEka Ramadhani';}
 function pakaiNama(){
   const list=[...new Set($('names').value.split(/\r?\n/).map(x=>x.replace(/^\s*\d+[\.\)]\s*/,'').replace(/\t.*/,'').trim()).filter(Boolean))].slice(0,MAX_SIS);
@@ -579,7 +579,7 @@ function buka(i){
   document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
   hitungPilih();tampilHasil();
 }
-function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim(),baru=!s.teks;s.teks=ada?rangkai(s,CUR):'';if(baru&&s.teks&&!D.sis.some((x,i)=>i!==CUR&&x.teks))toast('Catatan sudah jadi, lihat di bagian bawah.');simpan();tampilHasil();tampil();}
+function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim(),baru=!s.teks;s.teks=ada?rangkai(s,CUR):'';if(baru&&s.teks&&!D.sis.some((x,i)=>i!==CUR&&x.teks))toast('Draf catatan muncul di bawah. Cek dan sesuaikan ya.');simpan();tampilHasil();tampil();}
 function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pecah(s.mp).length)+' dipilih';$('nNeg').textContent=(s.neg.length+pecah(s.mn).length)+' dipilih';}
 function tampilHasil(){
   const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;$('hintKosong').hidden=!!s.teks;if(!s.teks)return;
