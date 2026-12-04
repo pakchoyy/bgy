@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<script>if(!/\/$/.test(location.pathname)&&!/\.[a-z0-9]+$/i.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bantu Guru Yuk | Catatan Wali Kelas</title>
+<link rel="icon" href="../guru-cibisd2.png" sizes="192x192" type="image/png"/>
+<link rel="apple-touch-icon" href="../guru-cibisd2.png"/>
+<meta name="theme-color" content="#0ea5a0"/>
+<link rel="manifest" href="./manifest.json"/>
+<meta name="description" content="Catatan Wali Kelas gratis untuk guru: bagi kelompok siswa otomatis, roda putar nama, dan urutan maju acak. Bisa layar penuh untuk IFP."/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js',new Date());
+  gtag('config','G-83WBBEE5BG');
+  function gaEvent(n,p){if(typeof gtag==='function')gtag('event',n,p||{});}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --grad:linear-gradient(135deg,#0ea5a0,#0d7a8a,#2d6a7f);
+  --blue:#0ea5a0;--radius:12px;--gray-100:#f1f5f9;
+  --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.13);
+  --bg:#f0f4f8;--card-bg:#fff;--text:#1e293b;
+  --text-light:#64748b;--border:#e2e8f0;--input-bg:#f8fafc;--accent:#0d7a8a;
+}
+body.dark{
+  --bg:#0f172a;--card-bg:#1e293b;--text:#f1f5f9;
+  --text-light:#94a3b8;--border:#334155;--input-bg:#0f172a;--accent:#5eead4;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);min-height:100vh;color:var(--text);transition:background .3s,color .3s;display:flex;flex-direction:column;overflow-x:hidden;}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block;}
+button{font-family:inherit;}
+
+/* INSTALL */
+#installPopup{position:fixed;top:-90px;left:0;right:0;background:var(--grad);color:#fff;padding:12px 16px;text-align:center;transition:.4s;z-index:9998;font-size:.85rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 3px 12px rgba(0,0,0,.2);}
+#installPopup.show{top:0;}
+#installPopup button{border:none;border-radius:8px;padding:5px 14px;min-height:40px;min-width:40px;font-weight:700;cursor:pointer;font-size:.8rem;}
+.btn-install{background:#fff;color:#0d7a8a;}
+.btn-install-close{background:rgba(255,255,255,.2);color:#fff;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:300;background:var(--grad);padding:0 16px;box-shadow:0 2px 10px rgba(0,0,0,.18);}
+body.dark header{background:linear-gradient(135deg,#0d4a47,#1a3a4a);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px;margin:0 auto;}
+.header-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}
+.header-brand img{width:36px;height:36px;border-radius:10px;flex-shrink:0;}
+.header-brand h1{font-size:1rem;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.header-brand .badge{font-size:.75rem;font-weight:800;background:rgba(255,255,255,.22);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px;}
+.header-right{display:flex;align-items:center;gap:6px;position:relative;flex-shrink:0;}
+.hdr-btn{height:40px;width:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.hdr-btn:hover{background:rgba(255,255,255,.22);}
+.hdr-btn .ic{width:18px;height:18px;}
+.dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--card-bg);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);width:280px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);overflow-y:auto;display:none;z-index:400;}
+.dropdown-menu.open{display:block;}
+.dropdown-item{display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:44px;font-size:.83rem;font-weight:600;color:var(--text);cursor:pointer;border:none;background:none;width:100%;text-align:left;}
+.dropdown-item:hover{background:var(--gray-100);}
+body.dark .dropdown-item:hover{background:rgba(255,255,255,.06);}
+.dropdown-item .ic{color:var(--blue);width:18px;height:18px;}
+.dropdown-divider{height:1px;background:var(--border);margin:4px 0;}
+#menuOverlay{display:none;position:fixed;inset:0;z-index:250;}
+#menuOverlay.open{display:block;}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:20px;width:100%;flex:1;}
+@media(max-width:640px){main{padding:12px;}}
+.hint-bar{background:rgba(14,165,160,.08);border:1.5px solid rgba(14,165,160,.25);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.8rem;color:var(--text);line-height:1.6;display:flex;gap:8px;align-items:flex-start;}
+.hint-bar .ic{color:var(--accent);margin-top:2px;}
+.hint-bar b{color:var(--accent);}
+.card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px;border:1px solid var(--border);}
+@media(max-width:640px){.card{padding:14px 12px;}}
+.card-title{font-size:.9rem;font-weight:800;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding-bottom:10px;}
+.card-title .ic{color:var(--blue);width:20px;height:20px;}
+
+/* TOAST & FOOTER */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 22px;border-radius:99px;font-size:.82rem;font-weight:600;z-index:9999;opacity:0;transition:all .35s;pointer-events:none;max-width:90vw;text-align:center;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+body.dark #toast{background:#f1f5f9;color:#1e293b;}
+
+.about p{font-size:.85rem;line-height:1.7;margin-bottom:8px;}
+.about a{color:var(--accent);font-weight:700;}
+
+footer{background:var(--grad);color:#fff;text-align:center;padding:14px 20px 10px;margin-top:auto;}
+footer .footer-title{font-size:.85rem;font-weight:700;margin-bottom:2px;}
+footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.85);}
+footer a{color:inherit;text-decoration:underline;}
+
+/* CATATAN WALI */
+label.lb{display:block;font-size:.75rem;font-weight:700;color:var(--text-light);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;}
+input[type=text],select,textarea{width:100%;padding:8px 10px;min-height:42px;border:1.5px solid var(--border);border-radius:9px;font-size:16px;color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;}
+textarea{resize:vertical;line-height:1.55;}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,160,.12);}
+.hint{font-size:.75rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;min-height:48px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,160,.25);}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);font-weight:700;font-size:.82rem;cursor:pointer;}
+.btn-sec:hover{border-color:var(--blue);color:var(--blue);}
+.btn-sec.r:hover{border-color:#ef4444;color:#ef4444;}
+.ibtn{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.ibtn:disabled{opacity:.35;cursor:default;}
+.ibtn .ic{width:20px;height:20px;}
+.sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.sum b{font-size:.95rem;}
+.sum span{font-size:.8rem;color:var(--text-light);}
+.sum .btn-sec{margin-left:auto;}
+/* navigasi siswa */
+.nav-sis{display:flex;gap:8px;align-items:center;}
+.nav-sis select{flex:1;min-width:0;font-weight:700;}
+.prog{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;color:var(--text-light);font-weight:700;}
+.prog .bar{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden;}
+.prog .bar div{height:100%;background:var(--grad);width:0;transition:width .3s;}
+.sec{margin-top:16px;}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:800;margin-bottom:8px;}
+.sec-h .ic{width:18px;height:18px;}
+.sec-h.pos .ic{color:#059669;} .sec-h.neg .ic{color:#d97706;}
+body.dark .sec-h.pos .ic{color:#6ee7b7;} body.dark .sec-h.neg .ic{color:#fbbf24;}
+.sec-h small{font-weight:600;color:var(--text-light);font-size:.75rem;margin-left:auto;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;font-size:.8125rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+.chip .ic{width:14px;height:14px;display:none;}
+.chip[aria-pressed=true]{display:inline-flex;}
+.chips.pos .chip[aria-pressed=true]{background:rgba(16,185,129,.12);border-color:#10b981;color:#047857;}
+.chips.neg .chip[aria-pressed=true]{background:rgba(245,158,11,.14);border-color:#f59e0b;color:#b45309;}
+body.dark .chips.pos .chip[aria-pressed=true]{color:#6ee7b7;}
+body.dark .chips.neg .chip[aria-pressed=true]{color:#fcd34d;}
+.chip[aria-pressed=true] .ic{display:inline-block;}
+.manual{margin-top:8px;}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.seg button{min-height:48px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:10px;font-weight:700;font-size:.8rem;cursor:pointer;padding:4px 6px;line-height:1.25;}
+.seg button.on{border-color:var(--blue);background:rgba(14,165,160,.12);color:var(--accent);}
+.seg2{grid-template-columns:1fr 1fr;}
+.seg small{font-size:.75rem;font-weight:600;color:var(--text-light);}
+.hasil{margin-top:14px;border:1.5px solid rgba(16,185,129,.4);background:rgba(16,185,129,.06);border-radius:12px;padding:12px;}
+.hasil[hidden]{display:none;}
+.hasil-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;color:#059669;margin-bottom:8px;}
+body.dark .hasil-h{color:#6ee7b7;}
+.hasil-h span{margin-left:auto;font-size:.75rem;color:var(--text-light);font-weight:700;}
+.hasil-h span.over{color:#dc2626;}
+.hasil textarea{min-height:150px;background:var(--card-bg);}
+.hasil .row .btn-sec{flex:1;min-width:120px;}
+/* daftar hasil kelas */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.it{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--input-bg);}
+.it-h{display:flex;align-items:center;gap:8px;}
+.it-h b{flex:1;min-width:0;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.it-h .no{font-size:.75rem;font-weight:800;color:var(--text-light);min-width:22px;}
+.it p{font-size:.8125rem;line-height:1.55;margin-top:6px;color:var(--text);}
+.it p.kosong{color:var(--text-light);font-style:italic;}
+.it .ibtn{width:40px;height:40px;}
+.tag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(14,165,160,.12);color:var(--accent);}
+.empty{font-size:.85rem;color:var(--text-light);text-align:center;padding:18px 8px;line-height:1.6;}
+.actbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.actbar .btn-sec{min-height:46px;}
+.note{font-size:.78rem;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:8px 10px;margin-top:10px;line-height:1.5;color:var(--text);}
+.about p{font-size:.85rem;line-height:1.7;margin-bottom:8px;}
+.about a{color:var(--accent);font-weight:700;}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.5);display:flex;align-items:flex-end;justify-content:center;padding:16px;opacity:0;transition:opacity .18s;}
+.dlg.on{opacity:1;}
+.dbox{background:var(--card-bg);color:var(--text);width:100%;max-width:420px;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateY(16px);transition:transform .2s;max-height:88vh;overflow-y:auto;}
+.dlg.on .dbox{transform:none;}
+@media (min-width:600px){.dlg{align-items:center;}}
+.dbox h3{font-size:1.1rem;font-weight:800;margin-bottom:6px;}
+.dbox p{font-size:.875rem;line-height:1.55;color:var(--text-light);margin-bottom:12px;}
+.dbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.dbt button{min-height:48px;border-radius:12px;font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer;}
+.dno{background:var(--card-bg);border:1.5px solid var(--border);color:var(--text);}
+.dok{background:var(--blue);border:0;color:#fff;}
+.dok.b{background:#dc2626;}
+.kpil{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.kpil button{min-height:52px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit;cursor:pointer;}
+.kpil button b{display:block;font-size:.9rem;}
+.kpil button span{font-size:.78rem;color:var(--text-light);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+<link rel="stylesheet" href="/fonts/bgy-font.css?v=2">
+<script src="/bgy-info.js"></script>
+<script src="/kontak.js"></script>
+</head>
+<body>
+<!-- Ikon Lucide (lucide.dev, ISC) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs><symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol></defs></svg>
+<div id="installPopup">
+  <span><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Install Catatan Wali Kelas di HP kamu!</span>
+  <button class="btn-install" onclick="installApp()">Install</button>
+  <button class="btn-install-close" onclick="closeInstall()" aria-label="Tutup"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="menuOverlay" onclick="closeMenu()"></div>
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <img src="../guru-cibisd2.png" alt="Logo"/>
+      <h1>BGY | Catatan Wali Kelas</h1>
+    </div>
+    <div class="header-right">
+      <button class="hdr-btn" onclick="toggleDark()" title="Mode gelap/terang" aria-label="Mode gelap/terang"><svg class="ic" aria-hidden="true"><use id="darkIcon" href="#i-moon"/></svg></button>
+      <button class="hdr-btn" onclick="toggleMenu()" title="Menu" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <button class="dropdown-item" onclick="go('');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</button>
+        <button class="dropdown-item" onclick="go('');lompat('cardIsi');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Isi Catatan</button>
+        <button class="dropdown-item" onclick="go('');lompat('cardHasil');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Hasil Sekelas</button>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item" onclick="go('tentang');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang &amp; Kontak</button>
+        <div class="dropdown-divider"></div>
+        <div data-bgy-menu></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="view-home">
+    <div class="hint-bar"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg><div><b>Masukkan nama siswa</b> → <b>ketuk sikapnya</b> → <b>Buat Catatan</b> → <b>Salin</b> ke e-Rapor. Data hanya tersimpan di HP/laptop ini.</div></div>
+
+    <div class="card" id="cardNama">
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> 1. Daftar Siswa</div>
+      <div id="namaRingkas" class="sum" hidden></div>
+      <div id="namaForm">
+        <label class="lb" for="kelas">Kelas (boleh kosong)</label>
+        <input type="text" id="kelas" maxlength="30" placeholder="Contoh: 5A"/>
+        <label class="lb" for="names" style="margin-top:12px">Nama siswa, satu per baris</label>
+        <textarea id="names" rows="6" placeholder="Tempel nama siswa di sini, bisa langsung dari Excel atau e-Rapor"></textarea>
+        <div class="row">
+          <button class="btn-sec" type="button" id="btnKatrol" onclick="ambilKatrol()" hidden><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Ambil dari Katrol Nilai</button>
+          <button class="btn-sec" type="button" onclick="isiContoh()">Isi contoh</button>
+        </div>
+        <button class="btn-primary" type="button" onclick="pakaiNama()"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Pakai daftar ini</button>
+      </div>
+    </div>
+
+    <div class="card" id="cardIsi" hidden>
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> 2. Isi Catatan per Siswa</div>
+      <div class="nav-sis">
+        <button class="ibtn" type="button" id="btnPrev" onclick="geser(-1)" aria-label="Siswa sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <select id="pilihSis" aria-label="Pilih siswa" onchange="buka(+this.value)"></select>
+        <button class="ibtn" type="button" id="btnNext" onclick="geser(1)" aria-label="Siswa berikutnya"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div>
+
+      <div class="sec">
+        <label class="lb">Secara umum, Ananda ini…</label>
+        <div class="seg" id="segLevel">
+          <button type="button" data-l="sb">Sangat baik</button>
+          <button type="button" data-l="b">Baik</button>
+          <button type="button" data-l="pb">Perlu bimbingan</button>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h pos"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> Sikap baiknya <small id="nPos">0 dipilih</small></div>
+        <div class="chips pos" id="chipPos"></div>
+        <input type="text" class="manual" id="manPos" maxlength="120" placeholder="Tambah sendiri, pisah koma. Contoh: pandai menggambar"/>
+      </div>
+      <div class="sec">
+        <div class="sec-h neg"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Perlu ditingkatkan <small id="nNeg">0 dipilih</small></div>
+        <div class="chips neg" id="chipNeg"></div>
+        <input type="text" class="manual" id="manNeg" maxlength="120" placeholder="Tambah sendiri, pisah koma. Contoh: membaca lancar"/>
+      </div>
+      <p class="hint">Pilih 2–4 di tiap bagian supaya catatan tidak terlalu panjang.</p>
+      <button class="btn-primary" type="button" onclick="buat()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Buat Catatan</button>
+
+      <div class="hasil" id="hasilBox" hidden>
+        <div class="hasil-h"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Catatan untuk <b id="hasilNama"></b><span id="hasilCnt"></span></div>
+        <textarea id="hasilTeks" aria-label="Catatan wali kelas, boleh diedit"></textarea>
+        <p class="hint">Boleh diedit langsung. Kalimat kurang pas? Ketuk <b>Kalimat lain</b>.</p>
+        <div class="row">
+          <button class="btn-sec" type="button" onclick="acakUlang()"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg> Kalimat lain</button>
+          <button class="btn-sec" type="button" onclick="salinSatu(CUR)"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
+        </div>
+        <button class="btn-primary" type="button" id="btnLanjut" onclick="geser(1)">Lanjut siswa berikutnya <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="card" id="cardHasil" hidden>
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> 3. Hasil Sekelas</div>
+      <label class="lb">Panjang catatan</label>
+      <div class="seg seg2" id="segPanjang">
+        <button type="button" data-p="lengkap">Lengkap<br><small>dengan penutup</small></button>
+        <button type="button" data-p="ringkas">Ringkas<br><small>lebih pendek</small></button>
+      </div>
+      <div class="actbar" style="margin-top:12px">
+        <button class="btn-sec" type="button" onclick="buatSemua()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Buat semua</button>
+        <button class="btn-sec" type="button" onclick="salinSemua()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button>
+      </div>
+      <p class="hint" style="margin:-4px 0 10px">"Salin semua" menyalin satu catatan per baris, urut seperti di bawah. Di e-Rapor/Excel, klik kolom catatan siswa pertama lalu tempel. Pastikan urutan nama sama.</p>
+      <div class="list" id="daftar"></div>
+      <div class="row"><button class="btn-sec r" type="button" onclick="kosongkan()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Mulai kelas baru</button></div>
+    </div>
+  </section>
+
+  <section id="view-tentang" style="display:none;">
+    <button class="back-btn" onclick="go('')"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Kembali</button>
+    <div class="card about">
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Catatan Wali Kelas</div>
+      <p>Catatan Wali Kelas adalah bagian dari <b>Bantu Guru Yuk</b>. Gratis untuk Bapak/Ibu Guru.</p>
+      <p>Catatan dirangkai dari kumpulan kalimat yang sudah disiapkan, bukan AI, jadi langsung jadi dan bisa dipakai tanpa internet. Semua kalimat memakai sapaan "Ananda", jadi tidak perlu memilih jenis kelamin.</p>
+      <p>Nama siswa dan catatan hanya disimpan di perangkat ini, tidak dikirim ke server.</p>
+      <p>Bingung atau punya saran? <a href="https://wa.me/" data-bgy-wa="Halo Pak Choy, saya pakai Catatan Wali Kelas. Saran saya: " target="_blank" rel="noopener">Chat WhatsApp Pak Choy</a>.</p>
+    </div>
+  </section>
+</main>
+<div data-bgy-info></div>
+<footer>
+  <div class="footer-title">Catatan Wali Kelas</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.1.0</div>
+</footer>
+<script>
+'use strict';
+let deferredInstallPrompt=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let _tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),3000);}
+const KEY='bgy_catatan_wali_v1',MAX_SIS=60;
+
+/* ── Bank kalimat. pos: frasa setelah "Ananda ...". neg: n = kata benda, v = frasa setelah "dapat ..." ── */
+const POS=[
+ ['sopan','bersikap sopan'],['santun','bertutur kata santun'],['disiplin','disiplin mengikuti kegiatan sekolah'],
+ ['rajin','rajin mengerjakan tugas'],['aktif di kelas','aktif selama pembelajaran'],['patuh pada guru','patuh pada arahan guru'],
+ ['bertanggung jawab','bertanggung jawab atas tugasnya'],['jujur','bersikap jujur'],['peduli','peduli kepada teman dan lingkungan'],
+ ['kreatif','kreatif dalam menuangkan ide'],['mandiri','mandiri dalam menyelesaikan tugas'],['percaya diri','percaya diri saat tampil di depan kelas'],
+ ['suka membantu','suka membantu teman'],['hormat','hormat kepada guru dan orang yang lebih tua'],['rapi','menjaga kerapian diri dan barang miliknya'],
+ ['tekun','tekun dalam belajar'],['semangat belajar','memiliki semangat belajar yang tinggi'],['kerja sama baik','mampu bekerja sama dengan baik'],
+ ['inisiatif tinggi','memiliki inisiatif yang tinggi'],['komunikatif','komunikatif saat berdiskusi']
+];
+const NEG=[
+ ['kedisiplinan','kedisiplinan','lebih disiplin menaati aturan kelas'],['manajemen waktu','pengaturan waktu','mengatur waktu belajar dan bermain dengan lebih baik'],
+ ['konsentrasi','konsentrasi saat belajar','lebih fokus saat mengikuti pelajaran'],['ketelitian','ketelitian','lebih teliti saat mengerjakan tugas'],
+ ['kepercayaan diri','kepercayaan diri','lebih berani dan percaya diri'],['kemandirian','kemandirian','lebih mandiri menyelesaikan tugas'],
+ ['inisiatif','inisiatif','lebih berinisiatif di kelas'],['tanggung jawab','tanggung jawab','lebih bertanggung jawab atas tugasnya'],
+ ['kerapian','kerapian','menjaga kerapian buku dan tulisan'],['komunikasi','kemampuan berkomunikasi','lebih berani menyampaikan pendapat'],
+ ['kerja sama','kerja sama dengan teman','lebih aktif bekerja sama dengan teman'],['menyelesaikan tugas','ketuntasan mengerjakan tugas','menyelesaikan tugas tepat waktu'],
+ ['kehadiran','kehadiran di sekolah','lebih rajin hadir ke sekolah'],['partisipasi di kelas','keaktifan di kelas','lebih aktif mengikuti kegiatan di kelas'],
+ ['mengatur emosi','pengendalian emosi','belajar mengelola emosi dengan baik'],['mendengarkan instruksi','kemampuan menyimak instruksi','lebih memperhatikan penjelasan guru'],
+ ['kecepatan mengerjakan','kecepatan mengerjakan tugas','mengerjakan tugas dengan lebih cepat'],['bertanya saat tidak paham','keberanian bertanya','berani bertanya saat belum paham'],
+ ['menyayangi teman','kepedulian kepada teman','lebih menyayangi dan menghargai teman'],['menjaga kebersihan','kebersihan','menjaga kebersihan diri dan kelas']
+];
+const BUKA={
+ sb:['Ananda {N} menunjukkan perkembangan yang sangat baik selama semester ini.','Selama semester ini, Ananda {N} menunjukkan sikap dan semangat belajar yang sangat membanggakan.','Ananda {N} menjadi teladan yang baik bagi teman-temannya selama semester ini.','Bapak/Ibu guru bangga dengan perkembangan Ananda {N} selama semester ini.'],
+ b:['Ananda {N} menunjukkan perkembangan yang baik selama semester ini.','Selama semester ini, Ananda {N} mengikuti kegiatan belajar dengan baik.','Ananda {N} telah berusaha dengan baik selama semester ini.','Secara umum, Ananda {N} menjalani semester ini dengan baik.'],
+ pb:['Ananda {N} sudah menunjukkan usahanya selama semester ini.','Selama semester ini, Ananda {N} terus belajar dan berkembang.','Ananda {N} memiliki potensi yang masih dapat terus dikembangkan.','Ananda {N} sudah mulai menunjukkan kemajuan selama semester ini.']
+};
+const KUAT=['Di kelas, Ananda {L}.','Ananda dikenal {L}.','Hal yang patut dibanggakan, Ananda {L}.','Sehari-hari, Ananda {L}.','Ananda terlihat {L}.'];
+const SARAN={
+ n:['Ananda masih perlu meningkatkan {L}.','Hal yang perlu ditingkatkan adalah {L}.','Ke depan, Ananda perlu terus melatih {L}.'],
+ v:['Ke depan, Ananda diharapkan dapat {L}.','Ananda masih perlu belajar untuk {L}.','Akan lebih baik lagi jika Ananda dapat {L}.']
+};
+const BANTU={sb:'',b:'',pb:' dengan bimbingan guru dan orang tua'};
+const TUTUP={
+ sb:['Pertahankan prestasimu dan terus semangat belajar!','Teruslah menjadi teladan yang baik.','Semoga prestasi ini terus dipertahankan.'],
+ b:['Terus semangat belajar dan tingkatkan prestasimu!','Semoga semester depan semakin baik lagi.','Tetap semangat, Ananda pasti bisa lebih baik!'],
+ pb:['Dengan dukungan guru dan orang tua, Ananda pasti bisa berkembang lebih baik.','Jangan menyerah, terus belajar dengan semangat!','Mari bersama berusaha agar semester depan lebih baik.']
+};
+const gabung=a=>a.length<2?(a[0]||''):a.length===2?a[0]+' dan '+a[1]:a.slice(0,-1).join(', ')+', dan '+a[a.length-1];
+const pilih=(arr,k)=>arr[((k%arr.length)+arr.length)%arr.length];
+const pecah=s=>String(s||'').split(',').map(x=>x.trim().replace(/\.+$/,'')).filter(Boolean).slice(0,6);
+const sapa=n=>{const p=n.trim().split(/\s+/);return p.length>2?p.slice(0,2).join(' '):n.trim();};
+function rangkai(s,idx){
+  const lv=s.lv||'b',k=idx+(s.seed||0)*7,ringkas=D.panjang==='ringkas';
+  const nama=sapa(s.nama)||'Ananda';
+  let pos=s.pos.map(i=>POS[i][1]).concat(pecah(s.mp));
+  let neg=s.neg.map(i=>({n:NEG[i][1],v:NEG[i][2]})).concat(pecah(s.mn).map(x=>({n:x,v:'meningkatkan '+x})));
+  if(ringkas){pos=pos.slice(0,3);neg=neg.slice(0,2);}
+  const out=[pilih(BUKA[lv],k).replace('{N}',nama)];
+  if(pos.length)out.push(pilih(KUAT,k+s.seed).replace('{L}',gabung(pos)));
+  if(neg.length){const pakaiN=(k+(s.seed||0))%2===0&&s.mn.trim()==='';
+    out.push(pakaiN?pilih(SARAN.n,k).replace('{L}',gabung(neg.map(x=>x.n))).replace(/\.$/,BANTU[lv]+'.'):pilih(SARAN.v,k).replace('{L}',gabung(neg.map(x=>x.v))).replace(/\.$/,BANTU[lv]+'.'));}
+  if(!ringkas)out.push(pilih(TUTUP[lv],k+1));
+  let t=out.join(' ');t=t.replace(/^(.)/,c=>c.toUpperCase()).replace(/\.\s+(\w)/g,(m,c)=>'. '+c.toUpperCase());
+  return t;
+}
+
+/* ── Data ── */
+let D={kelas:'',panjang:'lengkap',sis:[]},CUR=0,sudahUlas=false;
+function baru(nama){return {nama,lv:'b',pos:[],neg:[],mp:'',mn:'',teks:'',edit:false,seed:Math.floor(Math.random()*12)};}
+function simpan(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function muat(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.sis))D=Object.assign(D,j);}catch(e){}}
+
+function isiContoh(){$('kelas').value='5A';$('names').value='Anaya Putri\nBima Saputra\nCitra Lestari\nDimas Pratama\nEka Ramadhani';}
+function pakaiNama(){
+  const list=[...new Set($('names').value.split(/\r?\n/).map(x=>x.replace(/^\s*\d+[\.\)]\s*/,'').replace(/\t.*/,'').trim()).filter(Boolean))].slice(0,MAX_SIS);
+  if(!list.length){toast('Tulis minimal satu nama siswa dulu.');$('names').focus();return;}
+  const lama=new Map(D.sis.map(s=>[s.nama.toLowerCase(),s]));
+  D.sis=list.map(n=>lama.get(n.toLowerCase())||baru(n));D.kelas=$('kelas').value.trim();
+  CUR=0;simpan();tampil();buka(0);lompat('cardIsi');
+  if($('names').value.split(/\r?\n/).filter(x=>x.trim()).length>MAX_SIS)toast('Maksimal '+MAX_SIS+' siswa, sisanya tidak dipakai.');
+}
+function ubahNama(){$('names').value=D.sis.map(s=>s.nama).join('\n');$('kelas').value=D.kelas||'';$('namaForm').hidden=false;$('namaRingkas').hidden=true;$('names').focus();}
+
+/* ── Ambil nama dari Katrol Nilai (data di perangkat yang sama) ── */
+function kelasKatrol(){
+  const out=[];try{
+    const idx=JSON.parse(localStorage.getItem('bgy_katrol_kelas')||'null');
+    const baca=(raw,nama)=>{if(!raw)return;const d=JSON.parse(raw);if(!d||!Array.isArray(d.siswa))return;
+      const sis=d.siswa.filter(s=>s.nama&&s.nama.trim()).map(s=>{let a=0;Object.values(d.nilai||{}).forEach(m=>{const v=m&&m[s.id];if(v)a=Math.max(a,parseInt(v.a)||0);});return {nama:s.nama.trim(),a};});
+      if(sis.length)out.push({nama:nama||'Kelas tanpa nama',sis});};
+    if(idx&&Array.isArray(idx.list))idx.list.forEach(it=>{if(it.id===idx.aktif)baca(localStorage.getItem('bgy_katrol_rapor_v2'),it.nama);else{const b=JSON.parse(localStorage.getItem('bgy_katrol_k_'+it.id)||'null');if(b)baca(b.data,it.nama);}});
+    else baca(localStorage.getItem('bgy_katrol_rapor_v2'),'');
+  }catch(e){}
+  return out;
+}
+function ambilKatrol(){
+  const ks=kelasKatrol();if(!ks.length){toast('Belum ada data di Katrol Nilai.');return;}
+  const pakai=k=>{$('names').value=k.sis.map(s=>s.nama).join('\n');if(k.nama&&!/tanpa nama/i.test(k.nama))$('kelas').value=k.nama.replace(/^Kelas\s+/i,'');
+    pakaiNama();let n=0;k.sis.forEach(x=>{const s=D.sis.find(y=>y.nama.toLowerCase()===x.nama.toLowerCase());if(s&&x.a>=3&&!s.neg.includes(12)&&!s.teks){s.neg.push(12);n++;}});
+    simpan();buka(CUR);tampil();if(n)toast(n+' siswa alpa 3 kali atau lebih, "kehadiran" sudah dicentang.');};
+  if(ks.length===1){pakai(ks[0]);return;}
+  dialog({judul:'Ambil dari kelas mana?',teks:'Kelas yang tersimpan di Katrol Nilai pada perangkat ini.',pilihan:ks.map(k=>({b:k.nama,s:k.sis.length+' siswa'}))}).then(i=>{if(i!=null)pakai(ks[i]);});
+}
+
+/* ── Isi per siswa ── */
+function chipHtml(list,sel,jenis){return list.map((x,i)=>`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`).join('');}
+function buka(i){
+  if(!D.sis.length)return;CUR=Math.max(0,Math.min(D.sis.length-1,i));const s=D.sis[CUR];
+  $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('btnNext').disabled=CUR===D.sis.length-1;
+  $('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');
+  $('manPos').value=s.mp;$('manNeg').value=s.mn;
+  document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
+  hitungPilih();tampilHasil();
+}
+function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pecah(s.mp).length)+' dipilih';$('nNeg').textContent=(s.neg.length+pecah(s.mn).length)+' dipilih';}
+function tampilHasil(){
+  const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;if(!s.teks)return;
+  $('hasilNama').textContent=s.nama;$('hasilTeks').value=s.teks;hitungKar();
+  $('btnLanjut').hidden=CUR===D.sis.length-1;
+}
+function hitungKar(){const n=$('hasilTeks').value.length;$('hasilCnt').textContent=n+' karakter';}
+function geser(d){buka(CUR+d);lompat('cardIsi');}
+function buat(){
+  const s=D.sis[CUR];
+  if(!s.pos.length&&!s.neg.length&&!s.mp.trim()&&!s.mn.trim()){toast('Ketuk minimal satu sikap dulu ya.');return;}
+  s.teks=rangkai(s,CUR);s.edit=false;simpan();tampilHasil();tampil();
+  $('hasilBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function acakUlang(){const s=D.sis[CUR];s.seed=(s.seed||0)+1;s.teks=rangkai(s,CUR);s.edit=false;simpan();tampilHasil();tampil();}
+
+/* ── Hasil sekelas ── */
+function tampil(){
+  const ada=D.sis.length>0;$('cardIsi').hidden=!ada;$('cardHasil').hidden=!ada;
+  $('namaForm').hidden=ada;$('namaRingkas').hidden=!ada;
+  if(ada)$('namaRingkas').innerHTML=`<div><b>${esc(D.kelas?'Kelas '+D.kelas:'Kelas tanpa nama')}</b><br><span>${D.sis.length} siswa</span></div><button class="btn-sec" type="button" onclick="ubahNama()">Ubah daftar</button>`;
+  const sel=$('pilihSis');const v=CUR;
+  sel.innerHTML=D.sis.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.nama)}${s.teks?' (selesai)':''}</option>`).join('');sel.value=v;
+  const n=D.sis.filter(s=>s.teks).length;$('progTxt').textContent=n+' dari '+D.sis.length+' selesai';$('progBar').style.width=(D.sis.length?n/D.sis.length*100:0)+'%';
+  document.querySelectorAll('#segPanjang button').forEach(b=>b.classList.toggle('on',b.dataset.p===D.panjang));
+  $('daftar').innerHTML=D.sis.map((s,i)=>`<div class="it"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}
+    <button class="ibtn" type="button" data-a="isi" data-i="${i}" aria-label="Isi catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button>
+    ${s.teks?`<button class="ibtn" type="button" data-a="salin" data-i="${i}" aria-label="Salin catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="ibtn" type="button" data-a="hapus" data-i="${i}" aria-label="Hapus catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>`:''}</div>
+    <p class="${s.teks?'':'kosong'}">${s.teks?esc(s.teks):'Belum dibuat. Ketuk ikon pensil untuk mengisi.'}</p></div>`).join('');
+}
+async function salinTeks(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
+function sukses(){if(sudahUlas)return;sudahUlas=true;window.bgyAskReview&&bgyAskReview({delay:3000});}
+async function salinSatu(i){const s=D.sis[i];if(!s||!s.teks)return;if(await salinTeks(s.teks)){toast('Catatan '+sapa(s.nama)+' disalin.');gaEvent('catatan_salin',{n:1});sukses();}else toast('Gagal menyalin. Tekan lama teksnya lalu salin.');}
+async function salinSemua(){
+  const n=D.sis.filter(s=>s.teks).length;if(!n){toast('Belum ada catatan yang dibuat.');return;}
+  const t=D.sis.map(s=>s.teks.replace(/\s*\n\s*/g,' ')).join('\n');
+  if(await salinTeks(t)){toast(n<D.sis.length?`${n} catatan disalin. ${D.sis.length-n} siswa masih kosong (baris kosong).`:`${n} catatan disalin, satu per baris.`);gaEvent('catatan_salin',{n});sukses();}
+  else toast('Gagal menyalin. Coba salin satu per satu.');
+}
+function buatSemua(){
+  let n=0,lewat=0;D.sis.forEach((s,i)=>{const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim();if(!ada){lewat++;return;}if(s.edit)return;s.teks=rangkai(s,i);n++;});
+  simpan();tampil();buka(CUR);
+  toast(n?`${n} catatan dibuat.`+(lewat?` ${lewat} siswa belum dipilih sikapnya.`:''):'Pilih dulu sikap tiap siswa di bagian 2.');
+}
+function kosongkan(){dialog({judul:'Mulai kelas baru?',teks:'Semua nama dan catatan di kelas ini akan dihapus dari perangkat ini. Salin dulu catatannya kalau belum.',ok:'Hapus semua',bahaya:true}).then(ok=>{if(!ok)return;D={kelas:'',panjang:D.panjang,sis:[]};CUR=0;simpan();$('names').value='';$('kelas').value='';tampil();lompat('cardNama');});}
+
+/* ── Dialog sederhana ── */
+function dialog(o){return new Promise(res=>{
+  const d=document.createElement('div');d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  const pil=o.pilihan?`<div class="kpil">${o.pilihan.map((p,i)=>`<button type="button" data-k="${i}"><b>${esc(p.b)}</b><span>${esc(p.s)}</span></button>`).join('')}</div>`:'';
+  d.innerHTML=`<div class="dbox"><h3>${esc(o.judul)}</h3>${o.teks?`<p>${esc(o.teks)}</p>`:''}${pil}<div class="dbt"${o.pilihan?' style="grid-template-columns:1fr"':''}><button type="button" class="dno">Batal</button>${o.pilihan?'':`<button type="button" class="dok${o.bahaya?' b':''}">${esc(o.ok||'Oke')}</button>`}</div></div>`;
+  document.body.appendChild(d);const tutup=v=>{d.classList.remove('on');setTimeout(()=>d.remove(),180);res(v);};
+  d.querySelector('.dno').onclick=()=>tutup(o.pilihan?null:false);const ok=d.querySelector('.dok');if(ok)ok.onclick=()=>tutup(true);
+  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>tutup(+b.dataset.k));
+  d.addEventListener('click',e=>{if(e.target===d)tutup(o.pilihan?null:false);});d.addEventListener('keydown',e=>{if(e.key==='Escape')tutup(o.pilihan?null:false);});
+  requestAnimationFrame(()=>{d.classList.add('on');(d.querySelector('.dok,[data-k]')||d.querySelector('.dno')).focus();});
+});}
+
+/* ── Event ── */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){const s=D.sis[CUR],arr=c.dataset.j==='pos'?s.pos:s.neg,i=+c.dataset.i,k=arr.indexOf(i);if(k<0)arr.push(i);else arr.splice(k,1);c.setAttribute('aria-pressed',k<0);hitungPilih();simpan();return;}
+  const l=e.target.closest('#segLevel button');if(l){D.sis[CUR].lv=l.dataset.l;document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b===l));simpan();return;}
+  const p=e.target.closest('#segPanjang button');if(p){D.panjang=p.dataset.p;simpan();tampil();toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
+  const a=e.target.closest('#daftar [data-a]');if(a){const i=+a.dataset.i;
+    if(a.dataset.a==='isi'){buka(i);lompat('cardIsi');}
+    else if(a.dataset.a==='salin')salinSatu(i);
+    else dialog({judul:'Hapus catatan '+sapa(D.sis[i].nama)+'?',teks:'Pilihan sikapnya tetap ada, jadi bisa dibuat lagi.',ok:'Hapus',bahaya:true}).then(ok=>{if(!ok)return;D.sis[i].teks='';D.sis[i].edit=false;simpan();tampil();if(i===CUR)tampilHasil();});}
+});
+$('manPos').addEventListener('input',e=>{D.sis[CUR].mp=e.target.value;hitungPilih();simpan();});
+$('manNeg').addEventListener('input',e=>{D.sis[CUR].mn=e.target.value;hitungPilih();simpan();});
+let _ht;$('hasilTeks').addEventListener('input',e=>{const s=D.sis[CUR];s.teks=e.target.value;s.edit=true;hitungKar();simpan();clearTimeout(_ht);_ht=setTimeout(tampil,600);});
+
+/* ── Halaman ── */
+function lompat(id){const el=$(id);if(el&&!el.hidden)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50);}
+function go(id){location.hash=id||'';route();}
+function route(){const id=location.hash.replace('#','');$('view-home').style.display=id==='tentang'?'none':'block';$('view-tentang').style.display=id==='tentang'?'block':'none';}
+window.addEventListener('hashchange',route);
+
+/* ── Tema, menu, install ── */
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  const d=document.body.classList.contains('dark');
+  $('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');
+  try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}
+}
+try{if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');$('darkIcon').setAttribute('href','#i-sun');}}catch(e){}
+let _menuOpen=false;
+function toggleMenu(){_menuOpen=!_menuOpen;$('dropdownMenu').classList.toggle('open',_menuOpen);$('menuOverlay').classList.toggle('open',_menuOpen);}
+function closeMenu(){_menuOpen=false;$('dropdownMenu').classList.remove('open');$('menuOverlay').classList.remove('open');}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dropdownMenu [data-bgy-menu] a, #dropdownMenu [data-bgy-menu] button'))closeMenu();});
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredInstallPrompt=e;
+  let last=0;try{last=parseInt(localStorage.getItem('catatan_installClosed')||'0');}catch(_){}
+  if(Date.now()-last>86400000)setTimeout(()=>$('installPopup').classList.add('show'),2500);
+});
+function installApp(){
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt.userChoice.then(c=>{if(c.outcome==='accepted')toast('Aplikasi berhasil diinstall');deferredInstallPrompt=null;});}
+  else window.open('https://bantuguruyuk.web.id','_blank','noopener');
+  closeInstall();
+}
+function closeInstall(){$('installPopup').classList.remove('show');try{localStorage.setItem('catatan_installClosed',Date.now().toString());}catch(e){}}
+
+muat();$('btnKatrol').hidden=!kelasKatrol().length;tampil();if(D.sis.length)buka(0);route();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/catatan-wali/sw.js',{scope:'/catatan-wali/'}).then(reg=>{
+      reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)toast('Catatan Wali Kelas diperbarui. Muat ulang untuk versi terbaru.');});});
+    }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
