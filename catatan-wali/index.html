@@ -79,6 +79,7 @@ main{max-width:1100px;margin:0 auto;padding:20px;width:100%;flex:1;}
 .cw-head{background:rgba(14,165,160,.08);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;}
 .cw-head b{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px;}
 .cw-head p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--text);}
+.lnk{border:0;background:none;padding:10px 2px;margin:-10px 0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;}
 .hint-bar{background:rgba(14,165,160,.08);border:1.5px solid rgba(14,165,160,.25);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.8rem;color:var(--text);line-height:1.6;display:flex;gap:8px;align-items:flex-start;}
 .hint-bar .ic{color:var(--accent);margin-top:2px;}
 .hint-bar b{color:var(--accent);}
@@ -256,7 +257,7 @@ body.dark .tag.w{color:#fcd34d;}
           <button class="btn-sec" type="button" onclick="isiContoh()">Isi contoh</button>
           <button class="btn-sec" type="button" id="btnKelasLain" onclick="daftarKelas()" hidden><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Kelas lain</button>
         </div>
-        <p class="hint" style="margin:-2px 0 10px">Impor Excel: file dari e-Rapor/Dapodik bisa langsung dipakai. Kolom yang judulnya "Nama" diambil otomatis.</p>
+        <p class="hint" style="margin:-2px 0 10px">Impor Excel: file dari e-Rapor/Dapodik bisa langsung dipakai, kolom berjudul "Nama" diambil otomatis. Belum punya file? <button type="button" class="lnk" onclick="unduhTemplate()">Download template Excel</button></p>
         <button class="btn-primary" type="button" onclick="pakaiNama()"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Lanjut isi sikap</button>
       </div>
     </div>
@@ -349,7 +350,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.4.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.4.1</div>
 </footer>
 <script>
 'use strict';
@@ -659,12 +660,16 @@ function aturLangkah(){const ada=D.sis.length>0;if(!LANGKAH)LANGKAH=ada?2:1;if(!
 function lompat(id){const n=+Object.keys(KARTU).find(k=>KARTU[k]===id);if(n&&(n===1||D.sis.length)){LANGKAH=n;aturLangkah();}
   setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),30);}
 document.addEventListener('click',e=>{const b=e.target.closest('.cw-stepper [data-step]');if(b&&!b.disabled)lompat(KARTU[b.dataset.step]);});
+async function unduhTemplate(){const baris=[['No','Nama Siswa'],[1,'Contoh: Anaya Putri'],[2,'Contoh: Bima Saputra']];
+  try{await muatXlsx();const ws=XLSX.utils.aoa_to_sheet(baris);ws['!cols']=[{wch:5},{wch:36}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Daftar Siswa');XLSX.writeFile(wb,'Template Nama Siswa - Catatan Wali.xlsx');}
+  catch(e){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+baris.map(r=>r.join(';')).join('\n')],{type:'text/csv'}));a.download='Template Nama Siswa - Catatan Wali.csv';a.click();}
+  toast('Isi nama di kolom "Nama Siswa", simpan, lalu ketuk Impor Excel.');}
 async function imporNama(inp){const f=inp.files[0];inp.value='';if(!f)return;
   try{let rows;if(/\.csv$/i.test(f.name)){rows=(await f.text()).split(/\r?\n/).map(l=>l.split(/[;,\t]/));}
     else{toast('Membaca file…');await muatXlsx();const wb=XLSX.read(await f.arrayBuffer());rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});}
     let col=-1,start=0;for(let r=0;r<Math.min(rows.length,15)&&col<0;r++){const c=rows[r].findIndex(v=>/^\s*nama(\s*(lengkap|siswa|peserta didik|pd))?\s*$/i.test(String(v)));if(c>=0){col=c;start=r+1;}}
     if(col<0){let best=0;(rows[0]||[]).forEach((_,c)=>{const n=rows.filter(r=>/^[A-Za-z'. ]{3,}$/.test(String(r[c]||'').trim())&&/\s/.test(String(r[c]).trim())).length;if(n>best){best=n;col=c;}});}
-    const nm=rows.slice(start).map(r=>String(r[col]??'').trim()).filter(v=>v&&!/^\d+$/.test(v)&&!/^nama/i.test(v));
+    const nm=rows.slice(start).map(r=>String(r[col]??'').trim()).filter(v=>v&&!/^\d+$/.test(v)&&!/^nama/i.test(v)&&!/^contoh:/i.test(v));
     if(!nm.length){toast('Kolom nama tidak ditemukan. Coba salin-tempel namanya saja.');return;}
     $('names').value=nm.join('\n');toast(nm.length+' nama berhasil diimpor. Cek lalu ketuk "Lanjut isi sikap".');
   }catch(err){toast('File tidak bisa dibaca. Coba simpan sebagai .xlsx atau salin-tempel namanya.');}}

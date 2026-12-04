@@ -1451,7 +1451,7 @@
   function promoSoal() {
     var P = PROMO_SOAL, now = Date.now();
     if (!P.aktif || now < Date.parse(P.mulai) || now >= Date.parse(P.selesai)) return;
-    if (/^\/(soal|admin|katrol-nilai)(\/|$)/.test(here)) return; // Katrol Nilai: fokus ke Traktir
+    if (/^\/(soal|admin|katrol-nilai|catatan-wali)(\/|$)/.test(here)) return; // Katrol & Catatan Wali: fokus ke alur kerja
     var KEY = 'bgy_promo_soal', store = null, s;
     try { localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t'); store = localStorage; } catch (e) {
       try { store = sessionStorage; } catch (e2) { return; }
