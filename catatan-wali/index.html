@@ -315,10 +315,8 @@ body.dark .tag.w{color:#fcd34d;}
     <div class="card" id="cardHasil" hidden>
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Hasil sekelas</div>
       <div class="cw-stat" id="cwStat"></div>
-      <div class="actbar">
-        <button class="btn-primary" type="button" style="margin:0" onclick="unduhWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Word</button>
-        <button class="btn-sec" type="button" style="min-height:48px" onclick="unduhExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
-      </div>
+      <button class="btn-primary" type="button" style="margin:0" onclick="unduhWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Word</button>
+      <button class="btn-sec" type="button" style="width:100%;margin-top:8px" onclick="unduhExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
       <p class="hint" style="margin:8px 0 12px">Buka file Word-nya, lalu salin catatan tiap siswa ke e-Rapor. Bisa juga salin langsung dari daftar di bawah.</p>
       <div class="note" id="miripInfo" hidden></div>
       <div class="list" id="daftar"></div>
@@ -363,7 +361,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.7.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.7.1</div>
 </footer>
 <script>
 'use strict';
@@ -555,7 +553,7 @@ function buka(i){
   document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
   hitungPilih();tampilHasil();
 }
-function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim();s.teks=ada?rangkai(s,CUR):'';simpan();tampilHasil();tampil();}
+function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim(),baru=!s.teks;s.teks=ada?rangkai(s,CUR):'';if(baru&&s.teks&&!D.sis.some((x,i)=>i!==CUR&&x.teks))toast('Catatan sudah jadi, lihat di bagian bawah.');simpan();tampilHasil();tampil();}
 function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pecah(s.mp).length)+' dipilih';$('nNeg').textContent=(s.neg.length+pecah(s.mn).length)+' dipilih';}
 function tampilHasil(){
   const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;$('hintKosong').hidden=!!s.teks;if(!s.teks)return;
