@@ -1,5 +1,5 @@
 /* BGY catatan-wali — Service Worker */
-const CACHE_NAME = 'bgy-catatan-wali-v8';
+const CACHE_NAME = 'bgy-catatan-wali-v9';
 const CORE = [
   '/catatan-wali/',
   '/catatan-wali/manifest.json',
