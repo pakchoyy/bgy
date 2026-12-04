@@ -79,6 +79,14 @@ main{max-width:1100px;margin:0 auto;padding:20px;width:100%;flex:1;}
 .cw-head{background:rgba(14,165,160,.08);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;}
 .cw-head b{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px;}
 .cw-head p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--text);}
+.cw-stat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:12px;font-size:.875rem;}
+.cw-stat b{font-size:1rem;}
+.cw-stat .btn-sec{margin-left:auto;min-height:40px;}
+.cw-more{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:0 12px;}
+.cw-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:.875rem;cursor:pointer;color:var(--text);}
+.cw-more[open]{padding-bottom:12px;}
+.cw-belum{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.cw-belum button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px dashed var(--border);background:none;color:var(--text);font:inherit;font-size:.8125rem;cursor:pointer;}
 .lnk{border:0;background:none;padding:10px 2px;margin:-10px 0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;}
 .hint-bar{background:rgba(14,165,160,.08);border:1.5px solid rgba(14,165,160,.25);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.8rem;color:var(--text);line-height:1.6;display:flex;gap:8px;align-items:flex-start;}
 .hint-bar .ic{color:var(--accent);margin-top:2px;}
@@ -302,11 +310,22 @@ body.dark .tag.w{color:#fcd34d;}
         </div>
         <button class="btn-primary" type="button" id="btnLanjut" onclick="geser(1)">Lanjut siswa berikutnya <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
         <button class="btn-primary" type="button" id="btnSelesai" hidden onclick="lompat('cardHasil')"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Selesai, lihat hasil sekelas</button>
+        <button class="btn-sec" type="button" id="btnKeHasil" style="width:100%;margin-top:8px" onclick="lompat('cardHasil')">Cukup dulu, lihat hasil</button>
       </div>
     </div>
 
     <div class="card" id="cardHasil" hidden>
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Hasil sekelas</div>
+      <div class="cw-stat" id="cwStat"></div>
+      <div class="actbar">
+        <button class="btn-primary" type="button" style="margin:0" onclick="salinSemua()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button>
+        <button class="btn-sec" type="button" style="min-height:48px" onclick="unduhExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
+      </div>
+      <p class="hint" style="margin:8px 0 12px">"Salin semua" menyalin satu catatan per baris sesuai urutan nama. Di e-Rapor, klik kolom catatan siswa pertama lalu tempel.</p>
+      <div class="note" id="miripInfo" hidden></div>
+      <div class="list" id="daftar"></div>
+      <details class="cw-more">
+        <summary>Ubah panjang &amp; jenjang catatan</summary>
       <label class="lb">Panjang catatan</label>
       <div class="seg seg2" id="segPanjang">
         <button type="button" data-p="lengkap">Lengkap<br><small>dengan penutup</small></button>
@@ -319,20 +338,16 @@ body.dark .tag.w{color:#fcd34d;}
         <button type="button" data-g="smp">SMP/MTs<br><small>sapaan nama</small></button>
         <button type="button" data-g="sma">SMA/SMK/MA<br><small>sapaan nama</small></button>
       </div>
-      <div class="actbar" style="margin-top:12px">
-        <button class="btn-sec" type="button" onclick="buatSemua()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Buat semua</button>
-        <button class="btn-sec" type="button" onclick="salinSemua()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button>
-      </div>
-      <p class="hint" style="margin:-4px 0 10px">"Salin semua" menyalin satu catatan per baris, urut seperti di bawah. Di e-Rapor/Excel, klik kolom catatan siswa pertama lalu tempel. Pastikan urutan nama sama.</p>
-      <div class="note" id="miripInfo" hidden></div>
-      <div class="list" id="daftar"></div>
-      <div class="actbar" style="margin-top:14px">
-        <button class="btn-sec" type="button" onclick="unduhExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
-        <button class="btn-sec" type="button" onclick="cadangan()"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Simpan cadangan</button>
-      </div>
-      <label class="btn-sec" style="width:100%;position:relative"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="bukaCadangan(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Pilih file cadangan"/></label>
-      <p class="hint">Cadangan berisi semua kelas. Simpan ke Google Drive/WA supaya aman kalau ganti HP.</p>
-      <div class="row"><button class="btn-sec r" type="button" onclick="kosongkan()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus kelas ini</button></div>
+        <p class="hint">Catatan yang belum diedit manual langsung ikut berubah.</p>
+      </details>
+      <details class="cw-more">
+        <summary>Cadangan &amp; hapus kelas</summary>
+        <button class="btn-sec" type="button" style="width:100%" onclick="cadangan()"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Simpan cadangan</button>
+        <label class="btn-sec" style="width:100%;position:relative;margin-top:8px"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="bukaCadangan(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer" aria-label="Pilih file cadangan"/></label>
+        <p class="hint">Cadangan berisi semua kelas. Simpan ke Google Drive/WA supaya aman kalau ganti HP.</p>
+        <div class="row"><button class="btn-sec r" type="button" onclick="kosongkan()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Hapus kelas ini</button></div>
+      </details>
+      <button class="btn-sec" type="button" style="width:100%;margin-top:12px" onclick="lompat('cardIsi')"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Kembali isi sikap</button>
     </div>
   </section>
 
@@ -350,7 +365,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.4.1</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.5.0</div>
 </footer>
 <script>
 'use strict';
@@ -542,7 +557,7 @@ function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pe
 function tampilHasil(){
   const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;if(!s.teks)return;
   $('hasilNama').textContent=s.nama;$('hasilTeks').value=s.teks;hitungKar();
-  $('btnLanjut').hidden=CUR===D.sis.length-1;$('btnSelesai').hidden=CUR!==D.sis.length-1;
+  $('btnLanjut').hidden=CUR===D.sis.length-1;$('btnSelesai').hidden=CUR!==D.sis.length-1;$('btnKeHasil').hidden=CUR===D.sis.length-1;
 }
 function hitungKar(){const n=$('hasilTeks').value.length;$('hasilCnt').textContent=n+' karakter';}
 function geser(d){SEMUA={pos:false,neg:false};buka(CUR+d);lompat('cardIsi');}
@@ -571,10 +586,13 @@ function tampil(){
   document.querySelectorAll('#segGaya button').forEach(b=>b.classList.toggle('on',b.dataset.g===(D.gaya||'tinggi')));if(document.activeElement!==$('jenjang'))$('jenjang').value=D.gaya||'tinggi';
   const mirip=cariMirip(),nm=Object.keys(mirip).length;
   $('miripInfo').hidden=!nm;if(nm)$('miripInfo').innerHTML=`<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> ${nm} catatan hampir sama dengan siswa lain (tanda oranye). Buka siswanya lalu ketuk <b>Kalimat lain</b> atau ubah pilihan sikapnya.`;
-  $('daftar').innerHTML=D.sis.map((s,i)=>`<div class="it${mirip[i]?' mirip':''}"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}${mirip[i]?`<span class="tag w">mirip no. ${mirip[i].slice(0,3).join(', ')}</span>`:''}
+  {const jadi=D.sis.filter(x=>x.teks).length,bel=D.sis.map((x,i)=>[x,i]).filter(([x])=>!x.teks);
+   $('cwStat').innerHTML=`<span><b>${jadi} dari ${D.sis.length}</b> catatan sudah jadi</span>`+(bel.length?`<button class="btn-sec" type="button" onclick="buka(${bel[0][1]});lompat('cardIsi')">Isi yang belum (${bel.length})</button>`:'');
+   $('daftar').dataset.belum=bel.length?`<div class="it"><div class="it-h"><b>Belum diisi (${bel.length})</b></div><div class="cw-belum">${bel.map(([x,i])=>`<button type="button" data-a="isi" data-i="${i}">${esc(x.nama)}</button>`).join('')}</div></div>`:'';}
+  $('daftar').innerHTML=D.sis.map((s,i)=>!s.teks?'':`<div class"="it${mirip[i]?' mirip':''}"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}${mirip[i]?`<span class="tag w">mirip no. ${mirip[i].slice(0,3).join(', ')}</span>`:''}
     <button class="ibtn" type="button" data-a="isi" data-i="${i}" aria-label="Isi catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button>
     ${s.teks?`<button class="ibtn" type="button" data-a="salin" data-i="${i}" aria-label="Salin catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button><button class="ibtn" type="button" data-a="hapus" data-i="${i}" aria-label="Hapus catatan ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>`:''}</div>
-    <p class="${s.teks?'':'kosong'}">${s.teks?esc(s.teks):'Belum dibuat. Ketuk ikon pensil untuk mengisi.'}</p></div>`).join('');
+    <p class="${s.teks?'':'kosong'}">${s.teks?esc(s.teks):''}</p></div>`).join('')+$('daftar').dataset.belum;
 }
 async function salinTeks(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
 function sukses(){if(sudahUlas)return;sudahUlas=true;window.bgyAskReview&&bgyAskReview({delay:3000});}
@@ -585,6 +603,7 @@ async function salinSemua(){
   if(await salinTeks(t)){toast(n<D.sis.length?`${n} catatan disalin. ${D.sis.length-n} siswa masih kosong (baris kosong).`:`${n} catatan disalin, satu per baris.`);gaEvent('catatan_salin',{n});sukses();}
   else toast('Gagal menyalin. Coba salin satu per satu.');
 }
+function buatUlangDiam(){let n=0;D.sis.forEach((s,i)=>{if(s.teks&&!s.edit){s.teks=rangkai(s,i);n++;}});simpan();tampil();if(n)toast(n+' catatan diperbarui.');}
 function buatSemua(){
   let n=0,lewat=0;D.sis.forEach((s,i)=>{const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim();if(!ada){lewat++;return;}if(s.edit)return;s.teks=rangkai(s,i);n++;});
   simpan();tampil();buka(CUR);
@@ -632,8 +651,8 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){const s=D.sis[CUR],arr=c.dataset.j==='pos'?s.pos:s.neg,i=+c.dataset.i,k=arr.indexOf(i);if(k<0)arr.push(i);else arr.splice(k,1);c.setAttribute('aria-pressed',k<0);hitungPilih();langsung();return;}
   const m=e.target.closest('[data-more]');if(m){const j=m.dataset.more;SEMUA[j]=!SEMUA[j];const s=D.sis[CUR];$(j==='pos'?'chipPos':'chipNeg').innerHTML=chipHtml(j==='pos'?POS:NEG,j==='pos'?s.pos:s.neg,j);return;}
   const l=e.target.closest('#segLevel button');if(l){D.sis[CUR].lv=l.dataset.l;document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b===l));langsung();return;}
-  const g=e.target.closest('#segGaya button');if(g){D.gaya=g.dataset.g;simpan();tampil();if(D.sis.length){const s=D.sis[CUR];$('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');}toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
-  const p=e.target.closest('#segPanjang button');if(p){D.panjang=p.dataset.p;simpan();tampil();toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
+  const g=e.target.closest('#segGaya button');if(g){D.gaya=g.dataset.g;buatUlangDiam();if(D.sis.length){const s=D.sis[CUR];$('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');}toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
+  const p=e.target.closest('#segPanjang button');if(p){D.panjang=p.dataset.p;buatUlangDiam();return;}
   const a=e.target.closest('#daftar [data-a]');if(a){const i=+a.dataset.i;
     if(a.dataset.a==='isi'){buka(i);lompat('cardIsi');}
     else if(a.dataset.a==='salin')salinSatu(i);
