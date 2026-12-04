@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../guru-cibisd2.png"/>
 <meta name="theme-color" content="#0ea5a0"/>
 <link rel="manifest" href="./manifest.json"/>
-<meta name="description" content="Catatan Wali Kelas gratis untuk guru: bagi kelompok siswa otomatis, roda putar nama, dan urutan maju acak. Bisa layar penuh untuk IFP."/>
+<meta name="description" content="Catatan Wali Kelas otomatis untuk SD, SMP, dan SMA/SMK. Ketuk sikap siswa, catatan rapor langsung jadi. Gratis dan bisa offline."/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
 <script>
   window.dataLayer=window.dataLayer||[];
@@ -228,6 +228,8 @@ body.dark .tag.w{color:#fcd34d;}
       <div id="namaForm">
         <label class="lb" for="kelas">Kelas (boleh kosong)</label>
         <input type="text" id="kelas" maxlength="30" placeholder="Contoh: 5A"/>
+        <label class="lb" for="jenjang" style="margin-top:12px">Jenjang</label>
+        <select id="jenjang"><option value="rendah">SD Kelas 1–3</option><option value="tinggi">SD Kelas 4–6</option><option value="smp">SMP/MTs</option><option value="sma">SMA/SMK/MA</option></select>
         <label class="lb" for="names" style="margin-top:12px">Nama siswa, satu per baris</label>
         <textarea id="names" rows="6" placeholder="Tempel nama siswa di sini, bisa langsung dari Excel atau e-Rapor"></textarea>
         <div class="row">
@@ -249,7 +251,7 @@ body.dark .tag.w{color:#fcd34d;}
       <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div></div>
 
       <div class="sec">
-        <label class="lb">Secara umum, Ananda ini…</label>
+        <label class="lb">Secara umum, siswa ini…</label>
         <div class="seg" id="segLevel">
           <button type="button" data-l="sb">Sangat baik</button>
           <button type="button" data-l="b">Baik</button>
@@ -288,10 +290,12 @@ body.dark .tag.w{color:#fcd34d;}
         <button type="button" data-p="lengkap">Lengkap<br><small>dengan penutup</small></button>
         <button type="button" data-p="ringkas">Ringkas<br><small>lebih pendek</small></button>
       </div>
-      <label class="lb" style="margin-top:12px">Gaya bahasa</label>
+      <label class="lb" style="margin-top:12px">Jenjang</label>
       <div class="seg seg2" id="segGaya">
-        <button type="button" data-g="tinggi">Kelas 4–6<br><small>kalimat lengkap</small></button>
-        <button type="button" data-g="rendah">Kelas 1–3<br><small>lebih sederhana</small></button>
+        <button type="button" data-g="rendah">SD Kelas 1–3<br><small>lebih sederhana</small></button>
+        <button type="button" data-g="tinggi">SD Kelas 4–6<br><small>sapaan Ananda</small></button>
+        <button type="button" data-g="smp">SMP/MTs<br><small>sapaan nama</small></button>
+        <button type="button" data-g="sma">SMA/SMK/MA<br><small>sapaan nama</small></button>
       </div>
       <div class="actbar" style="margin-top:12px">
         <button class="btn-sec" type="button" onclick="buatSemua()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Buat semua</button>
@@ -315,7 +319,7 @@ body.dark .tag.w{color:#fcd34d;}
     <div class="card about">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang Catatan Wali Kelas</div>
       <p>Catatan Wali Kelas adalah bagian dari <b>Bantu Guru Yuk</b>. Gratis untuk Bapak/Ibu Guru.</p>
-      <p>Catatan dirangkai dari kumpulan kalimat yang sudah disiapkan, bukan AI, jadi langsung jadi dan bisa dipakai tanpa internet. Semua kalimat memakai sapaan "Ananda", jadi tidak perlu memilih jenis kelamin.</p>
+      <p>Catatan dirangkai dari kumpulan kalimat yang sudah disiapkan, bukan AI, jadi langsung jadi dan bisa dipakai tanpa internet. Untuk SD, kalimat memakai sapaan "Ananda". Untuk SMP dan SMA/SMK, kalimat memakai nama siswa dengan bahasa yang lebih dewasa. Tidak perlu memilih jenis kelamin.</p>
       <p>Nama siswa dan catatan hanya disimpan di perangkat ini, tidak dikirim ke server.</p>
       <p>Bingung atau punya saran? <a href="https://wa.me/" data-bgy-wa="Halo Pak Choy, saya pakai Catatan Wali Kelas. Saran saya: " target="_blank" rel="noopener">Chat WhatsApp Pak Choy</a>.</p>
     </div>
@@ -324,7 +328,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.2.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.3.0</div>
 </footer>
 <script>
 'use strict';
@@ -344,7 +348,10 @@ const POS=[
  ['tekun','tekun dalam belajar'],['semangat belajar','memiliki semangat belajar yang tinggi'],['kerja sama baik','mampu bekerja sama dengan baik'],
  ['inisiatif tinggi','memiliki inisiatif yang tinggi'],['komunikatif','komunikatif saat berdiskusi'],
  ['lancar membaca','sudah lancar membaca'],['terampil berhitung','terampil berhitung'],['tulisan rapi','menulis dengan rapi'],['gemar membaca','gemar membaca buku'],
- ['berprestasi','meraih prestasi yang membanggakan di kelas'],['bertanya saat belajar','berani bertanya saat belajar']
+ ['berprestasi','meraih prestasi yang membanggakan di kelas'],['bertanya saat belajar','berani bertanya saat belajar'],
+ ['bernalar kritis','mampu bernalar kritis saat berdiskusi'],['jiwa pemimpin','menunjukkan jiwa kepemimpinan'],['aktif organisasi','aktif dalam kegiatan OSIS dan ekstrakurikuler'],
+ ['bijak bergawai','bijak menggunakan gawai dan media sosial'],['menghargai perbedaan','menghargai perbedaan pendapat dan latar belakang teman'],['berani berpendapat','berani menyampaikan pendapat dengan santun'],
+ ['religius','taat menjalankan ibadah'],['punya cita-cita jelas','memiliki cita-cita dan tujuan belajar yang jelas']
 ];
 const NEG=[
  ['kedisiplinan','kedisiplinan','lebih disiplin menaati aturan kelas'],['manajemen waktu','pengaturan waktu','mengatur waktu belajar dan bermain dengan lebih baik'],
@@ -357,8 +364,16 @@ const NEG=[
  ['mengatur emosi','pengendalian emosi','belajar mengelola emosi dengan baik'],['mendengarkan instruksi','kemampuan menyimak instruksi','lebih memperhatikan penjelasan guru'],
  ['kecepatan mengerjakan','kecepatan mengerjakan tugas','mengerjakan tugas dengan lebih cepat'],['bertanya saat tidak paham','keberanian bertanya','berani bertanya saat belum paham'],
  ['menyayangi teman','kepedulian kepada teman','lebih menyayangi dan menghargai teman'],['menjaga kebersihan','kebersihan','menjaga kebersihan diri dan kelas'],
- ['membaca','kemampuan membaca','berlatih membaca agar lebih lancar'],['berhitung','kemampuan berhitung','lebih giat berlatih berhitung'],['menulis','kerapian tulisan','menulis dengan lebih rapi'],['mengerjakan PR','kerajinan mengerjakan PR','mengerjakan PR dengan rutin']
+ ['membaca','kemampuan membaca','berlatih membaca agar lebih lancar'],['berhitung','kemampuan berhitung','lebih giat berlatih berhitung'],['menulis','kerapian tulisan','menulis dengan lebih rapi'],['mengerjakan PR','kerajinan mengerjakan PR','mengerjakan PR dengan rutin'],
+ ['penggunaan gawai','pengendalian penggunaan gawai','lebih bijak membatasi penggunaan gawai'],['datang tepat waktu','ketepatan waktu datang ke sekolah','datang ke sekolah tepat waktu'],['persiapan ujian','kesiapan menghadapi ujian','mempersiapkan diri lebih matang menghadapi ujian'],
+ ['memilih pergaulan','kebijakan memilih pergaulan','lebih bijak memilih pergaulan'],['merencanakan masa depan','perencanaan studi lanjut dan karier','mulai merencanakan studi lanjut dan cita-citanya'],['aturan berseragam','kerapian berseragam','menaati aturan berseragam dengan rapi']
 ];
+/* Urutan chip per jenjang: SD menyembunyikan butir remaja, SMP/SMA menyembunyikan butir khas SD (kecuali sudah dipilih) */
+const SD_POS=[20,21,22],SD_NEG=[20,21,22,23],R_POS=[26,27,28,29,30,31,32,33],R_NEG=[24,25,26,27,28,29];
+const remaja=()=>D.gaya==='smp'||D.gaya==='sma';
+function urutChip(jenis){const n=(jenis==='pos'?POS:NEG).length,sd=jenis==='pos'?SD_POS:SD_NEG,rj=jenis==='pos'?R_POS:R_NEG,umum=[...Array(n).keys()].filter(i=>!sd.includes(i)&&!rj.includes(i));
+  return remaja()?[...umum.slice(0,6),...rj,...umum.slice(6)]:[...umum.slice(0,20),...sd,...umum.slice(20)];}
+const tersembunyi=jenis=>remaja()?(jenis==='pos'?SD_POS:SD_NEG):(jenis==='pos'?R_POS:R_NEG);
 const BUKA={
  sb:['Ananda {N} menunjukkan perkembangan yang sangat baik selama semester ini.','Selama semester ini, Ananda {N} menunjukkan sikap dan semangat belajar yang sangat membanggakan.','Ananda {N} menjadi teladan yang baik bagi teman-temannya selama semester ini.','Bapak/Ibu guru bangga dengan perkembangan Ananda {N} selama semester ini.'],
  b:['Ananda {N} menunjukkan perkembangan yang baik selama semester ini.','Selama semester ini, Ananda {N} mengikuti kegiatan belajar dengan baik.','Ananda {N} telah berusaha dengan baik selama semester ini.','Secara umum, Ananda {N} menjalani semester ini dengan baik.'],
@@ -380,6 +395,22 @@ const TUTUP_R={
  pb:['Ayo terus belajar, Ananda pasti bisa!','Guru dan orang tua selalu mendukungmu.','Pelan-pelan saja, yang penting terus belajar ya!']
 };
 const BANTU={sb:'',b:'',pb:' dengan bimbingan guru dan orang tua'};
+const BUKA_M={
+ sb:['{N} menunjukkan perkembangan akademik dan karakter yang sangat baik selama semester ini.','Selama semester ini, {N} menunjukkan kedewasaan dan semangat belajar yang membanggakan.','{N} menjadi teladan yang baik bagi teman-temannya, baik dalam belajar maupun bersikap.'],
+ b:['{N} mengikuti kegiatan pembelajaran dengan baik selama semester ini.','Secara umum, {N} menunjukkan sikap dan hasil belajar yang baik.','Selama semester ini, {N} telah berusaha dengan baik dalam belajar.'],
+ pb:['{N} memiliki potensi yang masih dapat dikembangkan lebih optimal.','Selama semester ini, {N} sudah menunjukkan usahanya dan masih dapat terus berkembang.','{N} mulai menunjukkan kemajuan yang perlu terus dijaga.']
+};
+const KUAT_M=['Dalam keseharian, {S} {L}.','Hal yang patut diapresiasi, {S} {L}.','Di lingkungan sekolah, {S} {L}.','Selama pembelajaran, {S} {L}.'];
+const SARAN_M={
+ n:['{S} masih perlu meningkatkan {L}.','Hal yang perlu ditingkatkan adalah {L}.','Ke depan, {S} perlu lebih memperhatikan {L}.'],
+ v:['Ke depan, {S} diharapkan dapat {L}.','{S} perlu berupaya untuk {L}.','Akan lebih baik jika {S} dapat {L}.']
+};
+const TUTUP_M={
+ sb:['Pertahankan prestasi dan terus kembangkan potensimu.','Teruslah menjadi inspirasi bagi teman-temanmu.','Semoga prestasi ini terus terjaga hingga jenjang berikutnya.'],
+ b:['Terus tingkatkan semangat belajar agar hasilnya semakin optimal.','Semoga semester depan semakin baik.','Tetap konsisten, kamu mampu meraih hasil yang lebih baik.'],
+ pb:['Dengan kemauan yang kuat, kamu pasti mampu berkembang lebih baik.','Jangan menyerah, terus berusaha dan buktikan kemampuanmu.','Manfaatkan semester depan untuk berkembang lebih baik.']
+};
+const TUTUP_A={sb:'Semoga sukses meraih cita-cita dan studi lanjut yang diinginkan.',b:'Persiapkan diri dengan baik untuk meraih cita-citamu.',pb:'Masa depanmu ditentukan oleh usahamu mulai sekarang.'};
 const TUTUP={
  sb:['Pertahankan prestasimu dan terus semangat belajar!','Teruslah menjadi teladan yang baik.','Semoga prestasi ini terus dipertahankan.'],
  b:['Terus semangat belajar dan tingkatkan prestasimu!','Semoga semester depan semakin baik lagi.','Tetap semangat, Ananda pasti bisa lebih baik!'],
@@ -396,12 +427,14 @@ function rangkai(s,idx){
   let neg=s.neg.map(i=>({n:NEG[i][1],v:NEG[i][2]})).concat(pecah(s.mn).map(x=>({n:x,v:'meningkatkan '+x})));
   {const b=pos.filter(x=>/^bersikap /.test(x));if(b.length>1){const i=pos.indexOf(b[0]);pos=pos.filter(x=>!/^bersikap /.test(x));pos.splice(i,0,'bersikap '+gabung(b.map(x=>x.slice(9))));}}
   if(ringkas){pos=pos.slice(0,3);neg=neg.slice(0,2);}
-  const out=[pilih((rendah?BUKA_R:BUKA)[lv],k).replace('{N}',nama)];
-  if(pos.length)out.push(pilih(KUAT,k+s.seed).replace('{L}',gabung(pos)));
+  const rj=remaja(),S=rj?(s.nama.trim().split(/\s+/)[0]||'Ia'):'Ananda';
+  const out=[pilih((rj?BUKA_M:rendah?BUKA_R:BUKA)[lv],k).replace('{N}',rj?(sapa(s.nama)||'Peserta didik'):nama)];
+  if(pos.length)out.push(pilih(rj?KUAT_M:KUAT,k+s.seed).replace('{L}',gabung(pos)));
+  const SR=rj?SARAN_M:SARAN;
   if(neg.length){const pakaiN=(k+(s.seed||0))%2===0&&s.mn.trim()==='';
-    out.push(pakaiN?pilih(SARAN.n,k).replace('{L}',gabung(neg.map(x=>x.n))).replace(/\.$/,BANTU[lv]+'.'):pilih(SARAN.v,k).replace('{L}',gabung(neg.map(x=>x.v))).replace(/\.$/,BANTU[lv]+'.'));}
-  if(!ringkas)out.push(pilih((rendah?TUTUP_R:TUTUP)[lv],k+1));
-  let t=out.join(' ');t=t.replace(/^(.)/,c=>c.toUpperCase()).replace(/\.\s+(\w)/g,(m,c)=>'. '+c.toUpperCase());
+    out.push(pakaiN?pilih(SR.n,k).replace('{L}',gabung(neg.map(x=>x.n))).replace(/\.$/,BANTU[lv]+'.'):pilih(SR.v,k).replace('{L}',gabung(neg.map(x=>x.v))).replace(/\.$/,BANTU[lv]+'.'));}
+  if(!ringkas){out.push(pilih((rj?TUTUP_M:rendah?TUTUP_R:TUTUP)[lv],k+1));if(D.gaya==='sma'&&lv!=='pb'&&k%2===0)out.push(TUTUP_A[lv]);}
+  let t=out.join(' ').replace(/\{S\}/g,S);t=t.replace(/^(.)/,c=>c.toUpperCase()).replace(/\.\s+(\w)/g,(m,c)=>'. '+c.toUpperCase());
   return t;
 }
 
@@ -432,11 +465,11 @@ function pakaiNama(){
   const list=[...new Set($('names').value.split(/\r?\n/).map(x=>x.replace(/^\s*\d+[\.\)]\s*/,'').replace(/\t.*/,'').trim()).filter(Boolean))].slice(0,MAX_SIS);
   if(!list.length){toast('Tulis minimal satu nama siswa dulu.');$('names').focus();return;}
   const lama=new Map(D.sis.map(s=>[s.nama.toLowerCase(),s]));
-  D.sis=list.map(n=>lama.get(n.toLowerCase())||baru(n));D.kelas=$('kelas').value.trim();
+  D.sis=list.map(n=>lama.get(n.toLowerCase())||baru(n));D.kelas=$('kelas').value.trim();D.gaya=$('jenjang').value;
   CUR=0;simpan();tampil();buka(0);lompat('cardIsi');
   if($('names').value.split(/\r?\n/).filter(x=>x.trim()).length>MAX_SIS)toast('Maksimal '+MAX_SIS+' siswa, sisanya tidak dipakai.');
 }
-function ubahNama(){$('names').value=D.sis.map(s=>s.nama).join('\n');$('kelas').value=D.kelas||'';$('namaForm').hidden=false;$('namaRingkas').hidden=true;$('names').focus();}
+function ubahNama(){$('names').value=D.sis.map(s=>s.nama).join('\n');$('kelas').value=D.kelas||'';$('jenjang').value=D.gaya||'tinggi';$('namaForm').hidden=false;$('namaRingkas').hidden=true;$('names').focus();}
 
 /* ── Ambil nama dari Katrol Nilai (data di perangkat yang sama) ── */
 function kelasKatrol(){
@@ -471,8 +504,9 @@ function ambilKatrol(){
 
 /* ── Isi per siswa ── */
 const UTAMA=10;let SEMUA={pos:false,neg:false};
-function chipHtml(list,sel,jenis){const all=SEMUA[jenis];let h=list.map((x,i)=>(all||i<UTAMA||sel.includes(i))?`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`:'').join('');
-  const sisa=list.filter((x,i)=>i>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}">+ ${sisa} pilihan lain</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}">Ringkas pilihan</button>`;return h;}
+function chipHtml(list,sel,jenis){const all=SEMUA[jenis],hid=tersembunyi(jenis),ur=urutChip(jenis).filter(i=>!hid.includes(i)||sel.includes(i));
+  let h=ur.map((i,p)=>{const x=list[i];return (all||p<UTAMA||sel.includes(i))?`<button type="button" class="chip" data-j="${jenis}" data-i="${i}" aria-pressed="${sel.includes(i)}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(x[0])}</button>`:''}).join('');
+  const sisa=ur.filter((i,p)=>p>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}">+ ${sisa} pilihan lain</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}">Ringkas pilihan</button>`;return h;}
 function buka(i){
   if(!D.sis.length)return;CUR=Math.max(0,Math.min(D.sis.length-1,i));const s=D.sis[CUR];
   $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('btnNext').disabled=CUR===D.sis.length-1;
@@ -511,7 +545,7 @@ function tampil(){
   sel.innerHTML=D.sis.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.nama)}${s.teks?' (selesai)':''}</option>`).join('');sel.value=v;
   const n=D.sis.filter(s=>s.teks).length;$('progTxt').textContent=n+' dari '+D.sis.length+' selesai';$('progBar').style.width=(D.sis.length?n/D.sis.length*100:0)+'%';
   document.querySelectorAll('#segPanjang button').forEach(b=>b.classList.toggle('on',b.dataset.p===D.panjang));
-  document.querySelectorAll('#segGaya button').forEach(b=>b.classList.toggle('on',b.dataset.g===(D.gaya||'tinggi')));
+  document.querySelectorAll('#segGaya button').forEach(b=>b.classList.toggle('on',b.dataset.g===(D.gaya||'tinggi')));if(document.activeElement!==$('jenjang'))$('jenjang').value=D.gaya||'tinggi';
   const mirip=cariMirip(),nm=Object.keys(mirip).length;
   $('miripInfo').hidden=!nm;if(nm)$('miripInfo').innerHTML=`<svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> ${nm} catatan hampir sama dengan siswa lain (tanda oranye). Buka siswanya lalu ketuk <b>Kalimat lain</b> atau ubah pilihan sikapnya.`;
   $('daftar').innerHTML=D.sis.map((s,i)=>`<div class="it${mirip[i]?' mirip':''}"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b>${s.edit?'<span class="tag">diedit</span>':''}${mirip[i]?`<span class="tag w">mirip no. ${mirip[i].slice(0,3).join(', ')}</span>`:''}
@@ -575,7 +609,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){const s=D.sis[CUR],arr=c.dataset.j==='pos'?s.pos:s.neg,i=+c.dataset.i,k=arr.indexOf(i);if(k<0)arr.push(i);else arr.splice(k,1);c.setAttribute('aria-pressed',k<0);hitungPilih();langsung();return;}
   const m=e.target.closest('[data-more]');if(m){const j=m.dataset.more;SEMUA[j]=!SEMUA[j];const s=D.sis[CUR];$(j==='pos'?'chipPos':'chipNeg').innerHTML=chipHtml(j==='pos'?POS:NEG,j==='pos'?s.pos:s.neg,j);return;}
   const l=e.target.closest('#segLevel button');if(l){D.sis[CUR].lv=l.dataset.l;document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b===l));langsung();return;}
-  const g=e.target.closest('#segGaya button');if(g){D.gaya=g.dataset.g;simpan();tampil();toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
+  const g=e.target.closest('#segGaya button');if(g){D.gaya=g.dataset.g;simpan();tampil();if(D.sis.length){const s=D.sis[CUR];$('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');}toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
   const p=e.target.closest('#segPanjang button');if(p){D.panjang=p.dataset.p;simpan();tampil();toast('Ketuk "Buat semua" supaya catatan ikut berubah.');return;}
   const a=e.target.closest('#daftar [data-a]');if(a){const i=+a.dataset.i;
     if(a.dataset.a==='isi'){buka(i);lompat('cardIsi');}
