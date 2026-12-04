@@ -79,6 +79,8 @@ main{max-width:1100px;margin:0 auto;padding:20px;width:100%;flex:1;}
 .cw-head{background:rgba(14,165,160,.08);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:14px;}
 .cw-head b{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px;}
 .cw-head p{margin:0;font-size:.8125rem;line-height:1.55;color:var(--text);}
+.cw-next{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 14px;border:0;border-radius:10px;background:var(--grad);color:#fff;font:inherit;font-weight:800;font-size:.875rem;cursor:pointer;white-space:nowrap;}
+.cw-next:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .cw-stat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);margin-bottom:12px;font-size:.875rem;}
 .cw-stat b{font-size:1rem;}
 .cw-stat .btn-sec{margin-left:auto;min-height:40px;}
@@ -244,7 +246,7 @@ body.dark .tag.w{color:#fcd34d;}
     <nav class="cw-stepper" aria-label="Langkah"><ol>
       <li><button type="button" data-step="1"><span class="cw-sc">1</span>Daftar siswa</button></li>
       <li><button type="button" data-step="2"><span class="cw-sc">2</span>Isi sikap</button></li>
-      <li><button type="button" data-step="3"><span class="cw-sc">3</span>Salin hasil</button></li>
+      <li><button type="button" data-step="3"><span class="cw-sc">3</span>Download</button></li>
     </ol></nav>
     <div class="cw-head" id="cwHead" aria-live="polite"></div>
 
@@ -275,7 +277,7 @@ body.dark .tag.w{color:#fcd34d;}
       <div class="nav-wrap"><div class="nav-sis">
         <button class="ibtn" type="button" id="btnPrev" onclick="geser(-1)" aria-label="Siswa sebelumnya"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
         <select id="pilihSis" aria-label="Pilih siswa" onchange="buka(+this.value)"></select>
-        <button class="ibtn" type="button" id="btnNext" onclick="geser(1)" aria-label="Siswa berikutnya"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        <button class="cw-next" type="button" id="btnNext" onclick="majuAtauHasil()"><span id="nextTxt">Lanjut</span> <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       </div>
       <div class="prog"><div class="bar"><div id="progBar"></div></div><span id="progTxt">0 dari 0 selesai</span></div></div>
 
@@ -297,20 +299,16 @@ body.dark .tag.w{color:#fcd34d;}
         <div class="chips neg" id="chipNeg"></div>
         <input type="text" class="manual" id="manNeg" maxlength="120" placeholder="Tulis sendiri, contoh: membaca lancar"/>
       </div>
-      <p class="hint">Pilih 2–4 di tiap bagian. Catatan langsung tersusun di bawah setiap kali Bapak/Ibu mengetuk.</p>
-      <button class="btn-primary" type="button" onclick="buat()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Lihat Catatan</button>
+      <p class="hint" id="hintKosong">Cukup pilih 2–3 di tiap bagian. Catatannya muncul di sini.</p>
 
       <div class="hasil" id="hasilBox" hidden>
         <div class="hasil-h"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Catatan untuk <b id="hasilNama"></b><span id="hasilCnt"></span></div>
         <textarea id="hasilTeks" aria-label="Catatan wali kelas, boleh diedit"></textarea>
-        <p class="hint">Boleh diedit langsung. Kalimat kurang pas? Ketuk <b>Kalimat lain</b>.</p>
+        <p class="hint">Boleh diketik ulang. Kurang pas? Ketuk <b>Kalimat lain</b>.</p>
         <div class="row">
           <button class="btn-sec" type="button" onclick="acakUlang()"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg> Kalimat lain</button>
           <button class="btn-sec" type="button" onclick="salinSatu(CUR)"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
         </div>
-        <button class="btn-primary" type="button" id="btnLanjut" onclick="geser(1)">Lanjut siswa berikutnya <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
-        <button class="btn-primary" type="button" id="btnSelesai" hidden onclick="lompat('cardHasil')"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Selesai, lihat hasil sekelas</button>
-        <button class="btn-sec" type="button" id="btnKeHasil" style="width:100%;margin-top:8px" onclick="lompat('cardHasil')">Cukup dulu, lihat hasil</button>
       </div>
     </div>
 
@@ -318,10 +316,10 @@ body.dark .tag.w{color:#fcd34d;}
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Hasil sekelas</div>
       <div class="cw-stat" id="cwStat"></div>
       <div class="actbar">
-        <button class="btn-primary" type="button" style="margin:0" onclick="salinSemua()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button>
+        <button class="btn-primary" type="button" style="margin:0" onclick="unduhWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Word</button>
         <button class="btn-sec" type="button" style="min-height:48px" onclick="unduhExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
       </div>
-      <p class="hint" style="margin:8px 0 12px">"Salin semua" menyalin satu catatan per baris sesuai urutan nama. Di e-Rapor, klik kolom catatan siswa pertama lalu tempel.</p>
+      <p class="hint" style="margin:8px 0 12px">Buka file Word-nya, lalu salin catatan tiap siswa ke e-Rapor. Bisa juga salin langsung dari daftar di bawah.</p>
       <div class="note" id="miripInfo" hidden></div>
       <div class="list" id="daftar"></div>
       <details class="cw-more">
@@ -365,7 +363,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.5.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.6.0</div>
 </footer>
 <script>
 'use strict';
@@ -546,7 +544,7 @@ function chipHtml(list,sel,jenis){const all=SEMUA[jenis],hid=tersembunyi(jenis),
   const sisa=ur.filter((i,p)=>p>=UTAMA&&!sel.includes(i)).length;if(!all&&sisa)h+=`<button type="button" class="more" data-more="${jenis}">+ ${sisa} pilihan lain</button>`;else if(all)h+=`<button type="button" class="more" data-more="${jenis}">Ringkas pilihan</button>`;return h;}
 function buka(i){
   if(!D.sis.length)return;CUR=Math.max(0,Math.min(D.sis.length-1,i));const s=D.sis[CUR];
-  $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('btnNext').disabled=CUR===D.sis.length-1;
+  $('pilihSis').value=CUR;$('btnPrev').disabled=CUR===0;$('nextTxt').textContent=CUR===D.sis.length-1?'Lihat hasil':'Lanjut';$('hintKosong').hidden=!!s.teks;
   $('chipPos').innerHTML=chipHtml(POS,s.pos,'pos');$('chipNeg').innerHTML=chipHtml(NEG,s.neg,'neg');
   $('manPos').value=s.mp;$('manNeg').value=s.mn;
   document.querySelectorAll('#segLevel button').forEach(b=>b.classList.toggle('on',b.dataset.l===s.lv));
@@ -555,11 +553,12 @@ function buka(i){
 function langsung(){const s=D.sis[CUR];if(s.edit)return;const ada=s.pos.length||s.neg.length||s.mp.trim()||s.mn.trim();s.teks=ada?rangkai(s,CUR):'';simpan();tampilHasil();tampil();}
 function hitungPilih(){const s=D.sis[CUR];$('nPos').textContent=(s.pos.length+pecah(s.mp).length)+' dipilih';$('nNeg').textContent=(s.neg.length+pecah(s.mn).length)+' dipilih';}
 function tampilHasil(){
-  const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;if(!s.teks)return;
+  const s=D.sis[CUR];$('hasilBox').hidden=!s.teks;$('hintKosong').hidden=!!s.teks;if(!s.teks)return;
   $('hasilNama').textContent=s.nama;$('hasilTeks').value=s.teks;hitungKar();
-  $('btnLanjut').hidden=CUR===D.sis.length-1;$('btnSelesai').hidden=CUR!==D.sis.length-1;$('btnKeHasil').hidden=CUR===D.sis.length-1;
+  
 }
 function hitungKar(){const n=$('hasilTeks').value.length;$('hasilCnt').textContent=n+' karakter';}
+function majuAtauHasil(){if(CUR===D.sis.length-1)lompat('cardHasil');else geser(1);}
 function geser(d){SEMUA={pos:false,neg:false};buka(CUR+d);lompat('cardIsi');}
 function buat(){
   const s=D.sis[CUR];
@@ -580,7 +579,7 @@ function tampil(){
   $('namaForm').hidden=ada;$('namaRingkas').hidden=!ada;
   if(ada)$('namaRingkas').innerHTML=`<div><b>${esc(D.kelas?'Kelas '+D.kelas:'Kelas tanpa nama')}</b><br><span>${D.sis.length} siswa</span></div><div class="row" style="margin:0;margin-left:auto"><button class="btn-sec" type="button" onclick="ubahNama()">Ubah daftar</button><button class="btn-primary" type="button" style="width:auto;margin:0" onclick="lompat('cardIsi')">Lanjut isi sikap</button><button class="btn-sec" type="button" onclick="daftarKelas()"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Kelas lain</button></div>`;
   const sel=$('pilihSis');const v=CUR;
-  sel.innerHTML=D.sis.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.nama)}${s.teks?' (selesai)':''}</option>`).join('');sel.value=v;
+  sel.innerHTML=D.sis.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.nama)}${s.teks?' ✓':''}</option>`).join('');sel.value=v;
   const n=D.sis.filter(s=>s.teks).length;$('progTxt').textContent=n+' dari '+D.sis.length+' selesai';$('progBar').style.width=(D.sis.length?n/D.sis.length*100:0)+'%';
   document.querySelectorAll('#segPanjang button').forEach(b=>b.classList.toggle('on',b.dataset.p===D.panjang));
   document.querySelectorAll('#segGaya button').forEach(b=>b.classList.toggle('on',b.dataset.g===(D.gaya||'tinggi')));if(document.activeElement!==$('jenjang'))$('jenjang').value=D.gaya||'tinggi';
@@ -597,6 +596,12 @@ function tampil(){
 async function salinTeks(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}a.remove();return ok;}}
 function sukses(){if(sudahUlas)return;sudahUlas=true;window.bgyAskReview&&bgyAskReview({delay:3000});}
 async function salinSatu(i){const s=D.sis[i];if(!s||!s.teks)return;if(await salinTeks(s.teks)){toast('Catatan '+sapa(s.nama)+' disalin.');gaEvent('catatan_salin',{n:1});sukses();}else toast('Gagal menyalin. Tekan lama teksnya lalu salin.');}
+function unduhWord(){const isi=D.sis.filter(x=>x.teks);if(!isi.length){toast('Belum ada catatan yang jadi.');return;}
+  const nm='Catatan Wali Kelas'+(D.kelas?' '+D.kelas:'');
+  const rows=D.sis.map((x,i)=>`<tr><td style="text-align:center">${i+1}</td><td>${esc(x.nama)}</td><td>${x.teks?esc(x.teks):''}</td></tr>`).join('');
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(nm)}</title><style>body{font-family:Calibri,Arial;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:5px;vertical-align:top}th{background:#e2f3f2}</style></head><body><h3>${esc(nm)}</h3><table><tr><th style="width:6%">No</th><th style="width:24%">Nama</th><th>Catatan Wali Kelas</th></tr>${rows}</table></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));a.download=nm+'.doc';document.body.appendChild(a);a.click();a.remove();
+  toast('File Word diunduh.');gaEvent('catatan_word',{n:isi.length});sukses();}
 async function salinSemua(){
   const n=D.sis.filter(s=>s.teks).length;if(!n){toast('Belum ada catatan yang dibuat.');return;}
   const t=D.sis.map(s=>s.teks.replace(/\s*\n\s*/g,' ')).join('\n');
@@ -666,8 +671,8 @@ let _ht;$('hasilTeks').addEventListener('input',e=>{const s=D.sis[CUR];s.teks=e.
 /* ── Halaman ── */
 let LANGKAH=0;const KARTU={1:'cardNama',2:'cardIsi',3:'cardHasil'};
 const PANDU={1:['Langkah 1: Masukkan nama siswa','Ketik atau tempel nama, impor dari Excel, atau ambil dari Katrol Nilai. Pilih jenjang supaya bahasanya pas.'],
- 2:['Langkah 2: Ketuk sikap tiap siswa','Pilih "Secara umum", lalu ketuk kelebihan dan yang perlu ditingkatkan. Catatan langsung jadi di bawah. Lanjut ke siswa berikutnya.'],
- 3:['Langkah 3: Salin ke e-Rapor','Ketuk "Salin semua" lalu tempel di kolom catatan e-Rapor, atau "Download Excel". Data hanya tersimpan di HP/laptop ini.']};
+ 2:['Langkah 2: Ketuk sikap tiap siswa','Pilih nilai umumnya, lalu ketuk sikap baik dan yang perlu ditingkatkan. Catatannya muncul di bawah. Pindah siswa lewat tombol di atas.'],
+ 3:['Langkah 3: Download hasilnya','Download Word, lalu salin catatan tiap siswa ke e-Rapor. Data hanya ada di HP/laptop ini.']};
 function aturLangkah(){const ada=D.sis.length>0;if(!LANGKAH)LANGKAH=ada?2:1;if(!ada)LANGKAH=1;
   Object.entries(KARTU).forEach(([n,id])=>{const el=$(id);if(el)el.hidden=+n!==LANGKAH||(!ada&&+n>1);});
   const sel=D.sis.filter(x=>x.teks).length;
