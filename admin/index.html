@@ -39,6 +39,12 @@ label{display:block;font-size:.75rem;font-weight:700;color:var(--text-light);mar
 input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:.86rem;color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,160,.12);}
 .fg{margin-bottom:10px;}
+.pm-box{border:1px solid var(--border);border-radius:10px;padding:0 12px;margin-top:10px;}
+.pm-box summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;}
+.pm-box[open]{padding-bottom:12px;}
+.pm-it{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.8125rem;line-height:1.5;}
+.pm-it .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pm-it .act .btn{min-height:40px;font-size:.8125rem;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff;width:100%;border:none;cursor:pointer;padding:12px;font-size:.92rem;font-weight:700;border-radius:10px;box-shadow:0 4px 14px rgba(14,165,160,.25);font-family:inherit;}
 .btn-primary:disabled{opacity:.6;}
@@ -659,6 +665,32 @@ main{padding-bottom:90px!important;}
 
     <div id="pane-users" hidden>
       <div class="pane-header"><button class="btn-back" onclick="showTab('bgy')"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Kembali</button><h2>Pengguna Pro</h2></div>
+      <div class="card" id="pmCard">
+        <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Pro manual (transfer langsung)</div>
+        <p class="hint">Cari email pembeli untuk cek status, atau beri/perpanjang Pro setelah pembeli transfer langsung ke Bapak.</p>
+        <div class="fg"><label for="pmQ">Cari email</label>
+          <div style="display:flex;gap:8px"><input id="pmQ" type="search" placeholder="minimal 3 huruf, mis. guru@gmail" style="flex:1" onkeydown="if(event.key==='Enter')pmCari()"/><button class="btn" style="min-height:42px;font-size:.8125rem" onclick="pmCari()">Cari</button></div></div>
+        <div id="pmHasil"></div>
+        <details class="pm-box" id="pmForm"><summary>Beri / perpanjang Pro</summary>
+          <div class="fg"><label for="pmEmail">Email pembeli</label><input id="pmEmail" type="email" placeholder="email yang dipakai di aplikasi" autocomplete="off"/></div>
+          <div class="row2">
+            <div class="fg"><label for="pmAccess">Tool</label><select id="pmAccess" onchange="pmPaketOpt()"><option value="soal">Buat Soal</option><option value="modul_ajar">Modul Ajar</option><option value="kokurikuler">Kokurikuler</option><option value="lkpd">Prompt LKPD</option></select></div>
+            <div class="fg"><label for="pmPaket">Paket</label><select id="pmPaket" onchange="pmPaketOpt(true)"></select></div>
+          </div>
+          <div class="row2">
+            <div class="fg"><label for="pmBulan">Masa aktif (bulan)</label><input id="pmBulan" type="number" min="1" max="60" value="6"/></div>
+            <div class="fg"><label for="pmNominal">Nominal (Rp)</label><input id="pmNominal" type="number" min="0" step="1000" placeholder="mis. 27000"/></div>
+          </div>
+          <div class="row2">
+            <div class="fg"><label for="pmMetode">Metode bayar</label><select id="pmMetode"><option>DANA</option><option>Transfer bank</option><option>GoPay</option><option>OVO</option><option>ShopeePay</option><option>Tunai</option><option>Gratis/hadiah</option></select></div>
+            <div class="fg"><label for="pmCatatan">Catatan</label><input id="pmCatatan" maxlength="300" placeholder="opsional"/></div>
+          </div>
+          <p class="hint" id="pmInfo"></p>
+          <button class="btn-primary" type="button" id="pmBtn" onclick="pmBeri()">Aktifkan Pro</button>
+          <div class="msg" id="pmMsg"></div>
+        </details>
+        <details class="pm-box" ontoggle="if(this.open)pmRiwayat()"><summary>Riwayat Pro manual</summary><div id="pmTx" class="tbl-wrap"></div></details>
+      </div>
       <div class="card">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Pengguna Pro</div>
       <div class="toolbar">
@@ -2575,6 +2607,70 @@ function renderUsers(){
     :'<tr><td colspan="6" class="empty">Tidak ada pengguna.</td></tr>';
 }
 
+
+/* ─── Pro manual ─── */
+const PM_TOOL={soal:'Buat Soal',modul_ajar:'Modul Ajar',kokurikuler:'Kokurikuler',lkpd:'Prompt LKPD'};
+const PM_PAKET={plus:'PLUS',pro:'PRO',annual:'Tahunan',lifetime:'Lifetime'};
+const PM_URL={soal:'/soal/',modul_ajar:'/modul-ajar/',kokurikuler:'/kokurikuler/',lkpd:'/lkpd/'};
+let PM_ROWS=[],PM_LAST=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const k=b.dataset.pm,u=PM_ROWS[+b.dataset.i];
+  if(k==='isi'&&u)pmIsi(u.email,u.access);else if(k==='wa'&&u)pmWa(u.email,u.access,u.code,u.active_until);else if(k==='cabut'&&u)pmCabut(u.email,u.access);
+  else if(k==='walast'&&PM_LAST)pmWa(PM_LAST.email,PM_LAST.access,PM_LAST.code,PM_LAST.active_until);
+  else if(k==='salinlast'&&PM_LAST){navigator.clipboard.writeText(pmPesan(PM_LAST.email,PM_LAST.access,PM_LAST.code,PM_LAST.active_until)).then(()=>toast('Pesan disalin'));}});
+const pmTgl=d=>d?new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'selamanya';
+function pmPaketOpt(keepBulan){
+  const acc=document.getElementById('pmAccess').value,sel=document.getElementById('pmPaket');
+  if(!keepBulan){const opts=(acc==='soal'||acc==='modul_ajar')?['pro','plus','lifetime']:['annual','lifetime'];const v=sel.value;
+    sel.innerHTML=opts.map(o=>`<option value="${o}">${PM_PAKET[o]}</option>`).join('');if(opts.includes(v))sel.value=v;}
+  const p=sel.value,b=document.getElementById('pmBulan');b.disabled=p==='lifetime';
+  if(!keepBulan||true){if(p==='plus')b.value=3;else if(p==='pro')b.value=6;else if(p==='annual')b.value=12;}
+  document.getElementById('pmInfo').textContent=p==='lifetime'?'Lifetime: aktif selamanya.':'Kalau masih aktif, masa aktif ditambahkan dari tanggal berakhir sekarang.';
+}
+async function pmCari(){
+  const q=document.getElementById('pmQ').value.trim(),box=document.getElementById('pmHasil');
+  if(q.length<3){box.innerHTML='<p class="hint">Ketik minimal 3 huruf.</p>';return;}
+  box.innerHTML='<p class="hint">Mencari…</p>';
+  const {data,error}=await sb.rpc('bgy_admin_find_user',{p_q:q});
+  if(error){box.innerHTML=`<p class="hint">${error.message.includes('function')?'Fungsi belum ada: jalankan migrasi 20261205_pro_manual.sql dulu.':esc(error.message)}</p>`;return;}
+  if(!data||!data.length){PM_ROWS=[{email:q.includes('@')?q:'',access:'soal'}];box.innerHTML=`<div class="pm-it">Email ini <b>belum punya Pro</b> di tool mana pun. <div class="act"><button class="btn" data-pm="isi" data-i="0">Beri Pro</button></div></div>`;return;}
+  PM_ROWS=data;
+  const LBL={aktif:'Aktif',kedaluwarsa:'Kedaluwarsa',gratis:'Tidak aktif'};
+  box.innerHTML=data.map((u,i)=>{const pk=u.plan_type==='paket'?PM_PAKET[u.tier]||u.tier:PM_PAKET[u.plan_type]||u.plan_type||'-';
+    return `<div class="pm-it"><b style="word-break:break-all">${esc(u.email)}</b><br>${esc(PM_TOOL[u.access]||u.access)} · ${esc(pk)} · <b>${LBL[u.status]||u.status}</b>${u.is_pro?` sampai ${pmTgl(u.active_until)}`:''}<br>Kode: <span style="font-family:monospace">${esc(u.code||'-')}</span>
+    <div class="act"><button class="btn" data-pm="isi" data-i="${i}">Perpanjang / ubah</button>${u.code?`<button class="btn" data-pm="wa" data-i="${i}">Kirim ke WA</button>`:''}${u.is_pro?`<button class="btn" style="color:#dc2626" data-pm="cabut" data-i="${i}">Cabut</button>`:''}</div></div>`;}).join('');
+}
+function pmIsi(email,acc){document.getElementById('pmEmail').value=email;document.getElementById('pmAccess').value=acc;pmPaketOpt();const f=document.getElementById('pmForm');f.open=true;f.scrollIntoView({behavior:'smooth',block:'start'});}
+function pmPesan(email,acc,code,until){return `Halo Bapak/Ibu, terima kasih sudah membeli ${PM_TOOL[acc]} Pro dari Bantu Guru Yuk.\n\nCara aktivasi:\n1. Buka https://www.bantuguruyuk.web.id${PM_URL[acc]}\n2. Pilih Kode Aktivasi, isi email: ${email}\n3. Masukkan kode: ${code}\n\nAktif sampai: ${pmTgl(until)}.\nKalau ganti HP, cukup login pakai email yang sama.`;}
+function pmWa(email,acc,code,until){window.open('https://wa.me/?text='+encodeURIComponent(pmPesan(email,acc,code,until||null)),'_blank','noopener');}
+async function pmBeri(){
+  const g=id=>document.getElementById(id),msg=g('pmMsg');msg.className='msg';
+  const email=g('pmEmail').value.trim().toLowerCase(),acc=g('pmAccess').value,paket=g('pmPaket').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='msg err';msg.textContent='Email belum benar.';return;}
+  const bulan=+g('pmBulan').value||12;
+  if(!confirm(`Aktifkan ${PM_TOOL[acc]} ${PM_PAKET[paket]}${paket==='lifetime'?'':' '+bulan+' bulan'} untuk ${email}?`))return;
+  g('pmBtn').disabled=true;
+  const {data,error}=await sb.rpc('bgy_admin_grant_pro',{p_email:email,p_access:acc,p_paket:paket,p_bulan:bulan,p_nominal:g('pmNominal').value?+g('pmNominal').value:null,p_metode:g('pmMetode').value,p_catatan:g('pmCatatan').value.trim()||null});
+  g('pmBtn').disabled=false;
+  if(error){msg.className='msg err';msg.textContent=error.message.includes('function')?'Fungsi belum ada: jalankan migrasi 20261205_pro_manual.sql dulu.':error.message;return;}
+  const r=(data&&data[0])||{};
+  PM_LAST={email,access:acc,code:r.code||'',active_until:r.active_until||null};
+  msg.innerHTML=`Aktif. Kode: <b style="font-family:monospace">${esc(r.code||'')}</b>, sampai ${pmTgl(r.active_until)}. <button class="btn" style="min-height:40px" data-pm="walast">Kirim ke WA</button> <button class="btn" style="min-height:40px" data-pm="salinlast">Salin pesan</button>`;
+  toast('Pro diaktifkan');g('pmQ').value=email;pmCari();
+}
+async function pmCabut(email,acc){
+  const alasan=prompt(`Cabut Pro ${PM_TOOL[acc]} untuk ${email}? Tulis alasannya:`);if(alasan===null)return;
+  const {error}=await sb.rpc('bgy_admin_revoke_pro',{p_email:email,p_access:acc,p_catatan:alasan||null});
+  if(error)return fail(error);toast('Pro dicabut');pmCari();
+}
+async function pmRiwayat(){
+  const box=document.getElementById('pmTx');box.innerHTML='<p class="hint">Memuat…</p>';
+  const {data,error}=await sb.rpc('bgy_admin_manual_tx',{p_limit:200});
+  if(error){box.innerHTML=`<p class="hint">${esc(error.message)}</p>`;return;}
+  if(!data||!data.length){box.innerHTML='<p class="hint">Belum ada transaksi manual.</p>';return;}
+  const bln={};data.forEach(t=>{if(t.aksi==='beri'&&t.nominal){const k=new Date(t.created_at).toLocaleDateString('id-ID',{month:'long',year:'numeric'});bln[k]=(bln[k]||0)+t.nominal;}});
+  box.innerHTML=`<p class="hint">${Object.entries(bln).map(([k,v])=>`${k}: <b>Rp${v.toLocaleString('id-ID')}</b>`).join(' · ')||'Belum ada nominal.'}</p><table class="stat-tbl"><thead><tr><th>Tanggal</th><th>Email</th><th>Tool</th><th>Aksi</th><th>Nominal</th><th>Metode</th></tr></thead><tbody>${data.map(t=>`<tr><td>${new Date(t.created_at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td style="word-break:break-all;max-width:150px;white-space:normal">${esc(t.email)}</td><td>${esc(PM_TOOL[t.access]||t.access)}</td><td>${t.aksi==='beri'?esc(PM_PAKET[t.paket]||t.paket)+(t.bulan?' '+t.bulan+' bln':''):'Cabut'}</td><td>${t.nominal?'Rp'+t.nominal.toLocaleString('id-ID'):'-'}</td><td>${esc(t.metode||'-')}${t.catatan?'<br><small>'+esc(t.catatan)+'</small>':''}</td></tr>`).join('')}</tbody></table>`;
+}
+pmPaketOpt();
 /* ─── Tautan Beli Pro ─── */
 const LISENSI_IDS=['soal','modul-ajar','kokurikuler','lkpd'];
 async function loadLisensi(){
