@@ -386,7 +386,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.11.0</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.11.1</div>
 </footer>
 <script>
 'use strict';
@@ -481,7 +481,7 @@ const TUTUP={
  b:['Terus semangat belajar dan tingkatkan prestasimu!','Semoga semester depan semakin baik lagi.','Tetap semangat, Ananda pasti bisa lebih baik!','Jangan ragu bertanya jika belum memahami materi.','Kesuksesan bukan hanya soal nilai, tetapi juga karakter dan tanggung jawab.','Biasakan mengulang pelajaran di rumah agar hasilnya semakin baik.'],
  pb:['Dengan dukungan guru dan orang tua, Ananda pasti bisa berkembang lebih baik.','Jangan menyerah, terus belajar dengan semangat!','Mari bersama berusaha agar semester depan lebih baik.','Jangan membandingkan diri dengan teman, tetapi berusahalah menjadi lebih baik dari hari kemarin.','Setiap anak punya proses belajar yang berbeda. Teruslah berusaha.','Jangan takut gagal, setiap pengalaman adalah pelajaran.']
 };
-const gabung=a=>a.length<2?(a[0]||''):a.length===2?a[0]+' dan '+a[1]:a.slice(0,-1).join(', ')+', dan '+a[a.length-1];
+const gabung=a=>a.length<2?(a[0]||''):a.length===2?a[0]+(/ dan /.test(a[0])?', serta ':' dan ')+a[1]:a.slice(0,-1).join(', ')+', dan '+a[a.length-1];
 const pilih=(arr,k)=>arr[((k%arr.length)+arr.length)%arr.length];
 const pecah=s=>String(s||'').split(',').map(x=>x.trim().replace(/\.+$/,'')).filter(Boolean).slice(0,6);
 const sapa=n=>{const p=n.trim().split(/\s+/);return p.length>2?p.slice(0,2).join(' '):n.trim();};
