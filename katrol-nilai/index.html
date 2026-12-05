@@ -1876,10 +1876,10 @@ function rkSet(r,f,v){const s=RK.siswa[r];if(f==='nama'){s.nama=v;return;}const 
 function rkKolom(){
   const c=rkCfg(),nh=+rkEl('rk-nh').value||6,on=k=>!!c.bobot[k];
   const col=[{f:'nama',t:'Nama Murid'}];
-  for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'NH '+(n+1),g:'Harian'});
+  for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'NH '+(n+1),g:'Sumatif Harian'});
   if(on('formatif'))for(let n=0;n<3;n++)col.push({f:'f'+n,t:'F'+(n+1),g:'Formatif'});
-  if(on('asts'))col.push({f:'asts',t:'ASTS',g:'Semester'});
-  if(on('asas'))col.push({f:'asas',t:'ASAS',g:'Semester'});
+  if(on('asts'))col.push({f:'asts',t:'ASTS',g:'Sumatif Semester'});
+  if(on('asas'))col.push({f:'asas',t:'ASAS',g:'Sumatif Semester'});
   if(on('hadir'))['s','i','a'].forEach(k=>col.push({f:k,t:k.toUpperCase(),g:'Absen'}));
   if(on('sikap'))col.push({f:'sikap',t:'Sikap',g:'Afirmasi',dl:'rkDlSikap'});
   if(on('aktif'))col.push({f:'aktif',t:'Aktif',g:'Afirmasi',dl:'rkDlAktif'});
@@ -2015,7 +2015,7 @@ function rkHitungLive(){
   if(cfg.mode==='C'&&out.amin!==null)info=(cfg.metode==='minmax'||!cfg.metode)?'Nilai kelas tadinya '+rkFmt(out.amin)+' sampai '+rkFmt(out.amax)+', sekarang jadi '+cfg.hmin+' sampai '+cfg.hmax+'.':'Nilai rapor sudah dikatrol.';
   if(cfg.mode==='B'&&out.infoB)info='Nilai ASTS dan ASAS sudah dikatrol dulu, baru digabung dengan nilai harian.';
   if(cfg.mode==='A')info='Tidak dikatrol. Kehadiran, sikap, dan keaktifan tetap ikut menambah nilai sesuai bobotnya.';
-  const lbl={harian:'Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
+  const lbl={harian:'Sumatif Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
   const kosong=Object.keys(cfg.bobot).filter(k=>rows.every(x=>x.v[k]===null||x.v[k]===undefined));
   inf.innerHTML=(kurang?'<p class="rk-note rk-misswarn"><span class="rk-misskot"></span> '+kurang+' kotak nilai masih kosong (warna oranye). Isi dulu kalau memang ada nilainya, atau biarkan kalau siswa memang tidak ikut.</p>':'')+'<p class="rk-note">'+rkEsc(info)+'</p>'+(kosong.length?'<p class="rk-note rk-warn">Kolom '+rkEsc(kosong.map(k=>lbl[k]).join(', '))+' belum diisi di mapel ini, jadi belum ikut dihitung.</p>':'');
   if(!rkHitungLive._t){rkHitungLive._t=1;window.bgyTraktirIsi&&bgyTraktirIsi();}
