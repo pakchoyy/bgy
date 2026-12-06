@@ -141,6 +141,7 @@
     var sel = document.getElementById('mapelSelect').value;
     var mapel = sel === '__manual__' ? document.getElementById('manualMapelInput').value.trim() : sel;
     if (!mapel || sel === '__empty__') { toast('Pilih mapel di form atas dulu.'); return; }
+    if (sel === '__semua__') { toast('ATP, Prota & Prosem disusun per mapel. Pilih satu mapel di form atas dulu.'); return; }
     if (P.sem[1].tp.length + P.sem[2].tp.length && !confirm('Ganti daftar TP yang sudah ada dengan TP ' + mapel + ' kelas ' + kelas + '?')) return;
     var jp = defaultJP(mapel, kelas);
     [1, 2].forEach(function (k) {
