@@ -631,6 +631,10 @@ footer{background:var(--grad);padding:18px 20px;text-align:center;}
             <option value="">-- Pilih mapel --</option>
           </select>
         </div>
+        <div class="row-2" id="semuaWrap" style="display:none;margin-top:10px;">
+          <div class="form-group" style="margin-bottom:0"><label for="pilihAgama">Agama yang dipakai</label><select id="pilihAgama"><option value="">Semua agama</option></select></div>
+          <div class="form-group" style="margin-bottom:0" id="pilihSeniWrap"><label for="pilihSeni">Seni yang dipakai</label><select id="pilihSeni"><option value="">Semua seni</option></select></div>
+        </div>
         <div class="form-group" id="manualMapelWrap" style="display:none;margin-top:10px;margin-bottom:0">
           <label>Nama Mata Pelajaran (manual)</label>
           <input type="text" id="manualMapelInput" placeholder="contoh: Bahasa Daerah" />
@@ -762,12 +766,26 @@ function updateMapelList(){
   sel.appendChild(optManual);
 
   if(prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  isiPilihanSemua();
+}
+
+function isiPilihanSemua(){
+  const on = document.getElementById('mapelSelect').value === '__semua__';
+  const sw = document.getElementById('semuaWrap');
+  const ms = Object.keys(BANK[document.getElementById('jenisCp').value]?.[document.getElementById('kelas').value]?.[document.getElementById('semester').value] || {});
+  const ag = ms.filter(m => /^Pendidikan Agama/.test(m)), sn = ms.filter(m => /^Seni /.test(m));
+  const isi = (id, arr, semua, pendek) => { const el = document.getElementById(id), prev = el.value; el.innerHTML = '<option value="">' + semua + '</option>' + arr.map(m => '<option value="' + m + '">' + pendek(m) + '</option>').join(''); if(arr.includes(prev)) el.value = prev; };
+  isi('pilihAgama', ag, 'Semua agama', m => m.replace('Pendidikan Agama ', '').replace(' dan Budi Pekerti', ''));
+  isi('pilihSeni', sn, 'Semua seni', m => m);
+  document.getElementById('pilihSeniWrap').style.display = sn.length > 1 ? '' : 'none';
+  sw.style.display = on && (ag.length > 1 || sn.length > 1) ? 'grid' : 'none';
 }
 
 function onMapelChange(){
   const val = document.getElementById('mapelSelect').value;
   const wrap = document.getElementById('manualMapelWrap');
   wrap.style.display = val === '__manual__' ? 'block' : 'none';
+  isiPilihanSemua();
   if(val === '__manual__') document.getElementById('manualMapelInput').focus();
 }
 
@@ -824,7 +842,12 @@ function generateTP(){
     if(!nm){ toast('Isi nama mata pelajaran terlebih dahulu!'); return; }
     selectedMapel.push('__manual__:' + nm);
   } else if(selVal === '__semua__'){
-    Object.keys(BANK[cp]?.[kelas]?.[sem] || {}).forEach(m => selectedMapel.push(m));
+    const pa = document.getElementById('pilihAgama').value, ps = document.getElementById('pilihSeni').value;
+    Object.keys(BANK[cp]?.[kelas]?.[sem] || {}).forEach(m => {
+      if(pa && /^Pendidikan Agama/.test(m) && m !== pa) return;
+      if(ps && /^Seni /.test(m) && m !== ps) return;
+      selectedMapel.push(m);
+    });
   } else {
     selectedMapel.push(selVal);
   }
