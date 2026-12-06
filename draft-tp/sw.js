@@ -1,6 +1,6 @@
 /* BGY Draft TP — Service Worker: HTML/JS network-first supaya update langsung sampai */
-const CACHE = 'bgy-draft-tp-v34';
-const ASSETS = ['./', './index.html', './perangkat.js?v=1', './guru-cibisd2.png', './manifest.json'];
+const CACHE = 'bgy-draft-tp-v35';
+const ASSETS = ['./', './index.html', './perangkat.js?v=2', './guru-cibisd2.png', './manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));

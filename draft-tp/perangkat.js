@@ -144,15 +144,17 @@
     if (sel === '__semua__') { toast('ATP, Prota & Prosem disusun per mapel. Pilih satu mapel di form atas dulu.'); return; }
     if (P.sem[1].tp.length + P.sem[2].tp.length && !confirm('Ganti daftar TP yang sudah ada dengan TP ' + mapel + ' kelas ' + kelas + '?')) return;
     var jp = defaultJP(mapel, kelas);
-    [1, 2].forEach(function (k) {
-      var list = (bank && bank[cp] && bank[cp][kelas] && bank[cp][kelas][k] && bank[cp][kelas][k][mapel]) || [];
-      P.sem[k].tp = list.map(function (t) { return { t: t, jp: 0 }; });
-    });
+    var ambil = function (k) { return (bank && bank[cp] && bank[cp][kelas] && bank[cp][kelas][k] && bank[cp][kelas][k][mapel]) || []; };
+    var l1 = ambil(1), l2 = ambil(2);
+    // Bank belum dibagi per semester (daftar S1 = S2): bagi urut sesuai alur ATP, separuh awal Sem 1, sisanya Sem 2.
+    var setahun = l1.length > 1 && l1.length === l2.length && l1.every(function (t, i) { return t === l2[i]; });
+    if (setahun) { var h = Math.ceil(l1.length / 2); l2 = l1.slice(h); l1 = l1.slice(0, h); }
+    [[1, l1], [2, l2]].forEach(function (x) { P.sem[x[0]].tp = x[1].map(function (t) { return { t: t, jp: 0 }; }); });
     P.mapel = mapel; P.kelas = kelas; P.jp = jp; P.tab = 'atp';
     [1, 2].forEach(function (k) { if (P.sem[k].tp.length) bagiRataDiam(k); });
     save(); render();
     var n = P.sem[1].tp.length + P.sem[2].tp.length;
-    toast(n ? n + ' TP dimuat. Cek & sesuaikan JP-nya.' : 'TP mapel ini belum ada di bank. Tempel TP sendiri ya.');
+    toast(!n ? 'TP mapel ini belum ada di bank. Tempel TP sendiri ya.' : setahun ? n + ' TP setahun dibagi urut ke Sem 1 & 2. Cek & sesuaikan.' : n + ' TP dimuat. Cek & sesuaikan JP-nya.');
     track('perangkat_dari_bank', { mapel: mapel, kelas: kelas });
     if (scroll) document.getElementById('perangkat').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
