@@ -300,7 +300,7 @@
     'draft-tp': 'Cobain Draft TP dari Bantu Guru Yuk: TP siap tempel ke e-Rapor, plus ATP, Prota & Prosem otomatis.',
     'teks-sekolah': 'Cobain Teks Sekolah dari Bantu Guru Yuk: undangan rapor, rapat, dan pemberitahuan sekolah jadi dalam 1 menit.',
     dokumen: 'Cobain Dokumen Resmi dari Bantu Guru Yuk: peraturan & panduan kementerian untuk guru, lengkap dengan ringkasan, tinggal unduh.',
-    'catatan-walas': 'Cobain Catatan Wali Kelas dari Bantu Guru Yuk: ketuk sikap siswa, draf catatan rapor SD, SMP, SMA tersusun otomatis, tinggal disesuaikan. Gratis.',
+    'catatan-walas': 'Cobain Catatan Wali Kelas dari Bantu Guru Yuk: ketuk sikap siswa, draf catatan rapor TK, SD, SMP, SMA tersusun otomatis, tinggal disesuaikan. Gratis.',
     acak: 'Cobain Acak Kelas dari Bantu Guru Yuk: bagi kelompok siswa, roda putar nama, dan urutan maju acak. Gratis, bisa layar penuh di IFP.',
     foto: 'Cobain Foto Tools dari Bantu Guru Yuk: kompres foto untuk upload PMM/SPMB dan pas foto latar merah/biru siap cetak. Gratis.',
     pdf: 'Cobain PDF Tools dari Bantu Guru Yuk: gabung, pisah, kompres, foto ke PDF, sampai tanda tangan PDF. Gratis dan file tidak diunggah.',
