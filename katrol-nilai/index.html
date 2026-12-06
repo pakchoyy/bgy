@@ -1876,7 +1876,7 @@ function rkSet(r,f,v){const s=RK.siswa[r];if(f==='nama'){s.nama=v;return;}const 
 function rkKolom(){
   const c=rkCfg(),nh=+rkEl('rk-nh').value||6,on=k=>!!c.bobot[k];
   const col=[{f:'nama',t:'Nama Murid'}];
-  for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'NH '+(n+1),g:'Sumatif Harian'});
+  for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'Nilai '+(n+1),g:'Sumatif Harian'});
   if(on('formatif'))for(let n=0;n<3;n++)col.push({f:'f'+n,t:'F'+(n+1),g:'Formatif'});
   if(on('asts'))col.push({f:'asts',t:'ASTS',g:'Sumatif Semester'});
   if(on('asas'))col.push({f:'asas',t:'ASAS',g:'Sumatif Semester'});
