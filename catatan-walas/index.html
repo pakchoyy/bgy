@@ -388,7 +388,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.2</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.3</div>
 </footer>
 <script>
 'use strict';
@@ -417,7 +417,7 @@ const POS=[
  ['berdoa sebelum kegiatan','terbiasa berdoa sebelum dan sesudah kegiatan'],['mengenal huruf','sudah mengenal huruf dan mulai membaca suku kata'],['mengenal angka','sudah mengenal angka dan mampu membilang benda'],
  ['mewarnai rapi','mewarnai dengan rapi'],['terampil menggunting & menempel','terampil menggunting dan menempel'],['mau berbagi mainan','mau berbagi mainan dengan teman'],
  ['sabar antre','sabar menunggu giliran'],['mandiri makan & ke toilet','mandiri saat makan dan ke toilet'],['senang bernyanyi','senang bernyanyi dan bergerak'],['berani bercerita','berani bercerita di depan teman'],
- ['banyak kemajuan','menunjukkan banyak kemajuan selama semester ini'],['rasa ingin tahu tinggi','memiliki rasa ingin tahu yang tinggi']
+ ['banyak kemajuan','menunjukkan banyak kemajuan selama semester ini'],['rasa ingin tahu tinggi','memiliki rasa ingin tahu yang tinggi'],['salam, tolong, maaf, terima kasih','terbiasa mengucapkan salam, tolong, maaf, dan terima kasih']
 ];
 const NEG=[
  ['kedisiplinan','kedisiplinan','lebih disiplin menaati aturan kelas'],['manajemen waktu','pengaturan waktu','mengatur waktu belajar dan bermain dengan lebih baik'],
@@ -440,7 +440,8 @@ const NEG=[
  ['memegang pensil','cara memegang pensil','berlatih memegang pensil dengan benar'],['menyelesaikan kegiatan','ketuntasan kegiatan','menyelesaikan kegiatan sampai selesai'],
  ['mengenal huruf','pengenalan huruf','lebih mengenal huruf melalui bermain'],['mengenal angka','pengenalan angka','lebih mengenal angka melalui bermain'],
  ['merapikan mainan','kebiasaan merapikan mainan','membereskan mainan setelah bermain'],['bermain bersama teman','kemampuan bermain bersama','lebih mau bermain bersama teman'],['mengikuti aturan main','kepatuhan pada aturan main','mengikuti aturan saat bermain'],
- ['mengganggu teman','sikap menghargai kenyamanan teman','menjaga sikap agar tidak mengganggu teman saat belajar'],['kesungguhan belajar','kesungguhan belajar','lebih bersungguh-sungguh agar kemampuannya berkembang maksimal']
+ ['mengganggu teman','sikap menghargai kenyamanan teman','menjaga sikap agar tidak mengganggu teman saat belajar'],['kesungguhan belajar','kesungguhan belajar','lebih bersungguh-sungguh agar kemampuannya berkembang maksimal'],
+ ['sopan santun','sikap santun kepada guru dan teman','lebih santun dalam bertutur kata dan bersikap'],['menyelesaikan masalah dengan baik','cara menyelesaikan masalah dengan teman','menyelesaikan masalah dengan teman secara baik tanpa bertengkar']
 ];
 /* Urutan chip per jenjang: SD menyembunyikan butir remaja, SMP/SMA menyembunyikan butir khas SD (kecuali sudah dipilih) */
 const SD_POS=[20,21,22],SD_NEG=[20,21,22,23,33,34],R_POS=[26,27,28,29,30,31,32,33],R_NEG=[24,26,27,28,29];
@@ -503,7 +504,7 @@ const TUTUP_M={
  b:['Terus tingkatkan semangat belajar agar hasilnya semakin optimal.','Semoga semester depan semakin baik.','Tetap konsisten, kamu mampu meraih hasil yang lebih baik.','Ingat, keberhasilan bukan hanya nilai, tetapi juga karakter.'],
  pb:['Dengan kemauan yang kuat, kamu pasti mampu berkembang lebih baik.','Jangan menyerah, terus berusaha dan buktikan kemampuanmu.','Manfaatkan semester depan untuk berkembang lebih baik.','Hargai prosesnya, masa depanmu masih panjang.']
 };
-const PESAN_KELAS={5:'Perkuat literasi dan numerasi sebagai persiapan kelas 6.',6:'Tingkatkan kesungguhan belajar sebagai persiapan melanjutkan ke SMP.',9:'Persiapkan diri sebaik mungkin untuk melanjutkan ke SMA/SMK.',12:'Semoga sukses meraih cita-cita di jenjang berikutnya.'};
+const PESAN_KELAS={1:'Terus berlatih membaca suku kata, menulis, dan berhitung sederhana.',2:'Perbanyak latihan membaca agar makin lancar dan memahami isi bacaan.',3:'Perkuat perkalian dan pembagian serta latihan soal cerita.',4:'Biasakan membaca buku dan bekerja sama dengan baik dalam kelompok.',5:'Perkuat literasi dan numerasi sebagai persiapan kelas 6.',6:'Tingkatkan kesungguhan belajar sebagai persiapan melanjutkan ke SMP.',9:'Persiapkan diri sebaik mungkin untuk melanjutkan ke SMA/SMK.',12:'Semoga sukses meraih cita-cita di jenjang berikutnya.'};
 function nomorKelas(){const m=String(D.kelas||'').match(/\d+/);if(!m)return 0;let n=+m[0];if(D.gaya==='smp'&&n<=3)n+=6;if(D.gaya==='sma'&&n<=3)n+=9;const okSD=(D.gaya==='rendah'||D.gaya==='tinggi')&&n>=1&&n<=6,okSMP=D.gaya==='smp'&&n>=7&&n<=9,okSMA=D.gaya==='sma'&&n>=10&&n<=12;return okSD||okSMP||okSMA?n:0;}
 const TUTUP_A={sb:'Semoga sukses meraih cita-cita dan studi lanjut yang diinginkan.',b:'Persiapkan diri dengan baik untuk meraih cita-citamu.',pb:'Masa depanmu ditentukan oleh usahamu mulai sekarang.'};
 const TUTUP={
