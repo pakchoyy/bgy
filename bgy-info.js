@@ -217,6 +217,29 @@
     window.installApp = function () { hide(); doInstall(); };
   }
 
+  /* Banner "Install" bawaan tiap halaman (#installPopup / #installBanner): maks 1x per 7 hari untuk SEMUA tools,
+     dan tidak muncul bila sudah terinstall. Halaman cukup menambah class "show", di sini disaring. */
+  var INSTALL_GAP_DAYS = 7;
+  function limitInstallBanner() {
+    ['installPopup', 'installBanner'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !('MutationObserver' in window)) return;
+      var check = function () {
+        if (!el.classList.contains('show')) return;
+        var last = 0;
+        try { last = Number(localStorage.getItem('bgy_install_banner_last') || 0); } catch (e) {}
+        if (isStandalone() || wasInstalled() || (last && Date.now() - last < INSTALL_GAP_DAYS * 864e5 && !el._bgyOk)) {
+          el.classList.remove('show');
+          return;
+        }
+        el._bgyOk = true;
+        try { localStorage.setItem('bgy_install_banner_last', String(Date.now())); } catch (e) {}
+      };
+      new MutationObserver(check).observe(el, { attributes: true, attributeFilter: ['class'] });
+      check();
+    });
+  }
+
   function mountMenu() {
     var slot = document.querySelector('[data-bgy-menu]');
     if (!slot) return;
@@ -1022,6 +1045,7 @@
 
   function mount() {
     mountTouch();
+    limitInstallBanner();
     mountUsage();
     adaptHeader();
     mountAdminTap();
@@ -1030,7 +1054,8 @@
     mountMenu();
     mountProof();
     mountContoh();
-    if (items.length < 2 || page === 'home') return;
+    // Halaman dengan navbar bawah sudah punya tombol Tools, jadi bar Info (teks jalan) tidak dipasang.
+    if (items.length < 2 || page === 'home' || !NAV_SKIP.test(here)) return;
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
