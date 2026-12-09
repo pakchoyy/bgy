@@ -126,6 +126,7 @@ label.lb{display:block;font-size:.75rem;font-weight:700;color:var(--text-light);
 input[type=text],select,textarea{width:100%;padding:8px 10px;min-height:42px;border:1.5px solid var(--border);border-radius:9px;font-size:16px;color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;}
 textarea{resize:vertical;line-height:1.55;}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,160,.12);}
+.lokal-note{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(14,165,160,.08);border-left:4px solid var(--blue,#0ea5a0);font-size:.8rem;line-height:1.45;color:var(--text)}.lokal-note .ic{flex:none;width:18px;height:18px;margin-top:1px}
 .hint{font-size:.75rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
 .btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px;min-height:48px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,160,.25);}
@@ -262,6 +263,7 @@ body.dark .tag.w{color:#fcd34d;}
     </ol></nav>
     <div class="cw-head" id="cwHead" aria-live="polite"></div>
 
+    <p class="lokal-note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Data tersimpan di HP/laptop ini saja, tidak otomatis pindah ke perangkat lain. Pakai satu perangkat, atau <b>Simpan cadangan</b> (di bagian bawah) lalu <b>Buka cadangan</b> di perangkat lain.</span></p>
     <div class="card" id="cardNama">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Daftar siswa</div>
       <div id="namaRingkas" class="sum" hidden></div>
@@ -388,7 +390,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.3</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.4</div>
 </footer>
 <script>
 'use strict';
