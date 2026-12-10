@@ -1242,6 +1242,7 @@ function barisKeTeks(rows){
     }
     if(nama&&!isNaN(nilai))out.push(nama.replace(/[\t\r\n]+/g,' ')+'\t'+nilai);
   }
+  out.adaJudul=iNama>=0;
   return out;
 }
 function selesaiImport(input,nama,baris){
@@ -1249,7 +1250,7 @@ function selesaiImport(input,nama,baris){
   input.value='';// supaya file yang sama bisa diunggah ulang
   if(!baris.length){
     area.classList.remove('has-file');txt.textContent='Tidak ada data terbaca';
-    showToast('Tidak ada data terbaca. Pastikan ada kolom Nama dan Nilai.');return;
+    showToast(baris.adaJudul?'File masih kosong. Simpan dulu filenya (Ctrl+S), tutup Excel/WPS, lalu unggah lagi.':'Tidak ada data terbaca. Pastikan ada kolom Nama dan Nilai.');return;
   }
   document.getElementById('inputSiswa').value=baris.join('\n');
   area.classList.add('has-file');txt.textContent=nama+' ('+baris.length+' siswa)';
