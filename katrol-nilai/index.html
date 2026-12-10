@@ -941,8 +941,8 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
           <select id="rk-metode" hidden><option value="minmax">minmax</option><option value="tambah">tambah</option><option value="kktp">kktp</option><option value="akar">akar</option></select>
           <div id="rk-m-poin" style="display:none;"><label for="rk-poin" class="rk-sl">Tambah berapa poin</label><input type="number" id="rk-poin" value="5" min="0" max="50" inputmode="numeric"/></div>
           <div class="row-2" id="rk-m-minmax">
-            <div><label for="rk-hmin" class="rk-sl">Siswa terendah dapat</label><input type="number" id="rk-hmin" value="75" min="0" max="100" inputmode="numeric"/></div>
-            <div><label for="rk-hmax" class="rk-sl">Siswa tertinggi dapat</label><input type="number" id="rk-hmax" value="95" min="0" max="100" inputmode="numeric"/></div>
+            <div><label for="rk-hmin" class="rk-sl" id="rk-hmin-l">Siswa terendah dapat</label><input type="number" id="rk-hmin" value="75" min="0" max="100" inputmode="numeric"/></div>
+            <div><label for="rk-hmax" class="rk-sl" id="rk-hmax-l">Siswa tertinggi dapat</label><input type="number" id="rk-hmax" value="95" min="0" max="100" inputmode="numeric"/></div>
           </div>
           <label class="rk-cek"><input type="checkbox" id="rk-jaga" checked/> <span>Nilai siswa tidak boleh turun.</span></label>
           <div class="hint" id="rk-m-hint">Contoh: nilai kelas 50 sampai 90. Diatur 75 dan 95, maka 50 jadi 75, 90 jadi 95, dan nilai di antaranya naik seimbang. Urutan siswa tidak berubah.</div>
@@ -1845,7 +1845,15 @@ function rkPilihMode(m){
   rkMode=m;
   document.querySelectorAll('[data-rk-mode]').forEach(c=>{const on=c.dataset.rkMode===m;c.classList.toggle('active',on);c.setAttribute('aria-checked',on);});
   rkEl('rk-katrolbox').classList.toggle('show',m!=='A');
+  rkLabelMinmax();
   rkSimpan();rkJadwal();
+}
+// Mode B: batas terendah/tertinggi berlaku untuk ASTS & ASAS, bukan nilai rapor akhir.
+function rkLabelMinmax(){
+  const b=rkMode==='B',l1=rkEl('rk-hmin-l'),l2=rkEl('rk-hmax-l'),h=rkEl('rk-m-hint');if(!l1||!l2||!h)return;
+  l1.textContent=b?'ASTS/ASAS terendah jadi':'Siswa terendah dapat';
+  l2.textContent=b?'ASTS/ASAS tertinggi jadi':'Siswa tertinggi dapat';
+  h.textContent=b?'Mode B: angka ini untuk nilai ASTS dan ASAS. Nilai rapor masih dicampur nilai harian, kehadiran, dll sesuai bobot, jadi nilai rapor tertinggi bisa berbeda. Kalau ingin nilai rapor tertinggi pas di angka ini, pilih mode C.':'Contoh: nilai kelas 50 sampai 90. Diatur 75 dan 95, maka 50 jadi 75, 90 jadi 95, dan nilai di antaranya naik seimbang. Urutan siswa tidak berubah.';
 }
 function rkHadirUI(){const p=rkEl('rk-hadirmode').value==='pertemuan';rkEl('rk-h-pertemuan').style.display=p?'':'none';rkEl('rk-h-poin').style.display=p?'none':'';}
 function rkSetMode(m){
@@ -2014,7 +2022,8 @@ function rkHitungLive(){
     '<div class="stat-card or"><div class="sv">'+(nilai.length?rkFmt(Math.max(...nilai))+' / '+rkFmt(Math.min(...nilai)):'-')+'</div><div class="sl">Tertinggi / Terendah</div></div></div>';
   let info='';
   if(cfg.mode==='C'&&out.amin!==null)info=(cfg.metode==='minmax'||!cfg.metode)?'Nilai kelas tadinya '+rkFmt(out.amin)+' sampai '+rkFmt(out.amax)+', sekarang jadi '+cfg.hmin+' sampai '+cfg.hmax+'.':'Nilai rapor sudah dikatrol.';
-  if(cfg.mode==='B'&&out.infoB)info='Nilai ASTS dan ASAS sudah dikatrol dulu, baru digabung dengan nilai harian.';
+  if(cfg.mode==='C'&&out.amin!==null&&(cfg.metode==='minmax'||!cfg.metode)&&cfg.jagaTurun&&out.amax>cfg.hmax)info+=' Ada nilai asli di atas '+cfg.hmax+'; nilai itu tidak diturunkan karena "Nilai siswa tidak boleh turun" dicentang.';
+  if(cfg.mode==='B'&&out.infoB)info='Nilai ASTS dan ASAS sudah dikatrol dulu ('+((cfg.metode==='minmax'||!cfg.metode)?'jadi '+cfg.hmin+' sampai '+cfg.hmax:'sesuai cara yang dipilih')+'), baru digabung dengan nilai harian dan komponen lain. Karena itu nilai rapor tertinggi bisa berbeda dari angka yang diatur. Pakai mode C kalau ingin nilai rapor yang diatur.';
   if(cfg.mode==='A')info='Tidak dikatrol. Kehadiran, sikap, dan keaktifan tetap ikut menambah nilai sesuai bobotnya.';
   const lbl={harian:'Sumatif Harian',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Kehadiran',sikap:'Sikap',aktif:'Keaktifan'};
   const kosong=Object.keys(cfg.bobot).filter(k=>rows.every(x=>x.v[k]===null||x.v[k]===undefined));
@@ -2363,7 +2372,7 @@ function rkExport(jenis){
   window.bgyAskReview&&bgyAskReview({delay:2500});
 }
 document.addEventListener('DOMContentLoaded',()=>{
-  rkBuatBobot();rkMuat();rkMetodeUI();rkHadirUI();rkTotalUI();rkMuatData();rkChips();rkRender();rkSetView('nilai');
+  rkBuatBobot();rkMuat();rkMetodeUI();rkLabelMinmax();rkHadirUI();rkTotalUI();rkMuatData();rkChips();rkRender();rkSetView('nilai');
   let st=0;try{st=+localStorage.getItem('bgy_katrol_step')||0;}catch(e){}
   rkLangkah(st||(rkLangkahOk(4)?4:1));
   rkkSimpanKini();kcRender();
