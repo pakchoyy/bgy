@@ -1017,6 +1017,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
         <div class="rk-moreb">
           <button type="button" class="btn-sm" onclick="rkMapelSD()">Isi 9 mapel SD</button>
           <button type="button" class="btn-sm" onclick="rkUbahMapel()">Ubah nama mapel</button>
+          <button type="button" class="btn-sm" onclick="rkKktpMapel()">KKTP mapel ini</button>
           <button type="button" class="btn-sm r" onclick="rkHapusMapel()">Hapus mapel ini</button>
         </div>
       </details>
@@ -1898,7 +1899,7 @@ const RK_OUT=[['rH','Rata NH'],['rHd','Hadir'],['rG','Sblm Katrol'],['rN','Nilai
 const rkPred=(x,c)=>x===null||x===undefined?'':(x>=c.pred.A?'A':x>=c.pred.B?'B':x>=c.pred.C?'C':'D');
 function rkChips(){
   rkEl('rkChips').innerHTML=RK.mapel.map(m=>`<button type="button" class="rk-chip${m.id===rkM().id?' on':''}" aria-pressed="${m.id===rkM().id}" onclick="rkPilihMapel('${m.id}')">${rkEsc(m.nama)}</button>`).join('')+'<button type="button" class="rk-chip rk-chip-add" onclick="rkTambahMapel()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Mapel</button>';
-  rkEl('rkMapelJudul').textContent=rkM().nama;
+  const _m=rkM(),_c=rkCfg();rkEl('rkMapelJudul').textContent=_m.nama+(typeof _m.kktp==='number'?' (KKTP '+_m.kktp+')':'');
 }
 /* ── Dialog modern (ganti alert/confirm/prompt bawaan browser) ── */
 /* ── Kritik & saran: muncul sekali setelah berhasil download Excel, tidak di awal buka ── */
@@ -1970,6 +1971,13 @@ function rkMapelSD(){
   RK.aktif=RK.mapel[0].id;rkChips();rkRender();rkSimpanData();showToast('Mapel SD ditambahkan. Pilih mapel di atas tabel.');
 }
 async function rkUbahMapel(){const m=rkM();const n=await rkDialog({judul:'Ubah nama mapel',input:m.nama,ok:'Simpan',ikon:'i-sheet'});if(n==null||!n.trim())return;m.nama=n.trim().slice(0,40);rkChips();rkSimpanData();}
+async function rkKktpMapel(){
+  const m=rkM(),umum=rkCfg().kktp;
+  const n=await rkDialog({judul:'KKTP '+m.nama,teks:'Isi kalau KKTP mapel ini beda dari KKTP umum ('+umum+'). Kosongkan untuk kembali memakai KKTP umum.',input:typeof m.kktp==='number'?String(m.kktp):'',ok:'Simpan',ikon:'i-target'});
+  if(n==null)return;const t=String(n).trim().replace(',','.');
+  if(t===''){delete m.kktp;}else{const v=parseFloat(t);if(!isFinite(v)||v<0||v>100){showToast('Isi angka 0 sampai 100.');return;}m.kktp=v;}
+  rkChips();rkSimpanData();rkJadwal();showToast(t===''?'KKTP '+m.nama+' kembali ke umum ('+umum+').':'KKTP '+m.nama+' jadi '+m.kktp+'.');
+}
 async function rkHapusMapel(){
   const m=rkM();if(RK.mapel.length<=1){showToast('Minimal ada satu mapel.');return;}
   if(!await rkDialog({judul:'Hapus mapel '+m.nama+'?',teks:'Semua nilai di mapel ini ikut terhapus. Nama siswa tetap ada.',ok:'Ya, hapus',bahaya:true}))return;
@@ -1994,9 +2002,12 @@ function rkKeSiswa(mid){
 }
 let _rkT=null;
 function rkJadwal(){clearTimeout(_rkT);_rkT=setTimeout(()=>{rkHitungLive();if(RK.view==='ringkas')rkRingkas();},120);}
-function rkHitungMapel(mid,cfg){const siswa=rkKeSiswa(mid);const kk=Object.values(RK.nilai[mid]||{}).some(rkAdaNilai);return {siswa,out:siswa.length&&kk?rkHitung(siswa,cfg):null};}
+// KKTP bisa beda per mapel (m.kktp). Kosong = pakai KKTP umum di langkah Kelas.
+function rkKk(m,cfg){const v=m&&m.kktp;return typeof v==='number'&&isFinite(v)?v:cfg.kktp;}
+function rkCfgM(mid,cfg){return {...cfg,kktp:rkKk(RK.mapel.find(x=>x.id===mid),cfg)};}
+function rkHitungMapel(mid,cfg){cfg=rkCfgM(mid,cfg);const siswa=rkKeSiswa(mid);const kk=Object.values(RK.nilai[mid]||{}).some(rkAdaNilai);return {siswa,out:siswa.length&&kk?rkHitung(siswa,cfg):null};}
 function rkHitungLive(){
-  const cfg=rkCfg(),st=rkEl('rkStats'),inf=rkEl('rkInfo');
+  const cfg=rkCfgM(rkM().id,rkCfg()),st=rkEl('rkStats'),inf=rkEl('rkInfo');
   document.querySelectorAll('#rkWrap td.rk-o').forEach(td=>{td.textContent='';td.className='rk-o';});
   const {siswa,out}=rkHitungMapel(rkM().id,cfg);
   if(!out||!Object.keys(cfg.bobot).length){st.innerHTML='';inf.innerHTML=Object.keys(cfg.bobot).length?'':'<p class="rk-note rk-warn">Centang minimal satu komponen di Bobot Komponen.</p>';rkSimpanData();return;}
@@ -2052,12 +2063,12 @@ function rkSalinERapor(mid){
 function rkKartuSiswa(i){
   const {cfg,kol,baris}=rkDataRingkas(),b=baris[i];if(!b)return;
   const s=RK.siswa.find(x=>x.id===b.sid);
-  const rows=kol.map((m,k)=>{const v=b.v[k];const d=s?(RK.nilai[m.id]||{})[s.id]:null;const p=v==null?'':rkPred(v,cfg);
-    return `<tr><td>${rkEsc(m.nama)}</td><td class="n">${v==null?'-':rkFmt(v)}</td><td class="n rk-pr-${p}">${p||'-'}</td><td class="${v!=null&&v<cfg.kktp?'rk-ket-b':'rk-ket-t'}">${v==null?'-':v>=cfg.kktp?'Tuntas':'Perlu bimbingan'}</td></tr>`;}).join('');
+  const rows=kol.map((m,k)=>{const v=b.v[k];const d=s?(RK.nilai[m.id]||{})[s.id]:null;const p=v==null?'':rkPred(v,cfg),kk=rkKk(m,cfg);
+    return `<tr><td>${rkEsc(m.nama)}</td><td class="n">${v==null?'-':rkFmt(v)}</td><td class="n rk-pr-${p}">${p||'-'}</td><td class="${v!=null&&v<kk?'rk-ket-b':'rk-ket-t'}">${v==null?'-':v>=kk?'Tuntas':'Perlu bimbingan'}</td></tr>`;}).join('');
   const d0=s?(RK.nilai[kol[0]?.id]||{})[s.id]:null;
   const d=document.createElement('div');d.className='rk-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Nilai '+b.nama);
   d.innerHTML=`<div class="rk-dbox rk-sis"><div class="rk-sish"><div><h3 class="rk-dt">${rkEsc(b.nama)}</h3><p class="rk-dp">${rkEsc(rkkNamaKini()||'')}</p></div><div class="rk-sisr"><b>${b.rank||'-'}</b><small>peringkat</small></div></div>
-  <div class="rk-sisg"><div><b>${rkF2(b.rata)}</b><small>Rata-rata</small></div><div><b>${rkF2(b.jml)}</b><small>Jumlah</small></div><div><b>${b.v.filter(v=>v!=null&&v<cfg.kktp).length}</b><small>Di bawah KKTP</small></div></div>
+  <div class="rk-sisg"><div><b>${rkF2(b.rata)}</b><small>Rata-rata</small></div><div><b>${rkF2(b.jml)}</b><small>Jumlah</small></div><div><b>${b.v.filter((v,k)=>v!=null&&v<rkKk(kol[k],cfg)).length}</b><small>Di bawah KKTP</small></div></div>
   ${d0&&(d0.s||d0.i||d0.a)?`<p class="rk-dp">Absen: S ${d0.s||0}, I ${d0.i||0}, A ${d0.a||0}</p>`:''}
   <div class="rk-sist"><table><thead><tr><th>Mapel</th><th>Nilai</th><th>Pred</th><th>Ket</th></tr></thead><tbody>${rows}</tbody></table></div>
   <div class="rk-dbt" style="grid-template-columns:1fr"><button type="button" class="rk-dok">Tutup</button></div></div>`;
@@ -2070,21 +2081,21 @@ function rkRingkas(){
   if(!kol.length){el.innerHTML='<p class="rk-note">Belum ada nilai. Isi nilai di tab <b>Isi Nilai per Mapel</b> dulu.</p>';return;}
   const sk=m=>RK_SINGKAT[m.nama]||(m.nama.length>9?m.nama.slice(0,8)+'.':m.nama);
   const head='<tr><th class="rk-no">No</th><th class="rk-nm">Nama Murid</th>'+kol.map(m=>`<th title="${rkEsc(m.nama)}">${rkEsc(sk(m))}</th>`).join('')+'<th class="rk-o">Jumlah</th><th class="rk-o">Rata-rata</th><th class="rk-o">Rank</th></tr>';
-  const body=baris.map((b,i)=>'<tr><td class="rk-no">'+(i+1)+'</td><td class="rk-nm rk-nmt"><button type="button" class="rk-sbtn" data-sis="'+i+'">'+rkEsc(b.nama)+'</button></td>'+b.v.map(v=>`<td class="rk-rv${v!==null&&v<cfg.kktp?' rk-low':''}">${v===null?'-':rkFmt(v)}</td>`).join('')+'<td class="rk-o">'+rkF2(b.jml)+'</td><td class="rk-o rk-fin">'+rkF2(b.rata)+'</td><td class="rk-o">'+(b.rank||'-')+'</td></tr>').join('');
+  const body=baris.map((b,i)=>'<tr><td class="rk-no">'+(i+1)+'</td><td class="rk-nm rk-nmt"><button type="button" class="rk-sbtn" data-sis="'+i+'">'+rkEsc(b.nama)+'</button></td>'+b.v.map((v,k)=>`<td class="rk-rv${v!==null&&v<rkKk(kol[k],cfg)?' rk-low':''}">${v===null?'-':rkFmt(v)}</td>`).join('')+'<td class="rk-o">'+rkF2(b.jml)+'</td><td class="rk-o rk-fin">'+rkF2(b.rata)+'</td><td class="rk-o">'+(b.rank||'-')+'</td></tr>').join('');
   const urut=baris.filter(b=>b.rata!==null).slice().sort((a,b)=>a.rank-b.rank||b.rata-a.rata);
   // Analisis per mapel: rata asli vs konversi, ketuntasan, sebaran predikat
   const an=kol.map(m=>{const {out}=rkHitungMapel(m.id,cfg);const ok=out.rows.filter(x=>x.final!==null),f=ok.map(x=>x.final),av=a=>a.reduce((p,q)=>p+q,0)/a.length;
-    const t=f.filter(x=>x>=cfg.kktp).length,pr={A:0,B:0,C:0,D:0};f.forEach(x=>pr[rkPred(x,cfg)]++);
+    const t=f.filter(x=>x>=rkKk(m,cfg)).length,pr={A:0,B:0,C:0,D:0};f.forEach(x=>pr[rkPred(x,cfg)]++);
     return {m,asli:av(ok.map(x=>x.asli)),konv:av(f),max:Math.max(...f),min:Math.min(...f),t,b:f.length-t,pct:f.length?Math.round(t/f.length*1000)/10:0,pr};});
   const tot={A:0,B:0,C:0,D:0};an.forEach(a=>{for(const k in tot)tot[k]+=a.pr[k];});const nTot=tot.A+tot.B+tot.C+tot.D||1;
   const anHtml='<h3 class="rk-h3">Analisis per Mapel</h3><div class="rk-wrap"><table class="rk-sheet rk-sum"><thead><tr><th class="rk-nm">Mapel</th><th>Rata Asli</th><th>Rata Rapor</th><th>Tertinggi</th><th>Terendah</th><th>Tuntas</th><th>Belum</th><th class="rk-o">% Tuntas</th></tr></thead><tbody>'+
     an.map(a=>`<tr><td class="rk-nm rk-nmt">${rkEsc(a.m.nama)}</td><td class="rk-rv">${rkF2(a.asli)}</td><td class="rk-rv"><b>${rkF2(a.konv)}</b></td><td class="rk-rv">${rkFmt(a.max)}</td><td class="rk-rv">${rkFmt(a.min)}</td><td class="rk-rv">${a.t}</td><td class="rk-rv${a.b?' rk-low':''}">${a.b}</td><td class="rk-o rk-fin">${String(a.pct).replace('.',',')}%</td></tr>`).join('')+'</tbody></table></div>'+
     '<h3 class="rk-h3">Sebaran Predikat (semua mapel)</h3><div class="rk-pbar" role="img" aria-label="Sebaran predikat">'+['A','B','C','D'].map(k=>tot[k]?`<span class="rk-pb-${k}" style="flex:${tot[k]}"></span>`:'').join('')+'</div><div class="rk-leg">'+['A','B','C','D'].map(k=>`<span class="rk-pr-${k}">${k}: ${tot[k]} (${Math.round(tot[k]/nTot*100)}%)</span>`).join('')+'</div>';
   const chart='<h3 class="rk-h3">Grafik Rata-rata Asli vs Rapor</h3><div class="rk-chart" role="img" aria-label="Grafik rata-rata per mapel">'+an.map(a=>`<div class="rk-cb"><span class="rk-cl">${rkEsc(RK_SINGKAT[a.m.nama]||a.m.nama)}</span><div class="rk-ct"><i class="as" style="width:${Math.max(0,Math.min(100,a.asli))}%"></i><b>${rkF2(a.asli)}</b></div><div class="rk-ct"><i class="kv" style="width:${Math.max(0,Math.min(100,a.konv))}%"></i><b>${rkF2(a.konv)}</b></div></div>`).join('')+'</div><div class="rk-leg"><span><i class="rk-dot as"></i>Rata asli</span><span><i class="rk-dot kv"></i>Rata rapor</span></div>';
-  const perlu=baris.filter(b=>b.v.some(v=>v!==null&&v<cfg.kktp)).map(b=>({nama:b.nama,m:kol.filter((m,i)=>b.v[i]!==null&&b.v[i]<cfg.kktp).map(m=>RK_SINGKAT[m.nama]||m.nama)}));
+  const perlu=baris.filter(b=>b.v.some((v,i)=>v!==null&&v<rkKk(kol[i],cfg))).map(b=>({nama:b.nama,m:kol.filter((m,i)=>b.v[i]!==null&&b.v[i]<rkKk(m,cfg)).map(m=>RK_SINGKAT[m.nama]||m.nama)}));
   const perluHtml='<h3 class="rk-h3">Perlu Pendampingan (di bawah KKTP)</h3>'+(perlu.length?'<ul class="rk-rank">'+perlu.map(p=>`<li><span class="rk-rn">${rkEsc(p.nama)}</span><span class="rk-rs rk-pr-D">${rkEsc(p.m.join(', '))}</span></li>`).join('')+'</ul>':'<p class="rk-note">Semua murid sudah tuntas di semua mapel.</p>');
   const erapor='<h3 class="rk-h3">Salin nilai ke e-Rapor</h3><p class="rk-note">Ketuk mapel untuk menyalin nilai rapornya (satu nilai per baris, urut seperti tabel di atas). Di template e-Rapor, klik sel nilai siswa pertama lalu tempel. Pastikan <b>urutan nama siswa sama</b> dengan e-Rapor.</p><div class="rk-erg">'+kol.map(m=>`<button type="button" class="btn-sm" data-er="${m.id}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> ${rkEsc(RK_SINGKAT[m.nama]||m.nama)}</button>`).join('')+'</div>';
-  el.innerHTML='<p class="rk-note">Ketuk nama siswa untuk melihat semua nilainya.</p><div class="rk-leg"><span class="l">Merah muda = di bawah KKTP '+cfg.kktp+'</span><span class="a">'+kol.length+' mapel</span></div>'+
+  el.innerHTML='<p class="rk-note">Ketuk nama siswa untuk melihat semua nilainya.</p><div class="rk-leg"><span class="l">Merah muda = di bawah KKTP'+(kol.some(m=>rkKk(m,cfg)!==cfg.kktp)?' mapel':' '+cfg.kktp)+'</span><span class="a">'+kol.length+' mapel</span></div>'+
     '<div class="rk-wrap"><table class="rk-sheet rk-sum"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'+
     '<h3 class="rk-h3">Daftar Peringkat (urut otomatis)</h3><ol class="rk-rank">'+urut.map(b=>`<li><span class="rk-rb${b.rank<=3?' t'+b.rank:''}">${b.rank}</span><button type="button" class="rk-rn rk-sbtn" data-sis="${baris.indexOf(b)}">${rkEsc(b.nama)}</button><span class="rk-rs">${rkF2(b.rata)}</span></li>`).join('')+'</ol>'+erapor+anHtml+chart+perluHtml+'<button type="button" class="rk-fbl" onclick="rkSaran()"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Bingung atau punya saran? Ceritakan ke kami</button>';
   el.onclick=e=>{const t=e.target.closest('[data-sis]');if(t)rkKartuSiswa(+t.dataset.sis);const c=e.target.closest('[data-er]');if(c)rkSalinERapor(c.dataset.er);};
@@ -2216,7 +2227,7 @@ function rkBukaCadangan(input){
 function rkSimpanData(){rkTandaSimpan();clearTimeout(rkSimpanData._k);rkSimpanData._k=setTimeout(rkkSimpanKini,400);try{localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify({siswa:RK.siswa.filter((s,r)=>s.nama.trim()||RK.mapel.some(m=>rkAdaNilai((RK.nilai[m.id]||{})[s.id]))),mapel:RK.mapel,nilai:RK.nilai,aktif:RK.aktif}));}catch(e){}}
 function rkMuatData(){
   try{const o=JSON.parse(localStorage.getItem('bgy_katrol_rapor_v2')||'null');
-    if(o&&Array.isArray(o.mapel)&&o.mapel.length){RK.siswa=(o.siswa||[]).map(s=>({id:String(s.id||rkUid()),nama:String(s.nama||'')}));RK.mapel=o.mapel.map(m=>({id:String(m.id),nama:String(m.nama||'Mapel')}));
+    if(o&&Array.isArray(o.mapel)&&o.mapel.length){RK.siswa=(o.siswa||[]).map(s=>({id:String(s.id||rkUid()),nama:String(s.nama||'')}));RK.mapel=o.mapel.map(m=>({id:String(m.id),nama:String(m.nama||'Mapel'),...(typeof m.kktp==='number'&&isFinite(m.kktp)?{kktp:m.kktp}:{})}));
       RK.nilai={};for(const mid in (o.nilai||{})){RK.nilai[mid]={};for(const sid in o.nilai[mid])RK.nilai[mid][sid]=Object.assign(rkNilaiKosong(),o.nilai[mid][sid]);}
       RK.aktif=o.aktif;return;}
     // Pindahkan data versi lama (satu tabel) ke mapel pertama
@@ -2328,6 +2339,7 @@ async function rkHapusSemua(){
   const m={id:rkUid(),nama:'Mapel 1'};RK={siswa:[],mapel:[m],nilai:{},aktif:m.id,view:RK.view};rkChips();rkRender();rkRingkas();showToast('Semua data dihapus.');
 }
 function rkTabelMapel(mid,cfg){
+  cfg=rkCfgM(mid,cfg);
   const {out}=rkHitungMapel(mid,cfg);if(!out)return null;
   const pakai=RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k])=>k);
   const lbl={harian:'Rata NH',asts:'ASTS',asas:'ASAS',formatif:'Formatif',hadir:'Hadir',sikap:'Sikap',aktif:'Aktif'};
@@ -2353,7 +2365,7 @@ function rkExport(jenis){
       const ws=XLSX.utils.aoa_to_sheet([tb.h,...tb.d]);ws['!cols']=tb.h.map((x,i)=>({wch:i===1?26:Math.max(8,Math.min(18,String(x).length+2))}));XLSX.utils.book_append_sheet(wb,ws,n);};
     const r=rkTabelRingkas();if(r.d.length)sheet('Ringkasan',r);
     RK.mapel.forEach(m=>{const tb=rkTabelMapel(m.id,cfg);if(tb&&tb.d.length)sheet(m.nama,tb);});
-    const set=XLSX.utils.aoa_to_sheet([['Pengaturan Nilai Rapor'],[''],['Kelas',rkEl('rk-kelas').value],['Semester / Tahun',rkEl('rk-smt').value],['Mode',modeLbl],['KKTP',cfg.kktp],['Predikat','A >= '+cfg.pred.A+', B >= '+cfg.pred.B+', C >= '+cfg.pred.C+', D di bawahnya'],['Pembulatan',cfg.desimal?'1 desimal':'Bilangan bulat'],[''],['Komponen','Bobot (%)'],
+    const set=XLSX.utils.aoa_to_sheet([['Pengaturan Nilai Rapor'],[''],['Kelas',rkEl('rk-kelas').value],['Semester / Tahun',rkEl('rk-smt').value],['Mode',modeLbl],['KKTP',cfg.kktp+(RK.mapel.some(m=>rkKk(m,cfg)!==cfg.kktp)?' (umum); '+RK.mapel.filter(m=>rkKk(m,cfg)!==cfg.kktp).map(m=>m.nama+' '+rkKk(m,cfg)).join(', '):'')],['Predikat','A >= '+cfg.pred.A+', B >= '+cfg.pred.B+', C >= '+cfg.pred.C+', D di bawahnya'],['Pembulatan',cfg.desimal?'1 desimal':'Bilangan bulat'],[''],['Komponen','Bobot (%)'],
       ...RK_KOMP.filter(([k])=>cfg.bobot[k]).map(([k,n])=>[n,cfg.bobot[k]])]);
     set['!cols']=[{wch:22},{wch:50}];XLSX.utils.book_append_sheet(wb,set,'Pengaturan');
     XLSX.writeFile(wb,'nilai_rapor'+(rkEl('rk-kelas').value.trim()?'_'+rkEl('rk-kelas').value.trim().replace(/[^\w-]+/g,'_'):'')+'.xlsx');
