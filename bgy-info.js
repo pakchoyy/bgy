@@ -1204,7 +1204,10 @@
       '<span class="bgnv-name">Bantu Guru Yuk<small>AI Tools untuk semua guru</small></span><button type="button" aria-label="Tutup">' +
       svgIcon(NAV_ICONS.x) + '</button></div><div class="bgnv-grid"></div></div>';
     var grid = sheet.querySelector('.bgnv-grid'), lastGroup = '';
-    ALL_TOOLS.forEach(function (t) {
+    // Kelompokkan per kategori sesuai urutan kategori pertama muncul, supaya judul tidak berulang.
+    var grupUrut = [];
+    ALL_TOOLS.forEach(function (t) { if (grupUrut.indexOf(t[4]) < 0) grupUrut.push(t[4]); });
+    ALL_TOOLS.slice().sort(function (a, b) { return grupUrut.indexOf(a[4]) - grupUrut.indexOf(b[4]); }).forEach(function (t) {
       if (t[2].charAt(0) === '/' && isHere(t[2].replace(/\/$/, ''))) return;
       if (t[4] !== lastGroup) {
         lastGroup = t[4];
