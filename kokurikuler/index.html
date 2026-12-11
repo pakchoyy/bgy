@@ -269,6 +269,14 @@ footer a{color:inherit;text-decoration:underline;}
           <input type="text" id="temaProjek" placeholder="Tulis tema kokurikulermu..." style="display:none;margin-top:6px;"/>
         </div>
 
+        <div class="form-group">
+          <label for="lembaga">Jenis Satuan Pendidikan</label>
+          <select id="lembaga" onchange="toggleLembaga();autoSaveForm()">
+            <option value="sd">SD (Kemendikdasmen)</option>
+            <option value="mi">MI / Madrasah (Kemenag) + Panca Cinta</option>
+          </select>
+        </div>
+
         <div class="row-2">
           <div class="form-group">
             <label>Fase / Kelas</label>
@@ -312,6 +320,18 @@ footer a{color:inherit;text-decoration:underline;}
             <label class="dim-chip"><input type="checkbox" class="cb-dimensi" value="Kesehatan"/>Kesehatan</label>
             <label class="dim-chip"><input type="checkbox" class="cb-dimensi" value="Komunikasi"/>Komunikasi</label>
           </div>
+        </div>
+
+        <div class="form-group" id="pancaWrap" style="display:none">
+          <label>Panca Cinta (Kurikulum Berbasis Cinta, Kemenag)</label>
+          <div class="dim-checks">
+            <label class="dim-chip"><input type="checkbox" class="cb-panca" value="Cinta kepada Allah dan Rasul-Nya" checked/>Cinta Allah &amp; Rasul-Nya</label>
+            <label class="dim-chip"><input type="checkbox" class="cb-panca" value="Cinta Ilmu" checked/>Cinta Ilmu</label>
+            <label class="dim-chip"><input type="checkbox" class="cb-panca" value="Cinta Lingkungan"/>Cinta Lingkungan</label>
+            <label class="dim-chip"><input type="checkbox" class="cb-panca" value="Cinta Diri dan Sesama" checked/>Cinta Diri &amp; Sesama</label>
+            <label class="dim-chip"><input type="checkbox" class="cb-panca" value="Cinta Tanah Air"/>Cinta Tanah Air</label>
+          </div>
+          <p style="font-size:.75rem;color:var(--text-light);margin-top:6px">Nilai Panca Cinta dipadukan dengan Dimensi Profil Lulusan di modul. Cek & sesuaikan dengan kebijakan madrasah.</p>
         </div>
 
         <div class="form-group">
@@ -581,10 +601,13 @@ function generatePrompt(){
   const gayaBahasa=document.getElementById('gayaBahasa').value;
   const formatOutput=document.getElementById('formatOutput').value;
   const dimensi=[...document.querySelectorAll('.cb-dimensi:checked')].map(c=>c.value).join(', ');
+  const isMI=document.getElementById('lembaga').value==='mi';
+  const panca=[...document.querySelectorAll('.cb-panca:checked')].map(c=>c.value).join(', ');
 
   const errBox=document.getElementById('errorBox');
   if(!tema){errBox.textContent='Tema projek belum dipilih atau diisi.';errBox.style.display='block';return;}
   if(!dimensi){errBox.textContent='Pilih minimal satu dimensi profil lulusan.';errBox.style.display='block';return;}
+  if(isMI&&!panca){errBox.textContent='Pilih minimal satu nilai Panca Cinta.';errBox.style.display='block';return;}
   errBox.style.display='none';
 
   const lc=checkLimit();
@@ -604,6 +627,8 @@ function generatePrompt(){
     catatanBentuk=`\n\nACTIVITY TYPE: Other Method (local context / school distinctiveness)\nEnsure the module includes:\n- The local uniqueness or school's distinctive value highlighted\n- Connection to students' daily lives\n- Form of collaboration between disciplines`;
   }
 
+  const faseP=isMI?fase.replace(/ SD$/,' MI'):fase;
+  const catatanMI=isMI?`\n\nINSTITUTION: Madrasah Ibtidaiyah (MI) under the Ministry of Religious Affairs (Kemenag).\nIntegrate the Kurikulum Berbasis Cinta (KBC) of Kemenag, especially these Panca Cinta values: ${panca}.\nEnsure the module:\n- Uses the words "madrasah" and "murid/peserta didik" (not "sekolah" when referring to the institution)\n- Shows in section B how each chosen Panca Cinta value connects to the Graduate Profile Dimensions\n- Includes concrete activities, habits, and assessment indicators for each chosen Panca Cinta value\n- Weaves in Islamic values naturally and appropriately for MI students (e.g. adab, doa, relevant Qur'an/hadith messages written in Indonesian), without lengthy Arabic text\n- Keeps all activities inclusive, joyful, and age-appropriate`:'';
   const prompt=`━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 🚨 BEFORE YOU START — OUTPUT FORMAT IS MANDATORY:
 You must respond by creating and offering a DOWNLOADABLE .docx (Word) FILE — NOT a chat text reply.
@@ -612,29 +637,29 @@ Write the full module in Bahasa Indonesia, save as .docx, and give the user the 
 
 You are a professional elementary school teacher and co-curricular facilitator who deeply understands the 2025 Co-curricular Guidelines (Panduan Kokurikuler 2025) from Kemendikdasmen and the Merdeka Curriculum.
 
-Please create a COMPLETE, NARRATIVE, and PRINT-READY CO-CURRICULAR MODULE for Indonesian elementary school (SD).
+Please create a COMPLETE, NARRATIVE, and PRINT-READY CO-CURRICULAR MODULE for Indonesian ${isMI?'Islamic elementary school (Madrasah Ibtidaiyah / MI)':'elementary school (SD)'}.
 
 ⚠️ IMPORTANT: Your ENTIRE OUTPUT must be written in BAHASA INDONESIA. Do not use English in the output.
 
 MODULE IDENTITY:
-- School Level           : SD (Sekolah Dasar)
+- School Level           : ${isMI?'MI (Madrasah Ibtidaiyah)':'SD (Sekolah Dasar)'}
 - Project Theme          : ${tema}
-- Phase / Grade          : ${fase}
+- Phase / Grade          : ${faseP}
 - Co-curricular Form     : ${jenis}
 - Time Allocation        : ${alokasi}
 - Academic Year          : ${tahun}
-- Graduate Profile Dims  : ${dimensi}
+- Graduate Profile Dims  : ${dimensi}${isMI?'\n- Panca Cinta (KBC)      : '+panca:''}
 - Language Style         : ${gayaBahasa}
-- Output Format          : ${formatOutput}${konteks?'\n\nSCHOOL CONTEXT:\n'+konteks:''}${catatanBentuk}
+- Output Format          : ${formatOutput}${konteks?'\n\nSCHOOL CONTEXT:\n'+konteks:''}${catatanBentuk}${catatanMI}
 
 Write the complete module with ALL sections IN BAHASA INDONESIA:
 
 A. DESKRIPSI UMUM KEGIATAN KOKURIKULER
-B. DIMENSI PROFIL LULUSAN YANG DIKUATKAN
+B. DIMENSI PROFIL LULUSAN YANG DIKUATKAN${isMI?' DAN NILAI PANCA CINTA':''}
 C. TUJUAN PEMBELAJARAN KOKURIKULER
 D. KERANGKA PEMBELAJARAN
 E. ALUR KEGIATAN PER TAHAP
-F. LKPD SISWA SD
+F. LKPD ${isMI?'MURID MI':'SISWA SD'}
 G. ASESMEN KOKURIKULER
 H. MEDIA DAN SUMBER BELAJAR
 I. PERAN GURU, KELUARGA, DAN MASYARAKAT
@@ -644,7 +669,7 @@ CRITICAL REQUIREMENTS:
 - ALL output MUST be in Bahasa Indonesia
 - Language and activities MUST suit elementary school age
 - Activities must be fun, meaningful, and empowering
-- Align with the 2025 Panduan Kokurikuler Kemendikdasmen
+- Align with the 2025 Panduan Kokurikuler Kemendikdasmen${isMI?' and the Kurikulum Berbasis Cinta (Kemenag)':''}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📎 OUTPUT FORMAT — MANDATORY:
@@ -909,7 +934,9 @@ function autoSaveForm(){
       konteks:document.getElementById('deskripsiKonteks').value,
       gaya:document.getElementById('gayaBahasa').value,
       format:document.getElementById('formatOutput').value,
-      dimensi:[...document.querySelectorAll('.cb-dimensi')].map(c=>c.checked)
+      dimensi:[...document.querySelectorAll('.cb-dimensi')].map(c=>c.checked),
+      lembaga:document.getElementById('lembaga').value,
+      panca:[...document.querySelectorAll('.cb-panca')].map(c=>c.checked)
     };
     localStorage.setItem('bgy_modul_form',JSON.stringify(d));
   }catch(e){}
@@ -933,7 +960,10 @@ function restoreAutoSave(){
     if(d.gaya)document.getElementById('gayaBahasa').value=d.gaya;
     if(d.format)document.getElementById('formatOutput').value=d.format;
     if(d.dimensi){const cbs=document.querySelectorAll('.cb-dimensi');d.dimensi.forEach((v,i)=>{if(cbs[i])cbs[i].checked=v;});}
+    if(d.lembaga)document.getElementById('lembaga').value=d.lembaga;
+    if(d.panca){const cbs=document.querySelectorAll('.cb-panca');d.panca.forEach((v,i)=>{if(cbs[i])cbs[i].checked=v;});}
   }catch(e){}
+  toggleLembaga();
 }
 ['temaSelect','temaProjek','alokasiWaktu','jenisKegiatan','tahunAjar','deskripsiKonteks','gayaBahasa','formatOutput'].forEach(id=>{
   const el=document.getElementById(id);if(el)el.addEventListener('change',autoSaveForm);
@@ -942,7 +972,8 @@ const faseEl=document.getElementById('faseKelas');
 if(faseEl){faseEl.addEventListener('change',()=>{document.getElementById('alokasiWaktu').value='';autoFillAlokasi();autoSaveForm();});}
 document.getElementById('caraLainnyaInput').addEventListener('input',autoSaveForm);
 document.getElementById('temaProjek').addEventListener('input',autoSaveForm);
-document.querySelectorAll('.cb-dimensi').forEach(c=>c.addEventListener('change',autoSaveForm));
+document.querySelectorAll('.cb-dimensi,.cb-panca').forEach(c=>c.addEventListener('change',autoSaveForm));
+function toggleLembaga(){const mi=document.getElementById('lembaga').value==='mi';document.getElementById('pancaWrap').style.display=mi?'':'none';}
 </script>
 
 <!-- AUTO-LOAD KODE DARI URL PARAMETER -->
