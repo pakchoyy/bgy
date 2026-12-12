@@ -1067,5 +1067,16 @@ document.getElementById('upgradePopup').addEventListener('click',function(e){
   if(e.target===this)this.style.display='none';
 });
 </script>
+<script>window.BGY_FAQ={judul:'Modul Kokurikuler',items:[
+ {q:'Cara membuat modul kokurikuler?',k:'cara pakai mulai buat modul generate',a:'Isi Identitas Modul (tema, jenjang, fase/kelas, alokasi waktu, dimensi), lalu ketuk Generate Prompt Modul. Salin promptnya, buka Gemini atau Claude, tempel, lalu kirim. Modul tersusun di sana.',el:'#temaSelect',go:()=>selectTab('home')},
+ {q:'Kenapa hasilnya berupa prompt, bukan modul langsung?',k:'prompt kenapa ai chatgpt gemini claude',a:'Alat ini menyusun perintah (prompt) yang lengkap sesuai panduan kokurikuler. Modulnya ditulis oleh AI gratis seperti Gemini atau Claude, jadi hasilnya panjang dan bisa ditanya ulang. Hasil AI tetap draf, cek sebelum dipakai.'},
+ {q:'Cara memakai promptnya?',k:'salin tempel paste gemini claude kirim',a:'Ketuk Salin Prompt, lalu Buka Gemini atau Buka Claude. Tempel (tekan lama lalu Tempel) di kolom chat, lalu kirim. Kalau hasilnya terpotong, ketik "lanjutkan".',el:'#hasilCard'},
+ {q:'Tema yang saya mau tidak ada?',k:'tema lain sendiri kegiatan tidak ada',a:'Pilih tema yang paling dekat, lalu tulis kegiatan atau kondisi sekolah di kolom Konteks / Latar Belakang Sekolah. AI akan menyesuaikan modulnya.',el:'#deskripsiKonteks',go:()=>selectTab('home')},
+ {q:'Dimensi profil lulusan pilih berapa?',k:'dimensi profil lulusan berapa pilih',a:'Pilih 2–3 dimensi yang paling tampak di kegiatan. Terlalu banyak dimensi membuat modul kurang fokus.',el:'.cb-dimensi',go:()=>selectTab('home')},
+ {q:'Untuk madrasah (Panca Cinta)?',k:'madrasah mi mts ma kemenag panca cinta kbc',a:'Pilih jenis satuan pendidikan madrasah. Pilihan Panca Cinta muncul, centang nilai cinta yang dipakai.',el:'#lembaga',go:()=>selectTab('home')},
+ {q:'Kenapa cuma bisa sekali sehari?',k:'batas limit gratis sehari pro',a:'Versi gratis bisa generate '+(typeof DAILY_LIMIT!=='undefined'?DAILY_LIMIT:1)+'x per hari. Versi Pro tanpa batas. Aktivasi ada di bawah tombol Generate.',el:'#btnGenerate',go:()=>selectTab('home')},
+ {q:'Sudah beli Pro, cara aktivasi?',k:'aktivasi kode pro login email beli',a:'Di kotak Aktivasi Pro (bawah tombol Generate), isi email pembelian dan kode aktivasi, atau pilih Login Email kalau sudah pernah aktif.',el:'#aktivasiBox',go:()=>selectTab('home')},
+ {q:'Prompt yang kemarin hilang?',k:'riwayat histori kemarin hilang',a:'Buka menu Riwayat. Prompt yang pernah dibuat di perangkat ini tersimpan di sana.',go:()=>selectTab('histori')},
+ {q:'Mau isi catatan/deskripsi kokurikuler di rapor?',k:'rapor deskripsi catatan nilai capaian erapor',a:'Untuk deskripsi kokurikuler per siswa di rapor, pakai Catatan Wali Kelas, tab Kokurikuler. Daftar siswa, capaian, dan versi ringkas 100 karakter tersedia di sana.',go:()=>{location.href='/catatan-walas/#kokurikuler';}}]};</script>
 </body>
 </html>
