@@ -142,9 +142,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .kk-cb{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.8125rem;line-height:1.45;cursor:pointer;min-height:40px}
 .kk-cb input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--blue)}
 .kk-add{display:flex;gap:6px;margin-top:8px}.kk-add input{flex:1;min-width:0}
-.kk-cepat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px;font-size:.8125rem}
+.kk-cepat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px;font-size:.8125rem}.kk-cepat>span{grid-column:1/-1;font-weight:700}.kk-cepat.k4{grid-template-columns:repeat(4,1fr)}.kk-cepat .btn-sec{margin:0;width:100%;min-height:44px;padding:4px}
 .kk-t{font-size:.75rem;font-weight:700;color:var(--text-light);margin-top:10px}
-.kk-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kk-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:6px}.lokal-note[hidden]{display:none}
 .kk-lv button{min-height:40px;min-width:48px;padding:0 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
 .kk-lv button[aria-pressed=true]{border-color:var(--blue);background:rgba(14,165,160,.14);color:var(--accent)}
 .kk-out{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--card-bg);border:1px dashed var(--border)}
@@ -294,7 +294,7 @@ body.dark .tag.w{color:#fcd34d;}
     </ol></nav>
     <div class="cw-head" id="cwHead" aria-live="polite"></div>
 
-    <p class="lokal-note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Data tersimpan di HP/laptop ini saja, tidak otomatis pindah ke perangkat lain. Pakai satu perangkat, atau <b>Simpan cadangan</b> (di bagian bawah) lalu <b>Buka cadangan</b> di perangkat lain.</span></p>
+    <p class="lokal-note" id="lokalNote"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Data tersimpan di HP/laptop ini saja, tidak otomatis pindah ke perangkat lain. Pakai satu perangkat, atau <b>Simpan cadangan</b> (di bagian bawah) lalu <b>Buka cadangan</b> di perangkat lain.</span></p>
     <div class="card" id="cardNama">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Daftar siswa</div>
       <div id="namaRingkas" class="sum" hidden></div>
@@ -424,13 +424,13 @@ body.dark .tag.w{color:#fcd34d;}
       <label class="lb" style="margin-top:14px"><span class="kk-no">4</span>Kegiatan yang dilakukan (opsional)</label>
       <div class="kk-keg" id="kkKeg"></div>
       <p class="hint" style="margin:6px 0 0">Tulis kegiatan nyatanya, mis. <i>membuat ecobrick</i> atau <i>membatik jumputan</i>. Ikut masuk ke kalimat, jadi deskripsi tidak umum.</p>
-      <button class="btn-primary" type="button" style="margin-top:12px" onclick="kkLangkah(3)">Lanjut: isi capaian siswa <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <div class="cw-stepnav"><button class="btn-sec" type="button" onclick="kkLangkah(1)"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Daftar siswa</button><button class="btn-primary" type="button" onclick="kkLangkah(3)">Isi capaian <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
       </div>
       <div class="kk-s3">
       <div class="kk-sum" id="kkSum"></div>
       <div class="kk-cepat" id="kkCepat"></div>
       <div class="list" id="kkDaftar"></div>
-      <button class="btn-primary" type="button" style="margin-top:12px" onclick="kkLangkah(4)">Lanjut: lihat hasil &amp; download <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <div class="cw-stepnav"><button class="btn-sec" type="button" onclick="kkLangkah(2)"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Tema</button><button class="btn-primary" type="button" onclick="kkLangkah(4)">Lihat hasil <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
       </div>
       <div class="kk-s4">
       <div class="kk-dl"><button class="btn-primary" type="button" onclick="kkWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Word</button><button class="btn-sec" type="button" onclick="kkExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Excel</button></div>
@@ -455,7 +455,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.8</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.9</div>
 </footer>
 <script>
 'use strict';
@@ -912,7 +912,7 @@ function kkRender(){const K=kkD(),all=kkSemuaTema(),T=kkTemaAktif(),LV=KK_LV[K.s
  $('kkDim').innerHTML=KK_DIM.map(d=>`<button type="button" class="chip" data-kd="${d[0]}" aria-pressed="${K.dim.includes(d[0])}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${KK_DIMN[d[0]]}</button>`).join('');
  const KG=K.keg||{};$('kkKeg').innerHTML=T.length?T.map(t=>`<label>${esc(t.n)}<input type="text" maxlength="50" data-kg="${esc(t.k)}" value="${esc(KG[t.k]||'')}" placeholder="mis. ${t.k==='gh'?'membuat ecobrick':t.k==='kl'?'membatik jumputan':t.k==='jr'?'senam dan cek kebersihan':t.k==='kw'?'market day':'tulis kegiatannya'}"/></label>`).join(''):'<span class="hint">Pilih tema dulu.</span>';
  $('kkSum').innerHTML=T.length?`<b>Tema:</b> ${T.map(t=>esc(t.n)+(KG[t.k]?' ('+esc(KG[t.k])+')':'')).join(', ')}<br><b>Skala:</b> ${K.skala} tingkat · <button type="button" class="lnk" onclick="kkLangkah(2)">Ubah</button>`:'';
- $('kkCepat').innerHTML=T.length?'<span>Isi cepat semua siswa:</span>'+LV.map(l=>`<button type="button" class="btn-sec" data-kc="${l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join(''):'<span class="hint">Pilih minimal satu tema di atas.</span>';
+ $('kkCepat').classList.toggle('k4',+K.skala===4);$('kkCepat').innerHTML=T.length?'<span>Isi cepat semua siswa:</span>'+LV.map(l=>`<button type="button" class="btn-sec" data-kc="${l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join(''):'<span class="hint">Pilih minimal satu tema di atas.</span>';
  const lvBtn=(i,t,cur)=>`<div class="kk-lv" role="group" aria-label="Capaian ${esc(t.n)}">`+LV.map(l=>`<button type="button" data-i="${i}" data-t="${esc(t.k)}" data-v="${l[0]}" aria-pressed="${cur===l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join('')+'</div>';
  $('kkDaftar').innerHTML=!T.length?'':D.sis.map((s,i)=>{const lv=s.kk||{},h=kkHasil(s);
   return `<div class="it"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b></div>`+T.map(t=>`<div class="kk-t">${esc(t.n)}</div>`+lvBtn(i,t,lv[t.k])).join('')+'</div>';}).join('');
@@ -940,7 +940,7 @@ async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada 
  catch(e){toast('Excel gagal dimuat. Coba Download Word.');}}
 {const _al=aturLangkah;const LBL_W={1:'Daftar siswa',2:'Isi sikap',3:'Download'},LBL_K={1:'Daftar siswa',2:'Tema & kegiatan',3:'Isi capaian',4:'Download'};
  const KHEAD={1:['Langkah 1: Masukkan nama siswa','Daftar siswanya sama dengan Catatan Wali Kelas. Pilih jenjang supaya bahasanya pas.'],2:['Langkah 2: Atur tema & kegiatan','Pilih tema, skala, dan dimensi. Tulis kegiatan nyatanya supaya deskripsi tidak umum.'],3:['Langkah 3: Isi capaian tiap siswa','Pakai isi cepat untuk semua siswa, lalu ubah siswa yang berbeda.'],4:['Langkah 4: Download hasilnya','Download Word/Excel, atau salin versi ringkas (maks. 100 karakter) tiap siswa ke e-Rapor.']};
- aturLangkah=function(){_al();const k=MODE==='koku',ada=D.sis.length>0;document.body.classList.toggle('koku',k);
+ aturLangkah=function(){_al();const k=MODE==='koku',ada=D.sis.length>0;if(!k&&$('lokalNote'))$('lokalNote').hidden=false;document.body.classList.toggle('koku',k);
  $('mdWalas').classList.toggle('on',!k);$('mdKoku').classList.toggle('on',k);$('mdWalas').setAttribute('aria-pressed',!k);$('mdKoku').setAttribute('aria-pressed',k);
  document.querySelectorAll('.cw-stepper [data-step]').forEach(b=>{const t=b.lastChild;if(t&&t.nodeType===3)t.nodeValue=(k?LBL_K:LBL_W)[b.dataset.step];});
  if(!k){$('cardKoku').hidden=true;if(ada&&LANGKAH>=2&&!D.sis.some(s=>s.kk&&Object.keys(s.kk).length))$('cwHead').insertAdjacentHTML('beforeend','<div class="kk-ajak"><span style="font-size:.8125rem">Sekalian isi deskripsi kokurikuler? Daftar siswanya sama.</span><button class="btn-sec" type="button" onclick="kkMode(\'koku\')"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Isi kokurikuler</button></div>');return;}
@@ -950,7 +950,7 @@ async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada 
   b.disabled=n>1&&!ada;b.classList.toggle('cur',n===KL);b.classList.toggle('ok',ok&&n!==KL);b.classList.remove('x');
   b.querySelector('.cw-sc').innerHTML=ok&&n!==KL?'<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-check"/></svg>':n;
   if(n===KL)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
- $('cardIsi').hidden=true;$('cardHasil').hidden=true;$('cardNama').hidden=KL!==1;$('cardKoku').hidden=KL===1;$('cardKoku').dataset.kl=KL;
+ $('cardIsi').hidden=true;$('cardHasil').hidden=true;$('lokalNote').hidden=KL!==1&&KL!==4;$('cardNama').hidden=KL!==1;$('cardKoku').hidden=KL===1;$('cardKoku').dataset.kl=KL;
  const h=KHEAD[KL];$('cwHead').innerHTML=`<b>${h[0]}</b><p>${h[1]}</p>`;
  const nb=$('namaRingkas').querySelector('.btn-primary');if(nb){nb.textContent='Lanjut isi capaian';nb.onclick=()=>kkLangkah(2);}
  if(ada&&KL>1)kkRender();};}
