@@ -914,6 +914,25 @@ async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada 
 try{if(location.hash==='#kokurikuler'||(!location.hash&&localStorage.getItem('bgy_catatan_mode')==='koku'))MODE='koku';}catch(e){}
 window.addEventListener('hashchange',()=>{if(location.hash==='#kokurikuler'&&MODE!=='koku')kkMode('koku');});
 tampil();
+
+/* ── Isi asisten Bantuan (bgy-info.js) ── */
+function kkWalas(){if(MODE!=='walas')kkMode('walas');}
+window.BGY_FAQ={judul:'Catatan Wali Kelas',items:[
+ {q:'Cara ganti atau tambah kelas?',k:'kelas lain baru riwayat buka',a:'Ketuk Riwayat kelas (ada di kotak daftar siswa paling atas atau di menu). Pilih kelas yang mau dibuka, atau buat kelas baru. Semua kelas tersimpan di HP/laptop ini.',go:()=>daftarKelas()},
+ {q:'Cara pindah ke siswa berikutnya?',k:'siswa lain next kiri kanan geser',a:'Di langkah Isi sikap, pakai tombol ‹ › di samping nama, atau pilih nama dari daftar.',go:()=>{kkWalas();if(D.sis.length)lompat('cardIsi');},el:'#pilihSis'},
+ {q:'Cara tambah, hapus, atau ubah nama siswa?',k:'edit nama siswa daftar tambah hapus',a:'Ketuk Ubah daftar di kotak daftar siswa, edit namanya (satu per baris), lalu ketuk Lanjut isi sikap. Catatan siswa lama tetap tersimpan.',go:()=>{kkWalas();if(D.sis.length)ubahNama();lompat('cardNama');},el:'#names'},
+ {q:'Bisa ambil nama dari Excel atau Katrol Nilai?',k:'impor excel import katrol dapodik erapor',a:'Bisa. Ketuk Impor Excel (kolom berjudul "Nama" diambil otomatis), atau Ambil dari Katrol Nilai kalau sudah pernah isi di sana.',go:()=>{kkWalas();if(D.sis.length)ubahNama();lompat('cardNama');},el:'#names'},
+ {q:'Catatannya mirip-mirip, gimana?',k:'sama mirip kalimat lain acak',a:'Buka siswanya lalu ketuk Kalimat lain, atau ubah pilihan sikapnya. Siswa yang mirip ditandai oranye di daftar hasil.',go:()=>{kkWalas();if(D.sis.length)lompat('cardIsi');},el:'button[onclick="acakUlang()"]'},
+ {q:'Cara salin ke e-Rapor?',k:'download word copy salin rapor excel',a:'Di langkah Download, ketuk Download Word lalu salin catatan tiap siswa ke e-Rapor. Bisa juga ketuk ikon salin di samping nama.',go:()=>{kkWalas();if(D.sis.length)lompat('cardHasil');},el:'button[onclick="unduhWord()"]'},
+ {q:'Catatan terlalu panjang, bisa dipendekkan?',k:'pendek ringkas panjang karakter',a:'Di langkah Download buka "Ubah panjang & jenjang catatan", lalu pilih Ringkas. Catatan yang belum diedit langsung ikut berubah.',go:()=>{kkWalas();if(D.sis.length)lompat('cardHasil');},el:'#segPanjang'},
+ {q:'Cara ganti jenjang (TK, SD, SMP, SMA)?',k:'jenjang tk sd smp sma sapaan ananda',a:'Di langkah Download buka "Ubah panjang & jenjang catatan", lalu pilih jenjangnya. Bahasanya ikut menyesuaikan.',go:()=>{kkWalas();if(D.sis.length)lompat('cardHasil');},el:'#segGaya'},
+ {q:'Pindah data dari HP ke laptop?',k:'laptop hp pindah perangkat cadangan backup sinkron hilang',a:'Data hanya tersimpan di perangkat ini. Ketuk Simpan cadangan, kirim filenya lewat WA/Drive, lalu di perangkat lain ketuk Buka cadangan.',go:()=>{kkWalas();if(D.sis.length)lompat('cardHasil');},el:'button[onclick="cadangan()"]'},
+ {q:'Datanya hilang setelah ganti browser?',k:'hilang kosong data lenyap',a:'Data tersimpan di browser yang dipakai. Buka lagi di browser/HP yang sama. Kalau pernah Simpan cadangan, pakai Buka cadangan.'},
+ {q:'Cara isi deskripsi kokurikuler?',k:'kokurikuler koku tema deskripsi p5',a:'Ketuk tombol Kokurikuler di atas. Pilih tema, pilih skala (3 atau 4 tingkat), lalu ketuk capaian tiap siswa. Ada isi cepat untuk semua siswa.',go:()=>kkMode('koku'),el:'#kkTema'},
+ {q:'Versi ringkas kokurikuler maksimal berapa karakter?',k:'100 karakter ringkas erapor kokurikuler',a:'Versi ringkas maksimal 100 karakter, ada hitungannya di tiap siswa. Deskripsi lengkap bisa dibuka lewat "Lihat deskripsi lengkap".',go:()=>kkMode('koku'),el:'#kkDaftar'},
+ {q:'e-Rapor cuma punya satu kolom kokurikuler?',k:'satu kolom gabung gabungan',a:'Centang "e-Rapor hanya punya satu kolom kokurikuler". Semua tema digabung jadi satu deskripsi.',go:()=>kkMode('koku'),el:'#kkGab'},
+ {q:'Untuk madrasah (Panca Cinta)?',k:'mi mts ma madrasah panca cinta kbc kemenag',a:'Di Kokurikuler, centang "Madrasah: sertakan nilai Panca Cinta". Kalimat nilai cinta ikut masuk ke deskripsi lengkap.',go:()=>kkMode('koku'),el:'#kkMi'},
+ {q:'Cara hapus kelas?',k:'hapus kelas reset kosongkan',a:'Di langkah Download buka "Cadangan & hapus kelas", lalu ketuk Hapus kelas ini. Kelas lain tidak ikut terhapus.',go:()=>{kkWalas();if(D.sis.length)lompat('cardHasil');},el:'button[onclick="kosongkan()"]'}]};
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('/catatan-walas/sw.js',{scope:'/catatan-walas/'}).then(reg=>{

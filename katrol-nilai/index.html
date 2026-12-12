@@ -1654,6 +1654,19 @@ function showToast(msg){
 }
 
 /* ── Service Worker Registration ── */
+
+/* ── Isi asisten Bantuan (bgy-info.js) ── */
+window.BGY_FAQ={judul:'Katrol Nilai',naik:68,items:[
+ {q:'Cara ganti atau tambah kelas?',k:'kelas lain baru pindah',a:'Pakai bar kelas paling atas: ketuk untuk pindah kelas, tambah kelas baru, atau salin kelas.',el:'#rkkBar'},
+ {q:'KKTP tiap mapel berbeda, bisa?',k:'kktp kkm beda mapel',a:'Bisa. Di tabel nilai pilih mapelnya, buka Atur mapel, ketuk KKTP mapel ini, isi angkanya. Kosongkan untuk kembali ke KKTP umum.',go:()=>rkLangkah(4),el:'button[onclick="rkKktpMapel()"]'},
+ {q:'Rentang nilai (terendah-tertinggi) tiap mapel beda?',k:'rentang terendah tertinggi mapel beda',a:'Pilih mapelnya, buka Atur mapel, ketuk Rentang nilai mapel ini, isi misalnya 67-82. Kosongkan untuk kembali ke rentang umum.',go:()=>rkLangkah(4),el:'button[onclick="rkRentangMapel()"]'},
+ {q:'Nilai tertinggi tidak sesuai pengaturan?',k:'tertinggi tidak sesuai beda lebih tinggi',a:'Biasanya karena "Nilai siswa tidak boleh turun" dicentang dan ada nilai asli di atas batas, jadi tidak diturunkan. Naikkan batas tertinggi atau hilangkan centang itu. Kalau pakai mode B, nilai rapor masih dicampur nilai harian, jadi pakai mode C.',go:()=>rkLangkah(3),el:'#rk-jaga'},
+ {q:'Bedanya mode A, B, dan C?',k:'mode a b c katrol beda',a:'A: hitung tanpa katrol. B: katrol nilai ASTS/ASAS dulu, baru digabung nilai harian. C: katrol langsung nilai rapor akhirnya (paling pas kalau mau batas terendah-tertinggi rapor).',go:()=>rkLangkah(3),el:'[data-rk-mode="C"]'},
+ {q:'Upload Excel tapi "Tidak ada data terbaca"?',k:'upload excel kosong tidak terbaca template wps',a:'Pastikan filenya sudah tersimpan (Ctrl+S), tutup Excel/WPS, baru unggah. Pakai template dari tombol Template supaya kolomnya pas. Bisa juga salin-tempel dari Excel.',go:()=>rkLangkah(4),el:'#rkUploadArea'},
+ {q:'Cara atur bobot nilai?',k:'bobot persen asts asas harian kehadiran',a:'Di langkah Bobot, centang komponen yang dipakai dan isi persennya. Totalnya harus 100%.',go:()=>rkLangkah(2),el:'#rkBobot'},
+ {q:'Cara tambah atau ganti nama mapel?',k:'mapel tambah ubah hapus nama',a:'Di tabel nilai ketuk + Mapel untuk menambah. Untuk ganti nama atau hapus, buka Atur mapel.',go:()=>rkLangkah(4),el:'#rkChips'},
+ {q:'Cara download hasilnya?',k:'download excel leger hasil copy',a:'Di langkah Hasil, ketuk Download Excel (semua mapel). Ada juga tombol Copy untuk tempel langsung.',go:()=>rkLangkah(5),el:'button[onclick="rkExport(\'xlsx\')"]'},
+ {q:'Pindah data dari HP ke laptop?',k:'laptop hp pindah cadangan backup hilang',a:'Data hanya ada di perangkat ini. Ketuk Simpan cadangan semua kelas, kirim filenya lewat WA/Drive, lalu di perangkat lain ketuk Buka cadangan.',go:()=>rkLangkah(5),el:'button[onclick="rkCadangan()"]'}]};
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/katrol-nilai/sw.js', {scope:'/katrol-nilai/'})
