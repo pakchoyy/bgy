@@ -1062,7 +1062,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     <p>Data tersimpan di HP/laptop ini saja. Tutup halaman lalu buka lagi, pekerjaan langsung lanjut. Cadangan menyimpan <b>semua kelas</b> sekaligus, buka di perangkat lain untuk melanjutkan.</p>
     <div id="rkCadInfo" class="rk-cadinfo"></div>
     <div class="rk-savebt">
-      <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan semua kelas</button>
+      <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan</button>
       <label class="btn-sm rk-open"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="rkBukaCadangan(this)" hidden/></label>
     </div>
   </div>
@@ -1666,7 +1666,7 @@ window.BGY_FAQ={judul:'Katrol Nilai',naik:68,items:[
  {q:'Cara atur bobot nilai?',k:'bobot persen asts asas harian kehadiran',a:'Di langkah Bobot, centang komponen yang dipakai dan isi persennya. Totalnya harus 100%.',go:()=>rkLangkah(2),el:'#rkBobot'},
  {q:'Cara tambah atau ganti nama mapel?',k:'mapel tambah ubah hapus nama',a:'Di tabel nilai ketuk + Mapel untuk menambah. Untuk ganti nama atau hapus, buka Atur mapel.',go:()=>rkLangkah(4),el:'#rkChips'},
  {q:'Cara download hasilnya?',k:'download excel leger hasil copy',a:'Di langkah Hasil, ketuk Download Excel (semua mapel). Ada juga tombol Copy untuk tempel langsung.',go:()=>rkLangkah(5),el:'button[onclick="rkExport(\'xlsx\')"]'},
- {q:'Pindah data dari HP ke laptop?',k:'laptop hp pindah cadangan backup hilang',a:'Data hanya ada di perangkat ini. Ketuk Simpan cadangan semua kelas, kirim filenya lewat WA/Drive, lalu di perangkat lain ketuk Buka cadangan.',go:()=>rkLangkah(5),el:'button[onclick="rkCadangan()"]'}]};
+ {q:'Pindah data dari HP ke laptop?',k:'laptop hp pindah cadangan backup hilang',a:'Data hanya ada di perangkat ini. Ketuk Simpan cadangan (berisi semua kelas), kirim filenya lewat WA/Drive, lalu di perangkat lain ketuk Buka cadangan.',go:()=>rkLangkah(5),el:'button[onclick="rkCadangan()"]'}]};
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/katrol-nilai/sw.js', {scope:'/katrol-nilai/'})

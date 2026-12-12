@@ -1,5 +1,5 @@
 /* BGY Katrol Nilai — Service Worker v26.12.1 */
-const CACHE_NAME = 'bgy-katrol-v45';
+const CACHE_NAME = 'bgy-katrol-v46';
 const CACHE_URLS = [
   '/katrol-nilai/',
   '/katrol-nilai/index.html',
