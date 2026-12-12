@@ -1624,6 +1624,32 @@
     fab.addEventListener('click', buka);
   }
 
+  /* Perbarui otomatis: cek versi baru saat app dibuka lagi; muat ulang sendiri bila aman. */
+  (function autoUpdate() {
+    if (!('serviceWorker' in navigator)) return;
+    var sw = navigator.serviceWorker, punya = !!sw.controller, mulai = Date.now(), sentuh = 0, sembunyi = 0, siap = false;
+    ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { sentuh = Date.now(); }, { capture: true, passive: true }); });
+    function cek() { sw.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {}); }
+    function muat() { if (siap === 'done') return; siap = 'done'; try { sessionStorage.setItem('bgy_upd', '1'); } catch (e) {} location.reload(); }
+    function banner() {
+      if (document.querySelector('.bgyu')) return;
+      var d = document.createElement('div'); d.className = 'bgyu'; d.setAttribute('role', 'status');
+      d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;display:flex;gap:10px;align-items:center;padding:8px 8px 8px 14px;border-radius:12px;background:#0f172a;color:#fff;font:600 13px/1.3 inherit;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)';
+      d.innerHTML = '<span>Versi baru siap.</span><button type="button" style="min-height:40px;padding:0 14px;border:0;border-radius:9px;background:#0ea5a0;color:#fff;font:inherit;font-weight:700;cursor:pointer">Muat ulang</button>';
+      d.querySelector('button').onclick = muat; document.body.appendChild(d);
+    }
+    sw.addEventListener('controllerchange', function () {
+      if (!punya) { punya = true; return; }
+      siap = true;
+      var a = document.activeElement, ngetik = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      if (!window.BGY_NO_AUTORELOAD && (document.hidden || (!ngetik && sentuh < mulai))) muat(); else banner();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { sembunyi = Date.now(); if (siap === true && !window.BGY_NO_AUTORELOAD) muat(); return; }
+      if (sembunyi && Date.now() - sembunyi > 5 * 60 * 1000) { mulai = Date.now(); cek(); }
+    });
+    try { if (sessionStorage.getItem('bgy_upd')) { sessionStorage.removeItem('bgy_upd'); setTimeout(function () { var t = document.createElement('div'); t.textContent = 'Aplikasi sudah versi terbaru.'; t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;padding:10px 16px;border-radius:12px;background:#0f172a;color:#fff;font:600 13px inherit;box-shadow:0 6px 24px rgba(0,0,0,.25)'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2500); }, 600); } } catch (e) {}
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); mountNav(); mountHelp(); });
   else { mount(); mountNav(); mountHelp(); }
   window.bgyBantuanMount = mountHelp;

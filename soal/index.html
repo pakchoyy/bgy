@@ -4137,14 +4137,7 @@ if('serviceWorker' in navigator){
 
 /* ── SW Update Notification ── */
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    // Muncul toast "App diperbarui"
-    const toast=document.createElement('div');
-    toast.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0ea5a0;color:#fff;padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:700;z-index:99999;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;';
-    toast.innerHTML='BGY diperbarui! <button onclick="location.reload()" style="background:rgba(255,255,255,.25);border:none;color:#fff;border-radius:8px;padding:0 14px;min-height:40px;font-weight:700;cursor:pointer;font-size:.82rem;">Refresh</button>';
-    document.body.appendChild(toast);
-    setTimeout(()=>toast.remove(),8000);
-  });
+  /* pembaruan ditangani bgy-info.js */
 }
 
 
@@ -4183,5 +4176,17 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 </script>
+<script>window.BGY_NO_AUTORELOAD=true;window.BGY_FAQ={judul:'Buat Soal',items:[
+ {q:'Cara membuat soal?',k:'cara pakai mulai buat generate',a:'Isi Info Lembar Soal (nama sekolah, jenis ujian), lalu Pengaturan Soal: jenjang, kelas, mapel, dan materi. Atur jumlah soal per tipe, lalu ketuk Buat Soal. Hasilnya draf, cek dulu sebelum dipakai.',el:'#jenjang',go:()=>showTab('home')},
+ {q:'Materi yang saya cari tidak ada?',k:'materi tidak ada ketik manual sendiri topik',a:'Ketuk Ketik Manual di bagian Materi, lalu tulis materinya sendiri. Bisa juga isi Topik Tambahan supaya soal lebih fokus.',el:'#btnModeKetik',go:()=>showTab('home')},
+ {q:'Mengatur jumlah soal PG, isian, uraian?',k:'jumlah pg isian uraian benar salah kompleks',a:'Di Jumlah Soal per Tipe, isi angka tiap tipe. Isi 0 kalau tipe itu tidak dipakai.',el:'#jmlPG',go:()=>showTab('home')},
+ {q:'Soal HOTS / tingkat kesulitan?',k:'hots sulit mudah bloom c4 c5 c6',a:'Di Tingkat Kesulitan, centang C4–C6 untuk soal HOTS. C1–C3 untuk soal dasar.',el:'.cb-kesulitan',go:()=>showTab('home')},
+ {q:'Pasang logo dan nama sekolah (kop)?',k:'logo kop sekolah pemda header',a:'Di Info Lembar Soal, unggah Logo Sekolah dan Logo Pemda, lalu isi Nama Sekolah. Kop ikut tampil di Word dan PDF.',el:'#namaSekolah',go:()=>showTab('home')},
+ {q:'Mengedit soal yang sudah jadi?',k:'edit ubah ganti soal jawaban kunci',a:'Di hasil soal, ketuk ikon pensil di samping soal untuk mengubah teks, opsi, atau kunci. Ikon panah melingkar membuat ulang satu soal itu saja.',el:'#previewBox'},
+ {q:'Download Word atau PDF?',k:'download word pdf cetak print unduh',a:'Setelah soal jadi, ketuk tombol Word atau PDF di bawah hasil. Kunci jawaban dan kisi-kisi ikut di dalamnya.',el:'#btnWord'},
+ {q:'Kenapa cuma bisa sekali sehari?',k:'batas limit gratis sehari kuota pro',a:'Versi gratis bisa membuat soal '+(typeof DAILY_LIMIT!=='undefined'?DAILY_LIMIT:1)+'x per hari. Versi Pro tanpa batas harian. Info Pro ada di menu Upgrade.',el:'#limitInfo',go:()=>showTab('home')},
+ {q:'Sudah beli Pro, cara aktivasi?',k:'aktivasi kode pro beli lynk email',a:'Buka menu Upgrade, masukkan email pembelian atau kode aktivasi BGY-XXXXX, lalu ketuk Aktifkan.',go:()=>showTab('upgrade')},
+ {q:'Soal yang kemarin hilang?',k:'riwayat histori kemarin hilang simpan',a:'Buka menu Riwayat. Soal yang pernah dibuat di perangkat ini tersimpan di sana.',go:()=>showTab('histori')},
+ {q:'Soal gagal dibuat / loading lama?',k:'gagal error loading lama tidak muncul',a:'Cek koneksi internet, lalu ketuk Buat Soal lagi. Kalau jumlah soalnya banyak, coba kurangi dulu.',el:'#btnGenerate',go:()=>showTab('home')}]};</script>
 </body>
 </html>
