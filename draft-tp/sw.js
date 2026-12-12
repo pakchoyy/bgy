@@ -1,5 +1,5 @@
 /* BGY Draft TP — Service Worker: HTML/JS network-first supaya update langsung sampai */
-const CACHE = 'bgy-draft-tp-v35';
+const CACHE = 'bgy-draft-tp-v36';
 const ASSETS = ['./', './index.html', './perangkat.js?v=2', './guru-cibisd2.png', './manifest.json'];
 
 self.addEventListener('install', e => {

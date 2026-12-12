@@ -1004,5 +1004,19 @@ window.addEventListener('beforeinstallprompt', function(){
 });
 </script>
 <script src="./perangkat.js?v=2"></script>
+<script>
+/* ── Isi asisten Bantuan (bgy-info.js) ── */
+window.BGY_FAQ={judul:'Draft TP',items:[
+ {q:'Cara pakai Draft TP?',k:'cara pakai mulai langkah generate',a:'Pilih Jenis CP, kelas, semester, dan mapel, lalu tekan Generate Draft TP. Hasilnya bisa disalin atau di-download Word.',el:'#jenisCp'},
+ {q:'Bisa semua mapel sekaligus?',k:'semua mapel sekaligus satu kelas',a:'Bisa. Di pilihan Mapel, pilih "Semua mapel kelas ini". Semua TP mapel di kelas itu dibuat sekaligus.',el:'#mapelSelect'},
+ {q:'TP maksimal berapa karakter?',k:'100 karakter panjang erapor batas',a:'Tiap TP dibuat maksimal 100 karakter, sesuai batas kolom TP di e-Rapor.'},
+ {q:'Bedanya CP BSKAP 046/2025 dan BKPDM 020/2026?',k:'cp bskap 046 bkpdm 020 agama beda',a:'BSKAP 046/2025 untuk semua mapel. BKPDM No. 020/2026 khusus Pendidikan Agama dan Budi Pekerti; mapel lain tetap memakai BSKAP 046/2025.',el:'#jenisCp'},
+ {q:'Agama tertentu saja, bisa?',k:'agama islam kristen katolik hindu buddha konghucu',a:'Bisa. Saat memilih semua mapel, atur "Agama yang dipakai" supaya hanya agama itu yang muncul.',go:()=>{const m=document.getElementById('mapelSelect');if(m&&m.querySelector('option[value="__semua__"]')){m.value='__semua__';m.dispatchEvent(new Event('change'));}},el:'#pilihAgama'},
+ {q:'Mapelnya tidak ada di daftar?',k:'mapel tidak ada mulok bahasa daerah manual lainnya',a:'Pilih "Lainnya (isi manual)" di pilihan Mapel, lalu ketik nama mapelnya, misalnya Bahasa Daerah.',el:'#mapelSelect'},
+ {q:'Cara salin ke e-Rapor?',k:'salin copy erapor tempel',a:'Setelah Generate, tekan ikon salin di tiap TP, atau Salin Semua lalu tempel di e-Rapor.',el:'button[onclick="salinSemua()"]'},
+ {q:'Cara download Word?',k:'download word unduh cetak',a:'Setelah Generate, tekan Download Word.',el:'button[onclick="unduhWord()"]'},
+ {q:'Bisa lanjut ke ATP, Prota, dan Prosem?',k:'atp prota prosem minggu efektif perangkat',a:'Bisa. Setelah TP jadi, buka bagian perangkat di bawah hasil untuk membuat ATP, rincian minggu efektif, Prota, dan Prosem per mapel.',el:'#perangkat'},
+ {q:'TP-nya kurang pas dengan sekolah saya?',k:'kurang pas ubah edit sesuaikan',a:'Hasilnya draf. Download Word lalu sesuaikan kalimatnya dengan kondisi sekolah sebelum dimasukkan ke e-Rapor.'}]};
+</script>
 </body>
 </html>
