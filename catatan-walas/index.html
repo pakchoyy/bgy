@@ -130,6 +130,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .cw-mode button{min-height:44px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:12px;font:inherit;font-weight:700;font-size:.8125rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px}
 .cw-mode button.on{border-color:var(--blue);background:rgba(14,165,160,.12);color:var(--accent)}
 .cw-mode .ic{width:16px;height:16px}
+.kk-baru{font-size:.75rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#f59e0b;color:#111827}
+.kk-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:.75rem;font-weight:800;margin-right:6px}
+.kk-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.kk-dl .btn-primary,.kk-dl .btn-sec{margin:0;width:100%}
+.kk-out details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--accent)}
+.kk-ajak{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .kk-cb{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.8125rem;line-height:1.45;cursor:pointer;min-height:40px}
 .kk-cb input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--blue)}
 .kk-add{display:flex;gap:6px;margin-top:8px}.kk-add input{flex:1;min-width:0}
@@ -275,7 +280,7 @@ body.dark .tag.w{color:#fcd34d;}
   <section id="view-home">
     <div class="cw-mode" role="group" aria-label="Jenis catatan">
       <button type="button" id="mdWalas" onclick="kkMode('walas')"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Catatan Wali Kelas</button>
-      <button type="button" id="mdKoku" onclick="kkMode('koku')"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Kokurikuler</button>
+      <button type="button" id="mdKoku" onclick="kkMode('koku')"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Kokurikuler <span class="kk-baru">Baru</span></button>
     </div>
     <nav class="cw-stepper" aria-label="Langkah"><ol>
       <li><button type="button" data-step="1"><span class="cw-sc">1</span>Daftar siswa</button></li>
@@ -397,20 +402,21 @@ body.dark .tag.w{color:#fcd34d;}
     </div>
     <div class="card" id="cardKoku" hidden>
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Deskripsi kokurikuler</div>
-      <label class="lb">Tema kokurikuler semester ini</label>
+      <label class="lb"><span class="kk-no">1</span>Pilih tema kokurikuler semester ini</label>
       <div class="chips pos" id="kkTema"></div>
       <div class="kk-add"><input type="text" id="kkTemaBaru" maxlength="40" placeholder="Kegiatan lain, mis. Market Day" aria-label="Nama tema atau kegiatan lain"/><button class="btn-sec" type="button" onclick="kkTambahTema()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah</button></div>
-      <label class="lb" style="margin-top:12px">Skala capaian</label>
+      <label class="lb" style="margin-top:14px"><span class="kk-no">2</span>Pilih skala capaian</label>
       <div class="seg seg2" id="kkSkala">
         <button type="button" data-s="3">3 tingkat<br><small>Berkembang · Cakap · Mahir</small></button>
         <button type="button" data-s="4">4 tingkat<br><small>MB · SB · BSH · SAB</small></button>
       </div>
       <label class="kk-cb"><input type="checkbox" id="kkGab" onchange="kkSet('gab',this.checked)"/><span>e-Rapor hanya punya <b>satu kolom</b> kokurikuler (gabungkan semua tema)</span></label>
       <label class="kk-cb"><input type="checkbox" id="kkMi" onchange="kkSet('mi',this.checked)"/><span>Madrasah: sertakan nilai <b>Panca Cinta</b></span></label>
+      <label class="lb" style="margin-top:14px"><span class="kk-no">3</span>Ketuk capaian tiap siswa</label>
       <div class="kk-cepat" id="kkCepat"></div>
+      <label class="lb" style="margin-top:10px"><span class="kk-no">4</span>Download, lalu salin ke e-Rapor</label>
+      <div class="kk-dl"><button class="btn-primary" type="button" onclick="kkWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Word</button><button class="btn-sec" type="button" onclick="kkExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Excel</button></div>
       <div class="list" id="kkDaftar"></div>
-      <button class="btn-primary" type="button" style="margin-top:12px" onclick="kkWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Word</button>
-      <button class="btn-sec" type="button" style="width:100%;margin-top:8px" onclick="kkExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
       <p class="hint" style="margin:8px 0 0">Kalimat ini draf. Sesuaikan dengan hasil asesmen (observasi, unjuk kerja, karya) dan program kokurikuler sekolah. Versi ringkas maksimal 100 karakter untuk e-Rapor.</p>
     </div>
   </section>
@@ -429,7 +435,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.5</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.6</div>
 </footer>
 <script>
 'use strict';
@@ -880,7 +886,7 @@ function kkRender(){const K=kkD(),all=kkSemuaTema(),T=kkTemaAktif(),LV=KK_LV[K.s
  const lvBtn=(i,t,cur)=>`<div class="kk-lv" role="group" aria-label="Capaian ${esc(t.n)}">`+LV.map(l=>`<button type="button" data-i="${i}" data-t="${esc(t.k)}" data-v="${l[0]}" aria-pressed="${cur===l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join('')+'</div>';
  $('kkDaftar').innerHTML=!T.length?'':D.sis.map((s,i)=>{const lv=s.kk||{},h=kkHasil(s);
   return `<div class="it"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b></div>`+T.map(t=>`<div class="kk-t">${esc(t.n)}</div>`+lvBtn(i,t,lv[t.k])).join('')+
-  (h?h.map((o,j)=>`<div class="kk-out">${K.gab||T.length<2?'':`<div class="kk-h">${esc(o.t.n)} · ${esc(kkLabel(o.lv))}</div>`}<div class="kk-h">Deskripsi lengkap<button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="p" aria-label="Salin deskripsi lengkap ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.p)}</p><div class="kk-h">Ringkas e-Rapor <span class="${o.r.length>100?'w':''}">${o.r.length}/100</span><button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="r" aria-label="Salin versi ringkas ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.r)}</p></div>`).join(''):'<p class="kosong">Ketuk capaiannya, deskripsi muncul di sini.</p>')+'</div>';}).join('');}
+  (h?h.map((o,j)=>`<div class="kk-out">${K.gab||T.length<2?'':`<div class="kk-h">${esc(o.t.n)} · ${esc(kkLabel(o.lv))}</div>`}<div class="kk-h">Ringkas e-Rapor <span class="${o.r.length>100?'w':''}">${o.r.length}/100</span><button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="r" aria-label="Salin versi ringkas ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.r)}</p><details><summary>Lihat deskripsi lengkap</summary><div class="kk-h">Deskripsi lengkap<button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="p" aria-label="Salin deskripsi lengkap ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.p)}</p></details></div>`).join(''):'<p class="kosong">Ketuk capaiannya, deskripsi muncul di sini.</p>')+'</div>';}).join('');}
 document.addEventListener('click',async e=>{const b=e.target.closest('#cardKoku button');if(!b)return;const K=kkD();
  if(b.dataset.kt){const k=b.dataset.kt;K.tema=K.tema.includes(k)?K.tema.filter(x=>x!==k):K.tema.concat(k);simpan();kkRender();return;}
  if(b.closest('#kkSkala')&&b.dataset.s){const n=+b.dataset.s;if(n!==+K.skala){K.skala=n;const map=n===3?KK_KE3:(v=>v);D.sis.forEach(s=>{if(s.kk)Object.keys(s.kk).forEach(k=>{s.kk[k]=n===3?KK_KE3[s.kk[k]]:KK_KE4[s.kk[k]];});});simpan();kkRender();}return;}
@@ -903,7 +909,7 @@ async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada 
  document.querySelector('.cw-stepper').hidden=k;
  if(k){$('cardIsi').hidden=true;$('cardHasil').hidden=true;$('cardNama').hidden=false;$('cardKoku').hidden=!ada;
   $('cwHead').innerHTML=ada?'<b>Deskripsi kokurikuler</b><p>Pilih tema, lalu ketuk capaian tiap siswa. Deskripsi lengkap dan versi ringkas (maks. 100 karakter) muncul otomatis.</p>':'<b>Langkah 1: Masukkan nama siswa</b><p>Daftar siswanya sama dengan Catatan Wali Kelas. Pilih jenjang supaya bahasanya pas.</p>';
-  if(ada)kkRender();}else $('cardKoku').hidden=true;};}
+  if(ada)kkRender();}else{$('cardKoku').hidden=true;if(ada&&LANGKAH>=2&&!D.sis.some(s=>s.kk&&Object.keys(s.kk).length))$('cwHead').insertAdjacentHTML('beforeend','<div class="kk-ajak"><span style="font-size:.8125rem">Sekalian isi deskripsi kokurikuler? Daftar siswanya sama.</span><button class="btn-sec" type="button" onclick="kkMode(\'koku\')"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Isi kokurikuler</button></div>');}};}
 {const _pn=pakaiNama;pakaiNama=function(){_pn.apply(this,arguments);if(MODE==='koku'){tampil();window.scrollTo({top:0});}};}
 try{if(location.hash==='#kokurikuler'||(!location.hash&&localStorage.getItem('bgy_catatan_mode')==='koku'))MODE='koku';}catch(e){}
 window.addEventListener('hashchange',()=>{if(location.hash==='#kokurikuler'&&MODE!=='koku')kkMode('koku');});
