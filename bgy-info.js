@@ -1542,6 +1542,7 @@
       'html.bgnv-on .bgyb-fab{bottom:calc(70px + env(safe-area-inset-bottom))}',
       'html.bgnv-on.bgyi-docked .bgyb-fab{bottom:calc(116px + env(safe-area-inset-bottom))}',
       '.bgyb-fab svg{width:18px;height:18px}',
+      '.bgyb-fab span{transition:opacity .15s}.bgyb-fab.bgyb-kecil{width:44px;padding:0;justify-content:center;gap:0}.bgyb-fab.bgyb-kecil span{display:none}.bgyb-fab.bgyb-kecil svg{width:22px;height:22px}',
       '.bgyb-bg{position:fixed;inset:0;z-index:100002;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}',
       '.bgyb{background:#fff;color:#1f2937;width:100%;max-width:520px;max-height:86vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;font-family:inherit;padding-bottom:env(safe-area-inset-bottom)}',
       'body.dark .bgyb{background:#1e293b;color:#e2e8f0}',
@@ -1570,6 +1571,7 @@
     fab.innerHTML = ICON + '<span>Bantuan</span>';
     if (F.naik) fab.style.transform = 'translateY(-' + (+F.naik) + 'px)';
     document.body.appendChild(fab);
+    var kecilT = 0; window.addEventListener('scroll', function () { if (kecilT) return; kecilT = requestAnimationFrame(function () { kecilT = 0; fab.classList.toggle('bgyb-kecil', window.scrollY > 120); }); }, { passive: true });
     function norm(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' '); }
     function skor(it, q) {
       var w = norm(q).split(/\s+/).filter(function (x) { return x.length > 1; }); if (!w.length) return 1;
