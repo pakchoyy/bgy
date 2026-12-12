@@ -165,6 +165,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .sum b{font-size:.95rem;}
 .sum span{font-size:.8rem;color:var(--text-light);}
+.kk-ed{width:100%;margin-top:6px;font-size:.875rem;line-height:1.5;resize:vertical}.kk-rst{min-height:40px;font-size:.75rem}
 #namaRingkas{display:block}#namaRingkas[hidden]{display:none}.sis-ls{margin:10px 0 0;padding:8px 10px;list-style-position:inside;columns:2;column-gap:18px;font-size:.8125rem;line-height:1.7;background:var(--input-bg);border:1px solid var(--border);border-radius:10px}.sis-ls li{break-inside:avoid;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sis-more summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.8125rem;font-weight:700;color:var(--accent)}.sum-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sum-act .btn-sec{margin:0;width:100%}@media(min-width:720px){.sis-ls{columns:3}}
 .sum>div:first-child{flex:1;min-width:120px;}
 /* navigasi siswa */
@@ -895,7 +896,8 @@ function kkRingkas(t,lv,S){const L=KK_KE4[lv],g=kkKeg(t);const f=(S,m='')=>L==='
  const fg=S=>L==='MB'?`${S} mulai mengikuti kegiatan ${g} dengan bimbingan guru.`:L==='SB'?`${S} mulai berkembang dalam kegiatan ${g} dengan arahan guru.`:L==='BSH'?`${S} berperan baik dalam kegiatan ${g} dan menunjukkan sikap ${t.s}.`:`${S} sangat aktif dalam kegiatan ${g} dan jadi teladan teman.`;
  let x=g?fg(S):'';if(x.length>100)x=fg('Ananda');if(!x||x.length>100)x=f(S);if(x.length>100)x=f('Ananda');if(x.length>100)x=x.slice(0,97).replace(/\s+\S*$/,'')+'.';return x;}
 const KK_FRASA={MB:'mulai mengenal kegiatan kokurikuler dengan bimbingan guru',SB:'mulai berkembang dalam kegiatan kokurikuler',BSH:'mengikuti kegiatan kokurikuler dengan baik',SAB:'sangat baik dan mandiri dalam kegiatan kokurikuler'};
-function kkHasil(s){const T=kkTemaAktif(),lv=s.kk||{},S=kkSubj(s),isi=T.filter(t=>lv[t.k]);if(!isi.length)return null;
+function kkHasil(s){const h=kkHasil0(s);if(h&&s.kke)h.forEach(o=>{const e=s.kke[o.t.k||'gab'];if(e){if(e.r!=null){o.r=e.r;o.ed=1;}if(e.p!=null){o.p=e.p;o.ed=1;}}});return h;}
+function kkHasil0(s){const T=kkTemaAktif(),lv=s.kk||{},S=kkSubj(s),isi=T.filter(t=>lv[t.k]);if(!isi.length)return null;
  if(!kkD().gab)return isi.map(t=>({t,lv:lv[t.k],p:kkPanjang(t,lv[t.k],S),r:kkRingkas(t,lv[t.k],S)}));
  const p=isi.map((t,i)=>{const x=kkPanjang(t,lv[t.k],S);return i?x.replace(S+' ',S+' juga '):x;}).join(' ');
  const nil={MB:1,SB:2,BSH:3,SAB:4},rata=Math.round(isi.reduce((a,t)=>a+nil[KK_KE4[lv[t.k]]],0)/isi.length),L=['MB','SB','BSH','SAB'][rata-1];
@@ -908,7 +910,7 @@ function kkMode(m){MODE=m;KL=D.sis.length?2:1;try{localStorage.setItem('bgy_cata
 function kkSet(k,v){kkD()[k]=v;simpan();kkRender();}
 function kkTambahTema(){const i=$('kkTemaBaru'),n=i.value.trim().replace(/\s+/g,' ');if(!n){toast('Tulis nama kegiatannya dulu.');return;}const K=kkD();
  if(!K.lain.includes(n))K.lain.push(n);if(!K.tema.includes('x:'+n))K.tema.push('x:'+n);i.value='';simpan();kkRender();toast('Tema "'+n+'" ditambahkan.');}
-function kkSemua(v){const T=kkTemaAktif();if(!T.length){toast('Pilih temanya dulu.');return;}D.sis.forEach(s=>{s.kk=s.kk||{};T.forEach(t=>{s.kk[t.k]=v;});});simpan();kkRender();toast('Semua siswa diisi '+kkLabel(v)+'. Ubah yang berbeda di bawah.');}
+function kkSemua(v){const T=kkTemaAktif();if(!T.length){toast('Pilih temanya dulu.');return;}D.sis.forEach(s=>{s.kk=s.kk||{};delete s.kke;T.forEach(t=>{s.kk[t.k]=v;});});simpan();kkRender();toast('Semua siswa diisi '+kkLabel(v)+'. Ubah yang berbeda di bawah.');}
 function kkRender(){const K=kkD(),all=kkSemuaTema(),T=kkTemaAktif(),LV=KK_LV[K.skala];
  $('kkTema').innerHTML=all.map(t=>{const on=K.tema.includes(t.k);return `<button type="button" class="chip" data-kt="${esc(t.k)}" aria-pressed="${on}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t.n)}</button>`;}).join('');
  document.querySelectorAll('#kkSkala button').forEach(b=>b.classList.toggle('on',+b.dataset.s===+K.skala));
@@ -923,13 +925,13 @@ function kkRender(){const K=kkD(),all=kkSemuaTema(),T=kkTemaAktif(),LV=KK_LV[K.s
  const bel=D.sis.filter(s=>!kkHasil(s)).length;
  $('kkHasil').innerHTML=(bel?`<div class="note"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> ${bel} siswa belum diisi capaiannya. <button type="button" class="lnk" onclick="kkLangkah(3)">Isi dulu</button></div>`:'')+(!T.length?'':D.sis.map((s,i)=>{const h=kkHasil(s);if(!h)return '';
   return `<div class="it"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b></div>`+
-  (h?h.map((o,j)=>`<div class="kk-out">${K.gab||T.length<2?'':`<div class="kk-h">${esc(o.t.n)} · ${esc(kkLabel(o.lv))}</div>`}<div class="kk-h">Ringkas e-Rapor <span class="${o.r.length>100?'w':''}">${o.r.length}/100</span><button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="r" aria-label="Salin versi ringkas ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.r)}</p><details><summary>Lihat deskripsi lengkap</summary><div class="kk-h">Deskripsi lengkap<button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="p" aria-label="Salin deskripsi lengkap ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.p)}</p></details></div>`).join(''):'')+'</div>';}).join(''));}
+  (h?h.map((o,j)=>`<div class="kk-out">${K.gab||T.length<2?'':`<div class="kk-h">${esc(o.t.n)} · ${esc(kkLabel(o.lv))}</div>`}<div class="kk-h">Ringkas e-Rapor <span class="${o.r.length>100?'w':''}">${o.r.length}/100</span><button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="r" aria-label="Salin versi ringkas ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><textarea class="kk-ed" rows="3" data-ke="${i}" data-j="${j}" data-w="r" aria-label="Edit versi ringkas ${esc(s.nama)}">${esc(o.r)}</textarea>${o.ed?`<button type="button" class="lnk kk-rst" data-kr="${i}" data-j="${j}">Kembalikan kalimat awal</button>`:''}<details><summary>Lihat deskripsi lengkap</summary><div class="kk-h">Deskripsi lengkap<button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="p" aria-label="Salin deskripsi lengkap ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><textarea class="kk-ed" rows="4" data-ke="${i}" data-j="${j}" data-w="p" aria-label="Edit deskripsi lengkap ${esc(s.nama)}">${esc(o.p)}</textarea></details></div>`).join(''):'')+'</div>';}).join(''));}
 document.addEventListener('click',async e=>{const b=e.target.closest('#cardKoku button');if(!b)return;const K=kkD();
  if(b.dataset.kd){const k=b.dataset.kd;K.dim=K.dim.includes(k)?K.dim.filter(x=>x!==k):K.dim.concat(k);simpan();kkRender();return;}
  if(b.dataset.kt){const k=b.dataset.kt;K.tema=K.tema.includes(k)?K.tema.filter(x=>x!==k):K.tema.concat(k);simpan();kkRender();return;}
  if(b.closest('#kkSkala')&&b.dataset.s){const n=+b.dataset.s;if(n!==+K.skala){K.skala=n;const map=n===3?KK_KE3:(v=>v);D.sis.forEach(s=>{if(s.kk)Object.keys(s.kk).forEach(k=>{s.kk[k]=n===3?KK_KE3[s.kk[k]]:KK_KE4[s.kk[k]];});});simpan();kkRender();}return;}
  if(b.dataset.kc){kkSemua(b.dataset.kc);return;}
- if(b.dataset.v&&b.dataset.t){const s=D.sis[+b.dataset.i];s.kk=s.kk||{};s.kk[b.dataset.t]=s.kk[b.dataset.t]===b.dataset.v?undefined:b.dataset.v;if(!s.kk[b.dataset.t])delete s.kk[b.dataset.t];simpan();const y=b.getBoundingClientRect().top;kkRender();const nb=document.querySelector(`#kkDaftar button[data-i="${b.dataset.i}"][data-t="${CSS.escape(b.dataset.t)}"][data-v="${b.dataset.v}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return;}
+ if(b.dataset.v&&b.dataset.t){const s=D.sis[+b.dataset.i];s.kk=s.kk||{};s.kk[b.dataset.t]=s.kk[b.dataset.t]===b.dataset.v?undefined:b.dataset.v;if(!s.kk[b.dataset.t])delete s.kk[b.dataset.t];if(s.kke){delete s.kke[b.dataset.t];delete s.kke.gab;}simpan();const y=b.getBoundingClientRect().top;kkRender();const nb=document.querySelector(`#kkDaftar button[data-i="${b.dataset.i}"][data-t="${CSS.escape(b.dataset.t)}"][data-v="${b.dataset.v}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return;}
  if(b.dataset.ks!==undefined){const s=D.sis[+b.dataset.ks],h=kkHasil(s);const o=h&&h[+b.dataset.j];if(!o)return;if(await salinTeks(b.dataset.w==='r'?o.r:o.p)){toast('Deskripsi '+sapa(s.nama)+' disalin.');gaEvent('kokurikuler_salin');sukses();}else toast('Gagal menyalin. Tekan lama teksnya lalu salin.');}});
 function kkBaris(){return D.sis.map((s,i)=>({i,s,h:kkHasil(s)}));}
 function kkWord(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada deskripsi. Ketuk capaian siswanya dulu.');return;}
@@ -959,6 +961,9 @@ async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada 
  const nb=$('namaRingkas').querySelector('.btn-primary');if(nb){nb.textContent='Lanjut isi capaian';nb.onclick=()=>kkLangkah(2);}
  if(ada&&KL>1)kkRender();};}
 document.addEventListener('click',e=>{if(MODE!=='koku')return;const b=e.target.closest('.cw-stepper [data-step]');if(!b||b.disabled)return;e.stopImmediatePropagation();kkLangkah(+b.dataset.step);},true);
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||t.dataset.ke===undefined)return;const s=D.sis[+t.dataset.ke],h=kkHasil0(s),o=h&&h[+t.dataset.j];if(!o)return;const key=o.t.k||'gab';s.kke=s.kke||{};s.kke[key]=s.kke[key]||{};s.kke[key][t.dataset.w]=t.value;simpan();
+ if(t.dataset.w==='r'){const c=t.closest('.kk-out').querySelector('.kk-h span');if(c){c.textContent=t.value.length+'/100';c.className=t.value.length>100?'w':'';}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kr]');if(!b)return;const s=D.sis[+b.dataset.kr],h=kkHasil0(s),o=h&&h[+b.dataset.j];if(o&&s.kke){delete s.kke[o.t.k||'gab'];simpan();kkRender();toast('Kalimat dikembalikan.');}});
 document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-kg]');if(!i)return;const K=kkD();K.keg=K.keg||{};K.keg[i.dataset.kg]=i.value.replace(/\s+/g,' ').slice(0,50);simpan();});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-kg]'))kkRender();});
 {const _pn=pakaiNama;pakaiNama=function(){_pn.apply(this,arguments);if(MODE==='koku'&&D.sis.length)kkLangkah(2);};}

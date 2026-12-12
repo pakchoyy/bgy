@@ -173,6 +173,7 @@ textarea{resize:vertical;}
 .tp-section-title{font-size:.75rem;font-weight:800;color:var(--blue-dark);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;padding:6px 10px;background:rgba(14,165,160,.07);border-radius:7px;border-left:3px solid var(--blue);}
 .tp-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-bottom:7px;transition:background .15s;}
 .tp-item:hover{background:var(--input-bg);}
+.tp-ed{display:block;width:100%;border:1px solid transparent;border-radius:6px;background:transparent;color:inherit;font:inherit;line-height:1.5;padding:2px 4px;margin:-2px -4px 2px;resize:none;overflow:hidden;min-height:40px}.tp-ed:hover{border-color:var(--border)}.tp-ed:focus{outline:none;border-color:var(--blue,#0ea5a0);background:var(--card-bg,#fff)}.tp-edhint{font-size:.75rem;color:var(--text-light);margin:0 0 8px}.tp-text{flex:1;min-width:0}
 .tp-num{min-width:26px;height:26px;background:var(--grad);color:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
 .tp-kar{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#dcfce7;color:#166534;}
 .tp-kar.over{background:#fee2e2;color:#991b1b;}
@@ -912,20 +913,22 @@ function tampilkanHasil(){
   const container = document.getElementById('daftarTp');
   const nTahun = sections.filter(x => x.setahun).length;
   const note = nTahun ? `<div class="tahun-note" role="note"><b>${nTahun === sections.length ? 'TP ini untuk satu tahun ajaran.' : 'Sebagian TP di bawah untuk satu tahun ajaran (bertanda "1 tahun").'}</b> Pilih yang dipakai di semester ini.</div>` : '';
-  container.innerHTML = note + sections.map((sec, si) => `
+  container.innerHTML = note + '<p class="tp-edhint">Kalimat TP bisa langsung diedit. Hasil edit ikut tersalin dan masuk ke Word.</p>' + sections.map((sec, si) => `
     <div class="tp-section">
       <div class="tp-section-title"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> ${sec.mapel}${sec.setahun && nTahun !== sections.length ? '<span class="sec-note">1 tahun</span>' : ''}</div>
       ${sec.tpList.map((tp, i) => `
         <div class="tp-item" id="tp_${si}_${i}">
           <div class="tp-num">${i+1}</div>
-          <div class="tp-text">${tp}<br><span class="tp-kar${tp.length>100?' over':''}">${tp.length} karakter${tp.length>100?' · lebih dari 100, perlu dipadatkan':''}</span></div>
+          <div class="tp-text"><textarea class="tp-ed" rows="2" data-si="${si}" data-i="${i}" aria-label="Edit TP ${i+1} ${escH(sec.mapel)}">${escH(tp)}</textarea><span class="tp-kar${tp.length>100?' over':''}">${tp.length} karakter${tp.length>100?' · lebih dari 100, perlu dipadatkan':''}</span></div>
           <button class="tp-copy" onclick="salinSatu(${si}, ${i}, this)" title="Salin TP ini"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin</button>
         </div>
       `).join('')}
     </div>
   `).join('');
+  requestAnimationFrame(()=>container.querySelectorAll('.tp-ed').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';}));
 }
 
+document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('tp-ed'))return;const sec=hasilData.sections[+t.dataset.si];if(!sec)return;const v=t.value.replace(/\s*\n\s*/g,' ');sec.tpList[+t.dataset.i]=v;const k=t.parentNode.querySelector('.tp-kar');k.className='tp-kar'+(v.length>100?' over':'');k.textContent=v.length+' karakter'+(v.length>100?' · lebih dari 100, perlu dipadatkan':'');t.style.height='auto';t.style.height=t.scrollHeight+'px';});
 function salinSatu(si, i, btn){
   const tp = hasilData.sections[si]?.tpList[i];
   if(!tp) return;
