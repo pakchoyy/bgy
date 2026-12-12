@@ -406,6 +406,7 @@ body.dark .rk-up.upload-area{color:#5eead4;}
 @media(min-width:700px){.rk-bar{grid-template-columns:2fr 1fr 1fr 1fr;}.rk-up.upload-area{grid-column:auto;}}
 .rk-bar2{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.8rem;font-weight:600;color:var(--text);}
 .rk-bar2 select{width:auto;min-height:40px;}
+.rk-kol{flex-wrap:wrap;background:var(--input-bg,#f8fafc);border:1px solid var(--border);border-radius:10px;padding:6px 10px}.rk-kol-t{font-weight:800}.rk-kol label{margin:0 0 0 4px}#rkNfW{display:inline-flex;gap:8px;align-items:center}#rkNfW[hidden]{display:none}
 .rk-wrap{overflow:auto;max-height:72vh;border:1px solid var(--border);border-radius:8px;-webkit-overflow-scrolling:touch;background:var(--card-bg);}
 .rk-sheet{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.8rem;}
 .rk-sheet th,.rk-sheet td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:0;white-space:nowrap;}
@@ -1025,11 +1026,16 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     </div>
     <div class="hint" style="margin:0 0 8px;">Ketik nama dan nilai di kotak kuning. Enter untuk turun. Kotak abu-abu terisi sendiri.</div>
     <div id="rkStats"></div>
+    <div class="rk-bar2 rk-kol"><span class="rk-kol-t">Jumlah kolom:</span>
+      <label for="rk-nh">Nilai harian</label><select id="rk-nh" onchange="rkRender()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+      
+      <span id="rkNfW"><label for="rk-nf">Formatif</label><select id="rk-nf" onchange="rkRender()"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></span>
+    </div>
     <div class="rk-wrap" id="rkWrap"></div>
     <button type="button" class="btn-sm rk-add" onclick="rkTambahBaris(5)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah 5 baris</button>
     <div id="rkInfo"></div>
     <details class="rk-adv rk-tools">
-      <summary><svg class="ic rk-adv-ic" aria-hidden="true"><use href="#i-upload"/></svg><span class="rk-adv-t"><b>Isi dari Excel &amp; alat lain</b><small>Upload file, unduh template, isi contoh, atur jumlah kolom nilai harian.</small></span><svg class="ic rk-chev" aria-hidden="true"><use href="#i-next"/></svg></summary>
+      <summary><svg class="ic rk-adv-ic" aria-hidden="true"><use href="#i-upload"/></svg><span class="rk-adv-t"><b>Isi dari Excel &amp; alat lain</b><small>Upload file, unduh template, isi contoh.</small></span><svg class="ic rk-chev" aria-hidden="true"><use href="#i-next"/></svg></summary>
       <div class="rk-bar" style="margin-top:10px;">
         <div class="upload-area rk-up" id="rkUploadArea">
           <input type="file" accept=".xlsx,.xls,.csv" onchange="rkHandleFile(this)" aria-label="Upload file Excel atau CSV nilai rapor"/>
@@ -1039,10 +1045,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
         <button type="button" class="btn-sm" onclick="rkContoh()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Contoh</button>
         <button type="button" class="btn-sm r" onclick="rkHapus()"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> Kosongkan</button>
       </div>
-      <div class="rk-bar2">
-        <label for="rk-nh">Kolom nilai harian</label>
-        <select id="rk-nh" onchange="rkRender()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
-      </div>
+
       <div class="hint">Bisa juga copy blok nilai dari Excel lalu paste di kotak mana pun di tabel.</div>
     </details>
     </div>
@@ -1657,6 +1660,7 @@ function showToast(msg){
 
 /* ── Isi asisten Bantuan (bgy-info.js) ── */
 window.BGY_FAQ={judul:'Katrol Nilai',naik:68,items:[
+ {q:'Kolom nilai harian/formatif kurang, bisa ditambah?',k:'tambah kolom nilai harian formatif kurang banyak tabel',a:'Bisa. Di langkah Isi Nilai, di atas tabel ada Jumlah kolom: pilih Nilai harian (sampai 12) dan Formatif (sampai 6, muncul kalau Formatif dipakai di Bobot).',el:'#rk-nh',go:()=>rkLangkah(4)},
  {q:'Cara ganti atau tambah kelas?',k:'kelas lain baru pindah',a:'Pakai bar kelas paling atas: ketuk untuk pindah kelas, tambah kelas baru, atau salin kelas.',el:'#rkkBar'},
  {q:'KKTP tiap mapel berbeda, bisa?',k:'kktp kkm beda mapel',a:'Bisa. Di tabel nilai pilih mapelnya, buka Atur mapel, ketuk KKTP mapel ini, isi angkanya. Kosongkan untuk kembali ke KKTP umum.',go:()=>rkLangkah(4),el:'button[onclick="rkKktpMapel()"]'},
  {q:'Rentang nilai (terendah-tertinggi) tiap mapel beda?',k:'rentang terendah tertinggi mapel beda',a:'Pilih mapelnya, buka Atur mapel, ketuk Rentang nilai mapel ini, isi misalnya 67-82. Kosongkan untuk kembali ke rentang umum.',go:()=>rkLangkah(4),el:'button[onclick="rkRentangMapel()"]'},
@@ -1892,10 +1896,10 @@ const rkAdaNilai=d=>!!d&&(d.h.some(x=>String(x??'').trim())||d.f.some(x=>String(
 function rkGet(r,f){const s=RK.siswa[r];if(f==='nama')return s.nama;const d=rkVal(rkM().id,s.id);if(/^h\d+$/.test(f))return d.h[+f.slice(1)]??'';if(/^f\d$/.test(f))return d.f[+f.slice(1)]??'';return d[f]??'';}
 function rkSet(r,f,v){const s=RK.siswa[r];if(f==='nama'){s.nama=v;return;}const d=rkVal(rkM().id,s.id);if(/^h\d+$/.test(f))d.h[+f.slice(1)]=v;else if(/^f\d$/.test(f))d.f[+f.slice(1)]=v;else d[f]=v;}
 function rkKolom(){
-  const c=rkCfg(),nh=+rkEl('rk-nh').value||6,on=k=>!!c.bobot[k];
+  const c=rkCfg(),nh=+rkEl('rk-nh').value||6,on=k=>!!c.bobot[k];{const w=rkEl('rkNfW');if(w)w.hidden=!on('formatif');}
   const col=[{f:'nama',t:'Nama Murid'}];
   for(let n=0;n<nh;n++)col.push({f:'h'+n,t:'Nilai '+(n+1),g:'Sumatif Harian'});
-  if(on('formatif'))for(let n=0;n<3;n++)col.push({f:'f'+n,t:'F'+(n+1),g:'Formatif'});
+  if(on('formatif'))for(let n=0;n<(+rkEl('rk-nf').value||3);n++)col.push({f:'f'+n,t:'F'+(n+1),g:'Formatif'});
   if(on('asts'))col.push({f:'asts',t:'ASTS',g:'Sumatif Semester'});
   if(on('asas'))col.push({f:'asas',t:'ASAS',g:'Sumatif Semester'});
   if(on('hadir'))['s','i','a'].forEach(k=>col.push({f:k,t:k.toUpperCase(),g:'Absen'}));
@@ -2280,7 +2284,7 @@ function rkMuatBaris(rows,nama){
   });
   // urutkan: siswa bernama di atas, baris kosong di bawah
   RK.siswa.sort((a,b)=>(!a.nama.trim())-(!b.nama.trim()));
-  const nh=Math.max(1,...r.siswa.map(x=>x.harian.length));if(nh>(+rkEl('rk-nh').value||0))rkEl('rk-nh').value=String(Math.min(12,nh));
+  const nh=Math.max(1,...r.siswa.map(x=>x.harian.length));if(nh>(+rkEl('rk-nh').value||0))rkEl('rk-nh').value=String(Math.min(12,nh));{const nf=Math.max(0,...r.siswa.map(x=>(x.formatif||[]).length));if(nf>(+rkEl('rk-nf').value||0))rkEl('rk-nf').value=String(Math.min(6,nf));}
   const ada=k=>r.siswa.some(x=>k==='hadir'?[x.s,x.i,x.a].some(v=>v!==null&&String(v).trim()!==''):k==='harian'?x.harian.some(v=>v!==null):k==='formatif'?x.formatif.some(v=>v!==null):x[k]!==null&&String(x[k]??'').trim()!=='');
   RK_KOMP.forEach(([k])=>{if(ada(k)&&!rkEl('rk-'+k+'-on').checked){rkEl('rk-'+k+'-on').checked=true;if(!(rkNum('rk-'+k+'-w',0)>0))rkEl('rk-'+k+'-w').value=10;}});
   rkTotalUI();rkSimpan();rkRender();
