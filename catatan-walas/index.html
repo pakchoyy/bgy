@@ -126,6 +126,23 @@ label.lb{display:block;font-size:.75rem;font-weight:700;color:var(--text-light);
 input[type=text],select,textarea{width:100%;padding:8px 10px;min-height:42px;border:1.5px solid var(--border);border-radius:9px;font-size:16px;color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;}
 textarea{resize:vertical;line-height:1.55;}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,160,.12);}
+.cw-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.cw-mode button{min-height:44px;border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);border-radius:12px;font:inherit;font-weight:700;font-size:.8125rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px}
+.cw-mode button.on{border-color:var(--blue);background:rgba(14,165,160,.12);color:var(--accent)}
+.cw-mode .ic{width:16px;height:16px}
+.kk-cb{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.8125rem;line-height:1.45;cursor:pointer;min-height:40px}
+.kk-cb input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.kk-add{display:flex;gap:6px;margin-top:8px}.kk-add input{flex:1;min-width:0}
+.kk-cepat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px;font-size:.8125rem}
+.kk-t{font-size:.75rem;font-weight:700;color:var(--text-light);margin-top:10px}
+.kk-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kk-lv button{min-height:40px;min-width:48px;padding:0 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
+.kk-lv button[aria-pressed=true]{border-color:var(--blue);background:rgba(14,165,160,.14);color:var(--accent)}
+.kk-out{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--card-bg);border:1px dashed var(--border)}
+.kk-out p{margin:0;font-size:.8125rem;line-height:1.55}
+.kk-out .kk-h{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;color:var(--text-light);margin-bottom:2px}
+.kk-out .kk-h .ibtn{margin-left:auto;width:40px;height:40px}
+.kk-out .kk-h .w{color:#b45309}body.dark .kk-out .kk-h .w{color:#fcd34d}
 .lokal-note{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(14,165,160,.08);border-left:4px solid var(--blue,#0ea5a0);font-size:.8rem;line-height:1.45;color:var(--text)}.lokal-note .ic{flex:none;width:18px;height:18px;margin-top:1px}
 .hint{font-size:.75rem;color:var(--text-light);margin-top:6px;line-height:1.45;}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
@@ -256,6 +273,10 @@ body.dark .tag.w{color:#fcd34d;}
 </header>
 <main>
   <section id="view-home">
+    <div class="cw-mode" role="group" aria-label="Jenis catatan">
+      <button type="button" id="mdWalas" onclick="kkMode('walas')"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Catatan Wali Kelas</button>
+      <button type="button" id="mdKoku" onclick="kkMode('koku')"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Kokurikuler</button>
+    </div>
     <nav class="cw-stepper" aria-label="Langkah"><ol>
       <li><button type="button" data-step="1"><span class="cw-sc">1</span>Daftar siswa</button></li>
       <li><button type="button" data-step="2"><span class="cw-sc">2</span>Isi sikap</button></li>
@@ -374,6 +395,24 @@ body.dark .tag.w{color:#fcd34d;}
         <button class="btn-sec" type="button" onclick="window.bgyShare?bgyShare():null"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Bagikan</button>
       </div>
     </div>
+    <div class="card" id="cardKoku" hidden>
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Deskripsi kokurikuler</div>
+      <label class="lb">Tema kokurikuler semester ini</label>
+      <div class="chips pos" id="kkTema"></div>
+      <div class="kk-add"><input type="text" id="kkTemaBaru" maxlength="40" placeholder="Kegiatan lain, mis. Market Day" aria-label="Nama tema atau kegiatan lain"/><button class="btn-sec" type="button" onclick="kkTambahTema()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah</button></div>
+      <label class="lb" style="margin-top:12px">Skala capaian</label>
+      <div class="seg seg2" id="kkSkala">
+        <button type="button" data-s="3">3 tingkat<br><small>Berkembang · Cakap · Mahir</small></button>
+        <button type="button" data-s="4">4 tingkat<br><small>MB · SB · BSH · SAB</small></button>
+      </div>
+      <label class="kk-cb"><input type="checkbox" id="kkGab" onchange="kkSet('gab',this.checked)"/><span>e-Rapor hanya punya <b>satu kolom</b> kokurikuler (gabungkan semua tema)</span></label>
+      <label class="kk-cb"><input type="checkbox" id="kkMi" onchange="kkSet('mi',this.checked)"/><span>Madrasah: sertakan nilai <b>Panca Cinta</b></span></label>
+      <div class="kk-cepat" id="kkCepat"></div>
+      <div class="list" id="kkDaftar"></div>
+      <button class="btn-primary" type="button" style="margin-top:12px" onclick="kkWord()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Word</button>
+      <button class="btn-sec" type="button" style="width:100%;margin-top:8px" onclick="kkExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button>
+      <p class="hint" style="margin:8px 0 0">Kalimat ini draf. Sesuaikan dengan hasil asesmen (observasi, unjuk kerja, karya) dan program kokurikuler sekolah. Versi ringkas maksimal 100 karakter untuk e-Rapor.</p>
+    </div>
   </section>
 
   <section id="view-tentang" style="display:none;">
@@ -390,7 +429,7 @@ body.dark .tag.w{color:#fcd34d;}
 <div data-bgy-info></div>
 <footer>
   <div class="footer-title">Catatan Wali Kelas</div>
-  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.4</div>
+  <div class="footer-sub">© 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a> &bull; v26.12.5</div>
 </footer>
 <script>
 'use strict';
@@ -793,6 +832,82 @@ function closeInstall(){$('installPopup').classList.remove('show');try{localStor
 
 muat();$('btnKatrol').hidden=!kelasKatrol().length;tampil();if(D.sis.length)buka(0);route();
 
+
+/* ── Kokurikuler ── */
+const KK_TEMA=[
+ {k:'gh',n:'Gaya Hidup Berkelanjutan',v:'menjaga lingkungan, memilah sampah, dan mengolah bahan bekas menjadi karya',s:'peduli lingkungan',r:'menjaga lingkungan dan mengolah bahan bekas',c:'Cinta Lingkungan'},
+ {k:'kl',n:'Kearifan Lokal',v:'mengenal dan melestarikan budaya daerah melalui karya dan kegiatan',s:'cinta budaya daerah',r:'mengenal dan melestarikan budaya daerah',c:'Cinta Tanah Air'},
+ {k:'bti',n:'Bhinneka Tunggal Ika',v:'menghargai perbedaan dan ikut mencegah perundungan',s:'toleran dan berempati',r:'menghargai perbedaan dan mencegah perundungan',c:'Cinta Diri dan Sesama'},
+ {k:'jr',n:'Bangunlah Jiwa dan Raga',v:'menjaga kesehatan, aktif bergerak, dan menerapkan pola hidup sehat',s:'disiplin hidup sehat',r:'menjaga kesehatan dan aktif bergerak',c:'Cinta Diri dan Sesama'},
+ {k:'sd',n:'Suara Demokrasi',v:'menyampaikan pendapat dengan santun dan menghargai keputusan bersama',s:'demokratis dan santun',r:'berpendapat santun dan menghargai keputusan bersama',c:'Cinta Tanah Air',nk:1},
+ {k:'rt',n:'Rekayasa dan Teknologi',v:'merancang dan membuat karya sederhana untuk memecahkan masalah',s:'kreatif dan bernalar kritis',r:'merancang karya untuk memecahkan masalah',c:'Cinta Ilmu',nk:1},
+ {k:'kw',n:'Kewirausahaan',v:'merencanakan, membuat, dan memasarkan produk sederhana dengan jujur',s:'jujur dan mandiri',r:'membuat dan memasarkan produk dengan jujur',c:'Cinta Ilmu',nk:1},
+ {k:'kb',n:'Kebekerjaan',v:'mengenal dunia kerja dan menerapkan sikap kerja yang baik',s:'disiplin dan bertanggung jawab',r:'mengenal dunia kerja dan disiplin bekerja',c:'Cinta Ilmu',sma:1}];
+const KK_LV={4:[['MB','MB','Mulai Berkembang (0–59)'],['SB','SB','Sedang Berkembang (60–74)'],['BSH','BSH','Berkembang Sesuai Harapan (75–89)'],['SAB','SAB','Sangat Berkembang (90–100)']],
+ 3:[['B','Berkembang','Berkembang'],['C','Cakap','Cakap'],['M','Mahir','Mahir']]};
+const KK_KE4={B:'SB',C:'BSH',M:'SAB',MB:'MB',SB:'SB',BSH:'BSH',SAB:'SAB'},KK_KE3={MB:'B',SB:'B',BSH:'C',SAB:'M',B:'B',C:'C',M:'M'};
+let MODE='walas';
+function kkD(){if(!D.koku)D.koku={tema:tk()?['gh','jr']:['gh','kl'],lain:[],skala:3,gab:false,mi:false};return D.koku;}
+function kkSemuaTema(){const K=kkD();return KK_TEMA.filter(t=>!(t.nk&&tk())&&!(t.sma&&D.gaya!=='sma')).concat(K.lain.map(n=>({k:'x:'+n,n,v:'mengikuti rangkaian kegiatan '+n+' dan menghasilkan karya',s:'tanggung jawab dan kerja sama',r:'mengikuti kegiatan '+n+' dan berkarya',c:'Cinta Ilmu',x:1})));}
+function kkTemaAktif(){const K=kkD(),all=kkSemuaTema();return K.tema.map(k=>all.find(t=>t.k===k)).filter(Boolean);}
+function kkSubj(s){return remaja()?(s.nama.trim().split(/\s+/)[0]||'Ananda'):'Ananda';}
+function kkPanjang(t,lv,S){const L=KK_KE4[lv];let x=L==='MB'?`${S} mulai mengenal kegiatan ${t.n} dan belajar ${t.v}, namun masih memerlukan bimbingan guru.`
+ :L==='SB'?`${S} mulai mampu ${t.v} dengan arahan guru, dan sikap ${t.s} mulai tampak.`
+ :L==='BSH'?`${S} mampu ${t.v} dengan baik, menunjukkan sikap ${t.s}, serta bekerja sama dalam kelompok.`
+ :`${S} sangat baik dalam kegiatan ${t.n}: mampu ${t.v} secara mandiri, menunjukkan sikap ${t.s}, dan menjadi teladan bagi teman.`;
+ if(kkD().mi)x+=L==='MB'?` Nilai ${t.c} terus ditanamkan melalui kegiatan ini.`:` Nilai ${t.c} tampak dalam sikapnya selama kegiatan.`;return x;}
+function kkRingkas(t,lv,S){const L=KK_KE4[lv];const f=S=>L==='MB'?`${S} mulai belajar ${t.r} dengan bimbingan guru.`:L==='SB'?`${S} mulai mampu ${t.r} dengan arahan guru.`:L==='BSH'?`${S} mampu ${t.r} dengan baik dan bertanggung jawab.`:`${S} sangat baik ${t.r}, jadi teladan teman.`;
+ let x=f(S);if(x.length>100)x=f('Ananda');if(x.length>100)x=x.slice(0,97).replace(/\s+\S*$/,'')+'.';return x;}
+const KK_FRASA={MB:'mulai mengenal kegiatan kokurikuler dengan bimbingan guru',SB:'mulai berkembang dalam kegiatan kokurikuler',BSH:'mengikuti kegiatan kokurikuler dengan baik',SAB:'sangat baik dan mandiri dalam kegiatan kokurikuler'};
+function kkHasil(s){const T=kkTemaAktif(),lv=s.kk||{},S=kkSubj(s),isi=T.filter(t=>lv[t.k]);if(!isi.length)return null;
+ if(!kkD().gab)return isi.map(t=>({t,lv:lv[t.k],p:kkPanjang(t,lv[t.k],S),r:kkRingkas(t,lv[t.k],S)}));
+ const p=isi.map((t,i)=>{const x=kkPanjang(t,lv[t.k],S);return i?x.replace(S+' ',S+' juga '):x;}).join(' ');
+ const nil={MB:1,SB:2,BSH:3,SAB:4},rata=Math.round(isi.reduce((a,t)=>a+nil[KK_KE4[lv[t.k]]],0)/isi.length),L=['MB','SB','BSH','SAB'][rata-1];
+ let r=`${S} ${KK_FRASA[L]}.`;if(r.length>100)r=`Ananda ${KK_FRASA[L]}.`;
+ for(let n=isi.length;n>0;n--){const c=r.slice(0,-1)+', terutama sikap '+gabung(isi.slice(0,n).map(t=>t.s))+'.';if(c.length<=100){r=c;break;}}
+ const lvTampil=kkD().skala==3?KK_KE3[L]:L;return [{t:{n:'Gabungan semua tema'},lv:lvTampil,p,r}];}
+function kkLabel(v){const L=KK_LV[kkD().skala].find(x=>x[0]===v);return L?L[1]:v;}
+function kkMode(m){MODE=m;try{localStorage.setItem('bgy_catatan_mode',m);}catch(e){}if(m==='koku'&&location.hash!=='#kokurikuler')history.replaceState(null,'','#kokurikuler');if(m==='walas'&&location.hash==='#kokurikuler')history.replaceState(null,'',location.pathname);tampil();window.scrollTo({top:0});if(m==='koku')gaEvent('kokurikuler_buka');}
+function kkSet(k,v){kkD()[k]=v;simpan();kkRender();}
+function kkTambahTema(){const i=$('kkTemaBaru'),n=i.value.trim().replace(/\s+/g,' ');if(!n){toast('Tulis nama kegiatannya dulu.');return;}const K=kkD();
+ if(!K.lain.includes(n))K.lain.push(n);if(!K.tema.includes('x:'+n))K.tema.push('x:'+n);i.value='';simpan();kkRender();toast('Tema "'+n+'" ditambahkan.');}
+function kkSemua(v){const T=kkTemaAktif();if(!T.length){toast('Pilih temanya dulu.');return;}D.sis.forEach(s=>{s.kk=s.kk||{};T.forEach(t=>{s.kk[t.k]=v;});});simpan();kkRender();toast('Semua siswa diisi '+kkLabel(v)+'. Ubah yang berbeda di bawah.');}
+function kkRender(){const K=kkD(),all=kkSemuaTema(),T=kkTemaAktif(),LV=KK_LV[K.skala];
+ $('kkTema').innerHTML=all.map(t=>{const on=K.tema.includes(t.k);return `<button type="button" class="chip" data-kt="${esc(t.k)}" aria-pressed="${on}"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>${esc(t.n)}</button>`;}).join('');
+ document.querySelectorAll('#kkSkala button').forEach(b=>b.classList.toggle('on',+b.dataset.s===+K.skala));
+ $('kkGab').checked=!!K.gab;$('kkMi').checked=!!K.mi;
+ $('kkCepat').innerHTML=T.length?'<span>Isi cepat semua siswa:</span>'+LV.map(l=>`<button type="button" class="btn-sec" data-kc="${l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join(''):'<span class="hint">Pilih minimal satu tema di atas.</span>';
+ const lvBtn=(i,t,cur)=>`<div class="kk-lv" role="group" aria-label="Capaian ${esc(t.n)}">`+LV.map(l=>`<button type="button" data-i="${i}" data-t="${esc(t.k)}" data-v="${l[0]}" aria-pressed="${cur===l[0]}" title="${esc(l[2])}">${l[1]}</button>`).join('')+'</div>';
+ $('kkDaftar').innerHTML=!T.length?'':D.sis.map((s,i)=>{const lv=s.kk||{},h=kkHasil(s);
+  return `<div class="it"><div class="it-h"><span class="no">${i+1}</span><b>${esc(s.nama)}</b></div>`+T.map(t=>`<div class="kk-t">${esc(t.n)}</div>`+lvBtn(i,t,lv[t.k])).join('')+
+  (h?h.map((o,j)=>`<div class="kk-out">${K.gab||T.length<2?'':`<div class="kk-h">${esc(o.t.n)} · ${esc(kkLabel(o.lv))}</div>`}<div class="kk-h">Deskripsi lengkap<button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="p" aria-label="Salin deskripsi lengkap ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.p)}</p><div class="kk-h">Ringkas e-Rapor <span class="${o.r.length>100?'w':''}">${o.r.length}/100</span><button class="ibtn" type="button" data-ks="${i}" data-j="${j}" data-w="r" aria-label="Salin versi ringkas ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div><p>${esc(o.r)}</p></div>`).join(''):'<p class="kosong">Ketuk capaiannya, deskripsi muncul di sini.</p>')+'</div>';}).join('');}
+document.addEventListener('click',async e=>{const b=e.target.closest('#cardKoku button');if(!b)return;const K=kkD();
+ if(b.dataset.kt){const k=b.dataset.kt;K.tema=K.tema.includes(k)?K.tema.filter(x=>x!==k):K.tema.concat(k);simpan();kkRender();return;}
+ if(b.closest('#kkSkala')&&b.dataset.s){const n=+b.dataset.s;if(n!==+K.skala){K.skala=n;const map=n===3?KK_KE3:(v=>v);D.sis.forEach(s=>{if(s.kk)Object.keys(s.kk).forEach(k=>{s.kk[k]=n===3?KK_KE3[s.kk[k]]:KK_KE4[s.kk[k]];});});simpan();kkRender();}return;}
+ if(b.dataset.kc){kkSemua(b.dataset.kc);return;}
+ if(b.dataset.v&&b.dataset.t){const s=D.sis[+b.dataset.i];s.kk=s.kk||{};s.kk[b.dataset.t]=s.kk[b.dataset.t]===b.dataset.v?undefined:b.dataset.v;if(!s.kk[b.dataset.t])delete s.kk[b.dataset.t];simpan();const y=b.getBoundingClientRect().top;kkRender();const nb=document.querySelector(`#kkDaftar button[data-i="${b.dataset.i}"][data-t="${CSS.escape(b.dataset.t)}"][data-v="${b.dataset.v}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y);return;}
+ if(b.dataset.ks!==undefined){const s=D.sis[+b.dataset.ks],h=kkHasil(s);const o=h&&h[+b.dataset.j];if(!o)return;if(await salinTeks(b.dataset.w==='r'?o.r:o.p)){toast('Deskripsi '+sapa(s.nama)+' disalin.');gaEvent('kokurikuler_salin');sukses();}else toast('Gagal menyalin. Tekan lama teksnya lalu salin.');}});
+function kkBaris(){return D.sis.map((s,i)=>({i,s,h:kkHasil(s)}));}
+function kkWord(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada deskripsi. Ketuk capaian siswanya dulu.');return;}
+ const nm='Deskripsi Kokurikuler'+(D.kelas?' '+D.kelas:''),tema=kkD().gab?'Gabungan':kkTemaAktif().map(t=>t.n).join(', ');
+ const rows=B.map(({i,s,h})=>{const hh=h||[{t:{n:'-'},lv:'',p:'',r:''}];return hh.map((o,j)=>`<tr>${j?'':`<td rowspan="${hh.length}" style="text-align:center">${i+1}</td><td rowspan="${hh.length}">${esc(s.nama)}</td>`}<td>${esc(o.t.n)}</td><td>${esc(o.lv?kkLabel(o.lv):'')}</td><td>${esc(o.p)}</td><td>${esc(o.r)}</td></tr>`).join('');}).join('');
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(nm)}</title><style>@page{size:landscape}body{font-family:Calibri,Arial;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px;vertical-align:top}th{background:#e2f3f2}</style></head><body><h3>${esc(nm)}</h3><p>Tema: ${esc(tema)}</p><table><tr><th>No</th><th>Nama</th><th>Tema</th><th>Capaian</th><th>Deskripsi lengkap</th><th>Ringkas (maks. 100 karakter)</th></tr>${rows}</table></body></html>`;
+ unduh(nm+'.doc',new Blob(['﻿'+html],{type:'application/msword'}));toast('File Word diunduh.');gaEvent('kokurikuler_word');sukses();}
+async function kkExcel(){const B=kkBaris();if(!B.some(x=>x.h)){toast('Belum ada deskripsi. Ketuk capaian siswanya dulu.');return;}
+ const rows=[['No','Nama','Tema','Capaian','Deskripsi lengkap','Ringkas (maks. 100)','Jumlah karakter']];B.forEach(({i,s,h})=>(h||[]).forEach(o=>rows.push([i+1,s.nama,o.t.n,kkLabel(o.lv),o.p,o.r,o.r.length])));
+ const nm='Deskripsi Kokurikuler'+(D.kelas?' '+D.kelas:'');
+ try{await muatXlsx();const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:5},{wch:26},{wch:24},{wch:12},{wch:70},{wch:50},{wch:8}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Kokurikuler');XLSX.writeFile(wb,nm+'.xlsx');toast('File Excel diunduh.');gaEvent('kokurikuler_excel');sukses();}
+ catch(e){toast('Excel gagal dimuat. Coba Download Word.');}}
+{const _al=aturLangkah;aturLangkah=function(){_al();const k=MODE==='koku',ada=D.sis.length>0;
+ $('mdWalas').classList.toggle('on',!k);$('mdKoku').classList.toggle('on',k);$('mdWalas').setAttribute('aria-pressed',!k);$('mdKoku').setAttribute('aria-pressed',k);
+ document.querySelector('.cw-stepper').hidden=k;
+ if(k){$('cardIsi').hidden=true;$('cardHasil').hidden=true;$('cardNama').hidden=false;$('cardKoku').hidden=!ada;
+  $('cwHead').innerHTML=ada?'<b>Deskripsi kokurikuler</b><p>Pilih tema, lalu ketuk capaian tiap siswa. Deskripsi lengkap dan versi ringkas (maks. 100 karakter) muncul otomatis.</p>':'<b>Langkah 1: Masukkan nama siswa</b><p>Daftar siswanya sama dengan Catatan Wali Kelas. Pilih jenjang supaya bahasanya pas.</p>';
+  if(ada)kkRender();}else $('cardKoku').hidden=true;};}
+{const _pn=pakaiNama;pakaiNama=function(){_pn.apply(this,arguments);if(MODE==='koku'){tampil();window.scrollTo({top:0});}};}
+try{if(location.hash==='#kokurikuler'||(!location.hash&&localStorage.getItem('bgy_catatan_mode')==='koku'))MODE='koku';}catch(e){}
+window.addEventListener('hashchange',()=>{if(location.hash==='#kokurikuler'&&MODE!=='koku')kkMode('koku');});
+tampil();
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('/catatan-walas/sw.js',{scope:'/catatan-walas/'}).then(reg=>{
