@@ -165,6 +165,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .sum b{font-size:.95rem;}
 .sum span{font-size:.8rem;color:var(--text-light);}
+#namaRingkas{display:block}#namaRingkas[hidden]{display:none}.sis-ls{margin:10px 0 0;padding:8px 10px;list-style-position:inside;columns:2;column-gap:18px;font-size:.8125rem;line-height:1.7;background:var(--input-bg);border:1px solid var(--border);border-radius:10px}.sis-ls li{break-inside:avoid;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sis-more summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.8125rem;font-weight:700;color:var(--accent)}.sum-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.sum-act .btn-sec{margin:0;width:100%}@media(min-width:720px){.sis-ls{columns:3}}
 .sum>div:first-child{flex:1;min-width:120px;}
 /* navigasi siswa */
 .nav-wrap{position:sticky;top:60px;z-index:20;background:var(--card-bg);margin:-4px -18px 0;padding:8px 18px 8px;border-bottom:1px solid var(--border);}
@@ -271,7 +272,7 @@ body.dark .tag.w{color:#fcd34d;}
         <button class="dropdown-item" onclick="go('');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</button>
         <button class="dropdown-item" onclick="go('');lompat('cardIsi');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Isi sikap</button>
         <button class="dropdown-item" onclick="go('');lompat('cardHasil');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Hasil sekelas</button>
-        <button class="dropdown-item" onclick="go('');closeMenu();daftarKelas()"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Riwayat kelas</button>
+        <button class="dropdown-item" onclick="go('');closeMenu();daftarKelas()"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Kelas lain</button>
         <div class="dropdown-divider"></div>
         <button class="dropdown-item" onclick="go('tentang');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang &amp; Kontak</button>
         <div class="dropdown-divider"></div>
@@ -317,7 +318,7 @@ body.dark .tag.w{color:#fcd34d;}
           <button class="btn-sec" type="button" onclick="$('fileNama').click()"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Impor Excel</button>
           <input type="file" id="fileNama" accept=".xlsx,.xls,.csv" hidden onchange="imporNama(this)"/>
           <button class="btn-sec" type="button" id="btnKatrol" onclick="ambilKatrol()" hidden><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg> Ambil dari Katrol Nilai</button>
-          <button class="btn-sec" type="button" id="btnKelasLain" onclick="daftarKelas()" hidden><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Riwayat kelas</button>
+          <button class="btn-sec" type="button" id="btnKelasLain" onclick="daftarKelas()" hidden><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Kelas lain</button>
         </div>
         <p class="hint" style="margin:-2px 0 10px">Impor Excel: file dari e-Rapor/Dapodik bisa langsung dipakai, kolom berjudul "Nama" diambil otomatis. Belum punya file? <button type="button" class="lnk" onclick="unduhTemplate()">Download template Excel</button></p>
         <button class="btn-primary" type="button" onclick="pakaiNama()"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Lanjut isi sikap</button>
@@ -621,7 +622,7 @@ function gantiKelas(id){AKTIF=id;const i=idxBaca();if(i){i.aktif=id;idxTulis(i);
 function daftarKelas(){
   simpan();const i=idxBaca();const L=(i?i.list:[]).filter(x=>x.n||x.id===AKTIF);
   const tgl=t=>t?new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'';
-  dialog({judul:'Riwayat kelas',teks:'Semua kelas yang pernah dibuat, tersimpan di perangkat ini. Ketuk untuk membuka.',pilihan:L.map(x=>({b:(x.nama?'Kelas '+x.nama:'Kelas tanpa nama')+(x.id===AKTIF?' (sedang dibuka)':''),s:(x.n||0)+' siswa · '+(x.selesai||0)+' catatan selesai · '+tgl(x.waktu)})).concat([{b:'+ Kelas baru',s:'Mulai daftar siswa baru, kelas lain tetap tersimpan'}])}).then(k=>{
+  dialog({judul:'Kelas lain',teks:'Semua kelas yang pernah dibuat, tersimpan di perangkat ini. Ketuk untuk membuka.',pilihan:L.map(x=>({b:(x.nama?'Kelas '+x.nama:'Kelas tanpa nama')+(x.id===AKTIF?' (sedang dibuka)':''),s:(x.n||0)+' siswa · '+(x.selesai||0)+' catatan selesai · '+tgl(x.waktu)})).concat([{b:'+ Kelas baru',s:'Mulai daftar siswa baru, kelas lain tetap tersimpan'}])}).then(k=>{
     if(k==null)return;if(k===L.length){gantiKelas(uid());toast('Kelas baru dibuat. Isi daftar siswanya.');return;}if(L[k].id!==AKTIF)gantiKelas(L[k].id);});
 }
 
@@ -708,7 +709,10 @@ function tampil(){
   aturLangkah();
   const ada=D.sis.length>0;const ix=idxBaca();$('btnKelasLain').hidden=!(ix&&ix.list.some(x=>x.n&&x.id!==AKTIF));
   $('namaForm').hidden=ada;$('namaRingkas').hidden=!ada;
-  if(ada)$('namaRingkas').innerHTML=`<div><b>${esc(D.kelas?'Kelas '+D.kelas:'Kelas tanpa nama')}</b><br><span>${D.sis.length} siswa</span></div><div class="row" style="margin:0;margin-left:auto"><button class="btn-sec" type="button" onclick="ubahNama()">Ubah daftar</button><button class="btn-primary" type="button" style="width:auto;margin:0" onclick="lompat('cardIsi')">Lanjut isi sikap</button><button class="btn-sec" type="button" onclick="daftarKelas()"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Riwayat kelas</button></div>`;
+  if(ada){const jl=($('jenjang').querySelector('option[value="'+(D.gaya||'tinggi')+'"]')||{}).textContent||'';const li=s=>`<li>${esc(s.nama)}</li>`;
+   $('namaRingkas').innerHTML=`<div><b>${esc(D.kelas?'Kelas '+D.kelas:'Kelas tanpa nama')}</b><br><span>${D.sis.length} siswa${jl?' · '+esc(jl):''}</span></div>`+
+   `<ol class="sis-ls">${D.sis.slice(0,10).map(li).join('')}</ol>`+(D.sis.length>10?`<details class="sis-more"><summary>Lihat ${D.sis.length-10} siswa lainnya</summary><ol class="sis-ls" start="11">${D.sis.slice(10).map(li).join('')}</ol></details>`:'')+
+   `<button class="btn-primary" type="button" style="margin:4px 0 0" onclick="lompat('cardIsi')">Lanjut isi sikap</button><div class="sum-act"><button class="btn-sec" type="button" onclick="ubahNama()"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg> Ubah daftar</button><button class="btn-sec" type="button" onclick="daftarKelas()"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg> Kelas lain</button></div>`;}
   const sel=$('pilihSis');const v=CUR;
   sel.innerHTML=D.sis.map((s,i)=>`<option value="${i}">${i+1}. ${esc(s.nama)}${s.teks?' ✓':''}</option>`).join('');sel.value=v;
   const n=D.sis.filter(s=>s.teks).length;$('progTxt').textContent=n+' dari '+D.sis.length+' selesai';$('progBar').style.width=(D.sis.length?n/D.sis.length*100:0)+'%';
@@ -965,7 +969,7 @@ tampil();
 /* ── Isi asisten Bantuan (bgy-info.js) ── */
 function kkWalas(){if(MODE!=='walas')kkMode('walas');}
 window.BGY_FAQ={judul:'Catatan Wali Kelas',items:[
- {q:'Cara ganti atau tambah kelas?',k:'kelas lain baru riwayat buka',a:'Ketuk Riwayat kelas (ada di kotak daftar siswa paling atas atau di menu). Pilih kelas yang mau dibuka, atau buat kelas baru. Semua kelas tersimpan di HP/laptop ini.',go:()=>daftarKelas()},
+ {q:'Cara ganti atau tambah kelas?',k:'kelas lain baru riwayat buka',a:'Ketuk Kelas lain (ada di kotak daftar siswa paling atas atau di menu). Pilih kelas yang mau dibuka, atau buat kelas baru. Semua kelas tersimpan di HP/laptop ini.',go:()=>daftarKelas()},
  {q:'Cara pindah ke siswa berikutnya?',k:'siswa lain next kiri kanan geser',a:'Di langkah Isi sikap, pakai tombol ‹ › di samping nama, atau pilih nama dari daftar.',go:()=>{kkWalas();if(D.sis.length)lompat('cardIsi');},el:'#pilihSis'},
  {q:'Cara tambah, hapus, atau ubah nama siswa?',k:'edit nama siswa daftar tambah hapus',a:'Ketuk Ubah daftar di kotak daftar siswa, edit namanya (satu per baris), lalu ketuk Lanjut isi sikap. Catatan siswa lama tetap tersimpan.',go:()=>{kkWalas();if(D.sis.length)ubahNama();lompat('cardNama');},el:'#names'},
  {q:'Bisa ambil nama dari Excel atau Katrol Nilai?',k:'impor excel import katrol dapodik erapor',a:'Bisa. Ketuk Impor Excel (kolom berjudul "Nama" diambil otomatis), atau Ambil dari Katrol Nilai kalau sudah pernah isi di sana.',go:()=>{kkWalas();if(D.sis.length)ubahNama();lompat('cardNama');},el:'#names'},
