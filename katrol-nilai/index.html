@@ -2050,7 +2050,7 @@ function rkTambahBaris(n){for(let k=0;k<n;k++)RK.siswa.push({id:rkUid(),nama:''}
 function rkKeSiswa(mid){
   const n=RK.nilai[mid]||{};
   return RK.siswa.map((s,r)=>({s,r,d:n[s.id]})).filter(x=>x.s.nama.trim()||rkAdaNilai(x.d)).map(({s,r,d})=>{d=d||rkNilaiKosong();
-    return {r,sid:s.id,nama:s.nama.trim()||'(Tanpa nama '+(r+1)+')',harian:d.h.map(rkAngka),formatif:d.f.map(rkAngka),asts:rkAngka(d.asts),asas:rkAngka(d.asas),s:d.s,i:d.i,a:d.a,sikap:d.sikap,aktif:d.aktif,hadir:null};});
+    return {r,sid:s.id,nama:s.nama.trim()||'(Tanpa nama '+(r+1)+')',harian:d.h.slice(0,+rkEl('rk-nh').value||3).map(rkAngka),formatif:d.f.slice(0,+rkEl('rk-nf').value||3).map(rkAngka),asts:rkAngka(d.asts),asas:rkAngka(d.asas),s:d.s,i:d.i,a:d.a,sikap:d.sikap,aktif:d.aktif,hadir:null};});
 }
 let _rkT=null;
 function rkJadwal(){clearTimeout(_rkT);_rkT=setTimeout(()=>{rkHitungLive();if(RK.view==='ringkas')rkRingkas();},120);}
