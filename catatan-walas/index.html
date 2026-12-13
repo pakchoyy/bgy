@@ -879,6 +879,8 @@ const KK_LV={4:[['MB','MB','Mulai Berkembang (0–59)'],['SB','SB','Sedang Berke
 const KK_KE4={B:'SB',C:'BSH',M:'SAB',MB:'MB',SB:'SB',BSH:'BSH',SAB:'SAB'},KK_KE3={MB:'B',SB:'B',BSH:'C',SAB:'M',B:'B',C:'C',M:'M'};
 const KK_DIM=[['iman','keimanan dan ketakwaan'],['warga','kewargaan'],['nalar','penalaran kritis'],['kreatif','kreativitas'],['kolab','kolaborasi'],['mandiri','kemandirian'],['sehat','kesehatan'],['komunikasi','komunikasi']];
 const KK_DIMN={iman:'Keimanan dan Ketakwaan',warga:'Kewargaan',nalar:'Penalaran Kritis',kreatif:'Kreativitas',kolab:'Kolaborasi',mandiri:'Kemandirian',sehat:'Kesehatan',komunikasi:'Komunikasi'};
+const KK_DIMV={iman:'menjalankan ajaran agama dan berakhlak baik selama kegiatan',warga:'menghargai keberagaman dan menaati aturan bersama',nalar:'mengenali masalah dan mencari solusi secara logis',kreatif:'menghasilkan gagasan dan karya baru',kolab:'bekerja sama dalam tim dan menghargai pendapat teman',mandiri:'mengambil inisiatif dan bertanggung jawab atas tugasnya',sehat:'menjaga kebersihan, kesehatan, dan keselamatan diri',komunikasi:'menyampaikan ide dengan jelas dan menyimak orang lain'};
+const KK_PCV={'Cinta Lingkungan':'merawat alam sebagai ciptaan Allah dengan penuh kasih','Cinta Tanah Air':'menunjukkan cinta tanah air sebagai bagian dari iman','Cinta Diri dan Sesama':'menghargai dirinya dan menerima perbedaan dengan teman','Cinta Ilmu':'bersemangat mencari ilmu dan berani bertanya','Cinta Allah dan Rasul-Nya':'beribadah dengan senang hati dan meneladani akhlak Rasulullah'};
 let MODE='walas',KL=0;
 function kkDimTeks(){const d=(kkD().dim||[]).map(k=>(KK_DIM.find(x=>x[0]===k)||[])[1]).filter(Boolean);return d.length?gabung(d):'';}
 function kkD(){if(!D.koku)D.koku={tema:tk()?['gh','jr']:['gh','kl'],lain:[],skala:3,gab:false,mi:false};if(!D.koku.dim)D.koku.dim=['kreatif','kolab','mandiri'];return D.koku;}
@@ -890,8 +892,8 @@ function kkPanjang(t,lv,S){const L=KK_KE4[lv],g=kkKeg(t),m=g?' melalui kegiatan 
  :L==='SB'?`${S} mulai mampu ${t.v}${m} dengan arahan guru, dan sikap ${t.s} mulai tampak.`
  :L==='BSH'?`${S} mampu ${t.v}${m} dengan baik, menunjukkan sikap ${t.s}, serta bekerja sama dalam kelompok.`
  :`${S} sangat baik dalam kegiatan ${g||t.n}: mampu ${t.v} secara mandiri, menunjukkan sikap ${t.s}, dan menjadi teladan bagi teman.`;
- {const dm=kkDimTeks();if(dm)x+=L==='MB'?` Dimensi ${dm} masih perlu dikembangkan.`:L==='SB'?` Dimensi ${dm} mulai berkembang.`:` Dimensi ${dm} berkembang ${L==='SAB'?'sangat baik':'dengan baik'}.`;}
- if(kkD().mi)x+=L==='MB'?` Nilai ${t.c} terus ditanamkan melalui kegiatan ini.`:` Nilai ${t.c} tampak dalam sikapnya selama kegiatan.`;return x;}
+ {const ds=(kkD().dim||[]).map(k=>KK_DIMV[k]).filter(Boolean);if(ds.length)x+=` Dari sisi profil lulusan, ia ${{MB:'mulai belajar ',SB:'mulai mampu ',BSH:'mampu ',SAB:'sangat baik dalam '}[L]}${ds.length>1?ds.slice(0,-1).join(', ')+', serta '+ds[ds.length-1]:ds[0]}${L==='MB'?' dengan bimbingan guru':''}.`;}
+ if(kkD().mi){const pc=KK_PCV[t.c]||'menunjukkan nilai '+t.c;x+=L==='MB'?` Nilai ${t.c} terus ditanamkan agar ia ${pc}.`:` Nilai ${t.c} tampak saat ia ${pc}.`;}return x;}
 function kkRingkas(t,lv,S){const L=KK_KE4[lv],g=kkKeg(t);const f=(S,m='')=>L==='MB'?`${S} mulai belajar ${t.r}${m} dengan bimbingan guru.`:L==='SB'?`${S} mulai mampu ${t.r}${m} dengan arahan guru.`:L==='BSH'?`${S} mampu ${t.r}${m} dengan baik dan bertanggung jawab.`:`${S} sangat baik ${t.r}${m}, jadi teladan teman.`;
  const fg=S=>L==='MB'?`${S} mulai mengikuti kegiatan ${g} dengan bimbingan guru.`:L==='SB'?`${S} mulai berkembang dalam kegiatan ${g} dengan arahan guru.`:L==='BSH'?`${S} berperan baik dalam kegiatan ${g} dan menunjukkan sikap ${t.s}.`:`${S} sangat aktif dalam kegiatan ${g} dan jadi teladan teman.`;
  let x=g?fg(S):'';if(x.length>100)x=fg('Ananda');if(!x||x.length>100)x=f(S);if(x.length>100)x=f('Ananda');if(x.length>100)x=x.slice(0,97).replace(/\s+\S*$/,'')+'.';return x;}
