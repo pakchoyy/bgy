@@ -104,7 +104,7 @@ footer a{color:#fff}
       <button type="button" class="chip" data-amt="15000">Rp15.000</button>
     </div>
     <p class="hint">Tekan tombol di bawah, WhatsApp Pak Choy terbuka dengan pesan siap kirim. Nanti dikirimi QRIS untuk bayar.</p>
-    <button type="button" class="btn btn-wa" id="btnWa"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Dukung via WhatsApp</button>
+    <a class="btn btn-wa" id="btnWa" href="https://wa.me/6285600410357" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Dukung via WhatsApp</a>
     <p class="small">Dukunganmu bikin Pak Choy makin semangat berkarya.</p>
   </div>
 </main>
@@ -128,7 +128,7 @@ const wrap=$('tools');
 Object.keys(TOOLS).forEach(k=>{
   const b=document.createElement('button');
   b.type='button';b.className='chip';b.dataset.t=k;b.textContent=TOOLS[k].name;
-  b.onclick=()=>{tool=k;render();};
+  b.onclick=()=>{tool=k;render();waHref();};
   wrap.appendChild(b);
 });
 function render(){
@@ -145,13 +145,14 @@ const fmt=n=>'Rp'+Number(n).toLocaleString('id-ID');
 function digits(){return (nom.value||'').replace(/\D/g,'').slice(0,9);}
 nom.addEventListener('input',()=>{const d=digits();nom.value=d?Number(d).toLocaleString('id-ID'):'';markAmt();});
 document.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{nom.value=Number(b.dataset.amt).toLocaleString('id-ID');markAmt();});
-function markAmt(){const d=digits();document.querySelectorAll('[data-amt]').forEach(b=>b.classList.toggle('on',b.dataset.amt===d));}
-$('btnWa').onclick=()=>{
+function markAmt(){waHref();const d=digits();document.querySelectorAll('[data-amt]').forEach(b=>b.classList.toggle('on',b.dataset.amt===d));}
+function waHref(){
   const d=digits();
   const teks='Halo Pak Choy, saya mau dukung '+TOOLS[tool].name+(d&&Number(d)>0?' sebesar '+fmt(d):' seikhlasnya')+'. Boleh minta QRIS-nya? Terima kasih 🙏';
-  const url=window.bgyWaUrl?bgyWaUrl(teks):'https://wa.me/6285600410357?text='+encodeURIComponent(teks);
-  window.open(url,'_blank','noopener');
-};
+  // Langsung ke api.whatsapp.com (tanpa lompatan wa.me) dan di tab yang sama: lebih cepat terbuka, juga di browser TikTok/IG.
+  $('btnWa').href='https://api.whatsapp.com/send?phone='+(window.BGY_WA||'6285600410357')+'&text='+encodeURIComponent(teks);
+}
+waHref();
 function toggleDark(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');$('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}}
 try{if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');$('darkIcon').setAttribute('href','#i-sun');}}catch(e){}
 function toggleMenu(){const m=$('dropdownMenu');const o=!m.classList.contains('open');m.classList.toggle('open',o);$('menuOverlay').classList.toggle('open',o);}
