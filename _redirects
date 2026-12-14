@@ -1,0 +1,13 @@
+# Pengalihan untuk Cloudflare Pages (padanan "redirects" di vercel.json).
+/walas /catatan-walas/ 301
+/walas/ /catatan-walas/ 301
+/catatan-wali /catatan-walas/ 301
+/catatan-wali/ /catatan-walas/ 301
+/catatan-wali/index.html /catatan-walas/ 301
+/catatan-wali/manifest.json /catatan-walas/ 301
+# File kerja yang tidak untuk publik (di Vercel juga 404)
+/api/*.js /404.html 404
+/supabase/* /404.html 404
+/tests/* /404.html 404
+/vercel.json /404.html 404
+/wrangler.toml /404.html 404

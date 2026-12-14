@@ -1,0 +1,46 @@
+# Header untuk Cloudflare Pages (padanan "headers" di vercel.json; Vercel mengabaikan file ini).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'self' https://bantuguruyuk.web.id https://*.bantuguruyuk.web.id
+
+/admin/*
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'
+
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/lib/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/kokurikuler/contoh/*
+  Cache-Control: public, max-age=604800
+
+/*/sw.js
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/bgy-info.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/kontak.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+/*/manifest.json
+  Cache-Control: public, max-age=3600
+
+/*/cover.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*/cover-kokurikuler.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/guru-cibisd2.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

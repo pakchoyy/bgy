@@ -1,0 +1,5 @@
+# Konfigurasi Cloudflare Pages untuk BGY (situs statis + Pages Functions di /functions).
+name = "bgy"
+pages_build_output_dir = "."
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
