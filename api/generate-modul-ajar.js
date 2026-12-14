@@ -60,7 +60,7 @@ export default async function handler(req, res) {
     process.env.GEMINI_MA5,
     process.env.GEMINI_MA_6
   ].filter((key, index, arr) => key && arr.indexOf(key) === index);
-  const models = (process.env.GEMINI_MA_MODEL || 'gemini-3.6-flash,gemini-2.5-flash,gemini-2.0-flash')
+  const models = (process.env.GEMINI_MA_MODEL || 'gemini-3.6-flash,gemini-2.5-flash,gemini-2.5-flash-lite')
     .split(',')
     .map(model => model.trim())
     .filter(Boolean);
