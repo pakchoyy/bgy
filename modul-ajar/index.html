@@ -404,8 +404,8 @@ footer a{color:inherit;text-decoration:underline;}
         <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> <span id="formTitle">Identitas Modul Ajar</span></div>
 
         <div class="mode-toggle" aria-label="Mode hasil modul ajar">
-          <label class="mode-chip"><input type="radio" name="outputMode" value="prompt" checked onchange="updateOutputModeUI()"/><span><svg class="ic" aria-hidden="true"><use href="#i-soal"/></svg> Buat Prompt</span></label>
-          <label class="mode-chip"><input type="radio" name="outputMode" value="direct" onchange="updateOutputModeUI()"/><span><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Buat Modul Langsung</span></label>
+          <label class="mode-chip"><input type="radio" name="outputMode" value="prompt" onchange="updateOutputModeUI()"/><span><svg class="ic" aria-hidden="true"><use href="#i-soal"/></svg> Buat Prompt</span></label>
+          <label class="mode-chip"><input type="radio" name="outputMode" value="direct" checked onchange="updateOutputModeUI()"/><span><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Buat Modul Langsung</span></label>
         </div>
         <div class="source-note" id="outputModeHelp">Prompt dibuat untuk ditempel ke AI lain.</div>
 
@@ -1314,7 +1314,7 @@ function getAutoTahunAjaran(){
 }
 
 function getOutputMode(){
-  return document.querySelector('input[name="outputMode"]:checked')?.value||'prompt';
+  return document.querySelector('input[name="outputMode"]:checked')?.value||'direct';
 }
 
 function updateOutputModeUI(){
