@@ -1,5 +1,11 @@
-# Konfigurasi Cloudflare Pages untuk BGY (situs statis + Pages Functions di /functions).
+# Konfigurasi Cloudflare Workers untuk BGY (file statis + /api). Vercel mengabaikan file ini.
 name = "bgy"
-pages_build_output_dir = "."
+main = "worker/index.js"
 compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]

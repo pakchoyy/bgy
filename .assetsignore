@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+worker
+api
+supabase
+tests
+wrangler.toml
+vercel.json
+*.md
+.assetsignore
