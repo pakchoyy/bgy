@@ -146,13 +146,22 @@ function digits(){return (nom.value||'').replace(/\D/g,'').slice(0,9);}
 nom.addEventListener('input',()=>{const d=digits();nom.value=d?Number(d).toLocaleString('id-ID'):'';markAmt();});
 document.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{nom.value=Number(b.dataset.amt).toLocaleString('id-ID');markAmt();});
 function markAmt(){waHref();const d=digits();document.querySelectorAll('[data-amt]').forEach(b=>b.classList.toggle('on',b.dataset.amt===d));}
+let waText='';
 function waHref(){
   const d=digits();
-  const teks='Halo Pak Choy, saya mau dukung '+TOOLS[tool].name+(d&&Number(d)>0?' sebesar '+fmt(d):' seikhlasnya')+'. Boleh minta QRIS-nya? Terima kasih 🙏';
-  // Langsung ke api.whatsapp.com (tanpa lompatan wa.me) dan di tab yang sama: lebih cepat terbuka, juga di browser TikTok/IG.
-  $('btnWa').href='https://api.whatsapp.com/send?phone='+(window.BGY_WA||'6285600410357')+'&text='+encodeURIComponent(teks);
+  waText='Halo Pak Choy, saya mau dukung '+TOOLS[tool].name+(d&&Number(d)>0?' sebesar '+fmt(d):' seikhlasnya')+'. Boleh minta QRIS-nya? Terima kasih 🙏';
+  $('btnWa').href='https://wa.me/'+(window.BGY_WA||'6285600410357')+'?text='+encodeURIComponent(waText);
 }
 waHref();
+// Browser dalam aplikasi (TikTok/IG/FB) sering menampilkan halaman "Unduh WhatsApp" alih-alih membuka aplikasinya.
+// Di Android pakai intent:// supaya langsung membuka aplikasi WhatsApp; kalau gagal, jatuh ke wa.me.
+$('btnWa').addEventListener('click',e=>{
+  if(!/android/i.test(navigator.userAgent))return;
+  e.preventDefault();
+  const no=window.BGY_WA||'6285600410357';
+  const fb=$('btnWa').href;
+  location.href='intent://send/?phone='+no+'&text='+encodeURIComponent(waText)+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
+});
 function toggleDark(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');$('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}}
 try{if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');$('darkIcon').setAttribute('href','#i-sun');}}catch(e){}
 function toggleMenu(){const m=$('dropdownMenu');const o=!m.classList.contains('open');m.classList.toggle('open',o);$('menuOverlay').classList.toggle('open',o);}
