@@ -1097,7 +1097,7 @@ body.dark .rk-sheet td.rk-o.rk-fin{color:#5eead4;}
     <div id="rkCadInfo" class="rk-cadinfo"></div>
     <div class="rk-savebt">
       <button type="button" class="btn-sm" onclick="rkCadangan()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Simpan cadangan</button>
-      <label class="btn-sm rk-open"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Buka cadangan<input type="file" accept=".json,application/json" onchange="rkBukaCadangan(this)" hidden/></label>
+      <label class="btn-sm rk-open"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> Buka cadangan<input type="file" onchange="rkBukaCadangan(this)" hidden/></label>
     </div>
   </div>
   <div class="rk-nav">
@@ -2286,10 +2286,18 @@ function rkCadangan(){
   rkkSimpanKini();const idx=rkkIdx();
   const kelas=idx.list.map(x=>{let b={};try{b=JSON.parse(localStorage.getItem(RKK_PRE+x.id)||'{}');}catch(e){}return {meta:x,isi:b};});
   const data={app:'bgy-katrol',versi:3,waktu:new Date().toISOString(),aktif:idx.aktif,kelas};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-  const t=new Date();a.download='cadangan_katrol_nilai_'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  try{localStorage.setItem(RK_CAD_T,String(Date.now()));}catch(e){}rkCadInfo();
-  showToast('Cadangan '+kelas.length+' kelas tersimpan. Buka file ini di HP/laptop lain.');gaEvent('katrol_cadangan',{kelas:kelas.length});
+  const t=new Date();const nama='cadangan_katrol_nilai_'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.json';
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const selesai=()=>{try{localStorage.setItem(RK_CAD_T,String(Date.now()));}catch(e){}rkCadInfo();
+    showToast('Cadangan '+kelas.length+' kelas tersimpan. Buka lewat tombol Buka cadangan di Katrol Nilai.');gaEvent('katrol_cadangan',{kelas:kelas.length});};
+  const unduh=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);selesai();};
+  // Di HP (terutama browser dalam aplikasi TikTok/IG) unduhan file sering diam-diam gagal: pakai menu Bagikan
+  // supaya file bisa langsung dikirim ke WA/Drive/disimpan. Laptop tetap unduh biasa.
+  let file=null;try{file=new File([blob],nama,{type:'application/json'});}catch(e){}
+  const hp=/android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(hp&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'Cadangan Katrol Nilai'}).then(selesai).catch(err=>{if(err&&err.name==='AbortError')return;unduh();});
+  }else unduh();
 }
 function rkCadInfo(){
   const e=rkEl('rkCadInfo');if(!e)return;let t=0;try{t=+localStorage.getItem(RK_CAD_T)||0;}catch(_){}
@@ -2300,7 +2308,7 @@ function rkCadInfo(){
 }
 function rkBukaCadangan(input){
   const f=input.files[0];input.value='';if(!f)return;const rd=new FileReader();
-  rd.onload=async e=>{try{const o=JSON.parse(e.target.result);if(o.app!=='bgy-katrol')throw 0;
+  rd.onload=async e=>{try{const o=JSON.parse(String(e.target.result||'').replace(/^\uFEFF/,'').trim());if(o.app!=='bgy-katrol')throw 0;
     if(o.versi>=3&&Array.isArray(o.kelas)&&o.kelas.length){
       const nm=o.kelas.map(k=>k.meta.nama||'Kelas tanpa nama').slice(0,4).join(', ')+(o.kelas.length>4?', ...':'');
       if(!await rkDialog({judul:'Pakai cadangan '+o.kelas.length+' kelas?',teks:'Isi: '+nm+'. Kelas di cadangan ditambahkan ke perangkat ini. Kelas dengan data yang sama akan diganti isi cadangan.',ok:'Ya, pakai'}))return;
@@ -2311,7 +2319,7 @@ function rkBukaCadangan(input){
     if(!o.data||!Array.isArray(o.data.mapel))throw 0;
     if(!await rkDialog({judul:'Pakai cadangan ini?',teks:'Kelas yang sedang dibuka akan diganti isi cadangan ('+o.data.mapel.length+' mapel).',ok:'Ya, pakai'}))return;
     localStorage.setItem('bgy_katrol_rapor_v1',JSON.stringify(o.pengaturan||{}));localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify(o.data));location.reload();
-  }catch(_){showToast('File cadangan tidak dikenali.');}};rd.readAsText(f);
+  }catch(_){showToast('File ini bukan cadangan Katrol Nilai. Pilih file cadangan_katrol_nilai_....json');}};rd.readAsText(f);
 }
 function rkSimpanData(){rkTandaSimpan();clearTimeout(rkSimpanData._k);rkSimpanData._k=setTimeout(rkkSimpanKini,400);try{localStorage.setItem('bgy_katrol_rapor_v2',JSON.stringify({siswa:RK.siswa.filter((s,r)=>s.nama.trim()||RK.mapel.some(m=>rkAdaNilai((RK.nilai[m.id]||{})[s.id]))),mapel:RK.mapel,nilai:RK.nilai,aktif:RK.aktif}));}catch(e){}}
 function rkMuatData(){
