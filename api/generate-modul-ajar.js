@@ -58,8 +58,12 @@ export default async function handler(req, res) {
     process.env.GEMINI_MA4,
     process.env.GEMINI_MA_5,
     process.env.GEMINI_MA5,
-    process.env.GEMINI_MA_6
+    process.env.GEMINI_MA_6,
+    process.env.GEMINI_MA6
   ].filter((key, index, arr) => key && arr.indexOf(key) === index);
+  // Tahap 2-4 dikirim bersamaan; mulai dari kunci acak supaya tidak semuanya menghantam kunci pertama (limit per menit).
+  const startKey = keys.length ? Math.floor(Math.random() * keys.length) : 0;
+  keys.push(...keys.splice(0, startKey));
   const models = (process.env.GEMINI_MA_MODEL || 'gemini-3.6-flash,gemini-2.5-flash,gemini-2.5-flash-lite')
     .split(',')
     .map(model => model.trim())
