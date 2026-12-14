@@ -153,15 +153,7 @@ function waHref(){
   $('btnWa').href='https://wa.me/'+(window.BGY_WA||'6285600410357')+'?text='+encodeURIComponent(waText);
 }
 waHref();
-// Browser dalam aplikasi (TikTok/IG/FB) sering menampilkan halaman "Unduh WhatsApp" alih-alih membuka aplikasinya.
-// Di Android pakai intent:// supaya langsung membuka aplikasi WhatsApp; kalau gagal, jatuh ke wa.me.
-$('btnWa').addEventListener('click',e=>{
-  if(!/android/i.test(navigator.userAgent))return;
-  e.preventDefault();
-  const no=window.BGY_WA||'6285600410357';
-  const fb=$('btnWa').href;
-  location.href='intent://send/?phone='+no+'&text='+encodeURIComponent(waText)+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
-});
+// Link biasa ke wa.me di tab yang sama: browser dalam aplikasi (TikTok/IG) mengenali wa.me dan membuka WhatsApp.
 function toggleDark(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');$('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}}
 try{if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');$('darkIcon').setAttribute('href','#i-sun');}}catch(e){}
 function toggleMenu(){const m=$('dropdownMenu');const o=!m.classList.contains('open');m.classList.toggle('open',o);$('menuOverlay').classList.toggle('open',o);}
