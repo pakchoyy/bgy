@@ -217,19 +217,22 @@
     window.installApp = function () { hide(); doInstall(); };
   }
 
-  /* Banner "Install" bawaan tiap halaman (#installPopup / #installBanner): maks 1x per 7 hari untuk SEMUA tools,
-     dan tidak muncul bila sudah terinstall. Halaman cukup menambah class "show", di sini disaring. */
-  var INSTALL_GAP_DAYS = 7;
+  /* Banner "Install" bawaan tiap halaman (#installPopup / #installBanner): maks 1x per hari untuk SEMUA tools,
+     dan tidak muncul bila sudah terinstall. Halaman menambah class "show" (atau membuang class "hidden"), di sini disaring. */
+  var INSTALL_GAP_DAYS = 1;
   function limitInstallBanner() {
     ['installPopup', 'installBanner'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el || !('MutationObserver' in window)) return;
+      var usesHidden = el.classList.contains('hidden');
+      var visible = function () { return usesHidden ? !el.classList.contains('hidden') : el.classList.contains('show'); };
+      var hideEl = function () { if (usesHidden) el.classList.add('hidden'); else el.classList.remove('show'); };
       var check = function () {
-        if (!el.classList.contains('show')) return;
+        if (!visible()) return;
         var last = 0;
         try { last = Number(localStorage.getItem('bgy_install_banner_last') || 0); } catch (e) {}
         if (isStandalone() || wasInstalled() || (last && Date.now() - last < INSTALL_GAP_DAYS * 864e5 && !el._bgyOk)) {
-          el.classList.remove('show');
+          hideEl();
           return;
         }
         el._bgyOk = true;
