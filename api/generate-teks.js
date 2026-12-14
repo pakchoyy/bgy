@@ -48,7 +48,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Terlalu banyak permintaan. Tunggu satu menit lalu coba lagi.' });
   }
 
-  const keys = [process.env.GEMINI_TEKS_1, process.env.GEMINI_TEKS_2, process.env.GEMINI_TEKS_3]
+  const keys = [process.env.GEMINI_TEKS_1, process.env.GEMINI_TEKS_2, process.env.GEMINI_TEKS_3, process.env.GEMINI_TEKS1, process.env.GEMINI_TEKS2, process.env.GEMINI_TEKS3]
     .filter((k, i, arr) => k && arr.indexOf(k) === i);
   const models = (process.env.GEMINI_TEKS_MODEL || 'gemini-2.5-flash,gemini-2.5-flash-lite')
     .split(',').map(m => m.trim()).filter(Boolean);

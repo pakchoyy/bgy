@@ -56,7 +56,13 @@ export default async function handler(req, res) {
     process.env.GEMINI_SOAL_3,
     process.env.GEMINI_SOAL_4,
     process.env.GEMINI_SOAL_5,
-    process.env.GEMINI_SOAL_6
+    process.env.GEMINI_SOAL_6,
+    process.env.GEMINI_SOAL1,
+    process.env.GEMINI_SOAL2,
+    process.env.GEMINI_SOAL3,
+    process.env.GEMINI_SOAL4,
+    process.env.GEMINI_SOAL5,
+    process.env.GEMINI_SOAL6
   ];
   const models = (process.env.GEMINI_SOAL_MODEL || 'gemini-3.6-flash,gemini-2.5-flash,gemini-2.0-flash')
     .split(',')
