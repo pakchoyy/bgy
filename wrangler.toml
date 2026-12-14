@@ -3,6 +3,7 @@ name = "bgy"
 main = "worker/index.js"
 compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
+keep_vars = true
 
 [assets]
 directory = "."
@@ -11,7 +12,6 @@ not_found_handling = "404-page"
 run_worker_first = ["/api/*"]
 
 # Variabel biasa (bukan rahasia). Kunci Gemini disimpan sebagai Secret di dashboard Cloudflare.
-keep_vars = true
 
 [vars]
 BGY_ALLOWED_ORIGINS = "https://bantuguruyuk.web.id,https://www.bantuguruyuk.web.id,https://bgy.pulsachoy.workers.dev"
