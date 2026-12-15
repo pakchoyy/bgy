@@ -131,7 +131,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .cw-mode button.on{border-color:var(--blue);background:rgba(14,165,160,.12);color:var(--accent)}
 .cw-mode .ic{width:16px;height:16px}
 @media(max-width:400px){.cw-mode button{font-size:.75rem;flex-direction:column;gap:2px}}
-body.eks .cw-stepper,body.eks #cwHead,body.eks #cardIsi,body.eks #cardHasil,body.eks #cardKoku{display:none!important}
+body.eks #cardIsi,body.eks #cardHasil,body.eks #cardKoku{display:none!important}
 .ek-row{border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 0}
 .ek-row b{font-size:.875rem}
 .ek-nil{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
@@ -142,7 +142,7 @@ body.eks .cw-stepper,body.eks #cwHead,body.eks #cardIsi,body.eks #cardHasil,body
 .ek-out button{min-width:40px;min-height:40px;border:0;background:none;color:var(--accent);cursor:pointer}
 .ek-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #cardKoku .kk-s2,#cardKoku .kk-s3,#cardKoku .kk-s4{display:none}#cardKoku[data-kl="2"] .kk-s2,#cardKoku[data-kl="3"] .kk-s3,#cardKoku[data-kl="4"] .kk-s4{display:block}
-.cw-stepper li.kk4{display:none}body.koku .cw-stepper ol{grid-template-columns:repeat(4,1fr)}body.koku .cw-stepper li.kk4{display:block}body.koku .cw-stepper ol::before{left:12%;right:12%}
+.cw-stepper li.kk4{display:none}body.eks .cw-stepper ol{grid-template-columns:repeat(4,1fr)}body.eks .cw-stepper li.kk4{display:block}body.eks .cw-stepper ol::before{left:12%;right:12%}#cardEks[data-k="2"] .ek3,#cardEks[data-k="2"] .ek4,#cardEks[data-k="3"] .ek2,#cardEks[data-k="3"] .ek4,#cardEks[data-k="4"] .ek2,#cardEks[data-k="4"] .ek3{display:none!important}.ek-act>*{margin:0!important;min-height:44px;width:100%}.ek-sum{font-size:.8125rem;margin:0 0 8px;padding-left:18px}#ekLainBox[hidden]{display:none!important}.ek-act .btn-primary,.ek-act .btn-sec{min-height:48px;padding:8px 12px;font-size:.875rem}body.koku .cw-stepper ol{grid-template-columns:repeat(4,1fr)}body.koku .cw-stepper li.kk4{display:block}body.koku .cw-stepper ol::before{left:12%;right:12%}
 .kk-keg{display:grid;gap:8px;margin-top:6px}.kk-keg label{font-size:.8125rem;font-weight:700}.kk-keg input{margin-top:4px}
 .kk-sum{font-size:.8125rem;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);margin:0 0 10px}
 .kk-baru{font-size:.75rem;font-weight:800;padding:2px 7px;border-radius:999px;background:#f59e0b;color:#111827}
@@ -420,19 +420,29 @@ body.dark .tag.w{color:#fcd34d;}
         <button class="btn-sec" type="button" onclick="window.bgyShare?bgyShare():null"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg> Bagikan</button>
       </div>
     </div>
-    <div class="card" id="cardEks" hidden>
-      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Deskripsi Ekstrakurikuler</div>
-      <p style="font-size:.8125rem;margin:0 0 10px">Pilih ekskul, lalu ketuk nilai tiap siswa. Bisa diisi untuk beberapa ekskul. Deskripsi langsung jadi, tinggal salin ke e-Rapor.</p>
+    <div class="card" id="cardEks" hidden data-k="2">
+      <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> <span id="ekJudul">Deskripsi Ekstrakurikuler</span></div>
+      <div class="ek2">
       <label class="lb" for="ekJenis">Ekstrakurikuler</label>
       <select id="ekJenis" onchange="ekSet()"></select>
-      <div class="kk-add" id="ekLainBox" hidden style="margin-top:6px"><input type="text" id="ekLain" maxlength="30" placeholder="Nama ekskul, mis. Robotik" aria-label="Nama ekskul lain" oninput="ekD().lain=this.value.replace(/\s+/g,' ').trim();simpan();ekRender(1)"/></div>
-      <div id="ekGolBox"><label class="lb" for="ekGol" style="margin-top:10px">Golongan</label>
-      <select id="ekGol" onchange="ekSet()"><option value="mula">Siaga Mula (kelas 1)</option><option value="bantu">Siaga Bantu (kelas 2)</option><option value="tata">Siaga Tata (kelas 3)</option><option value="ramu">Penggalang Ramu (kelas 4)</option><option value="rakit">Penggalang Rakit (kelas 5)</option><option value="terap">Penggalang Terap (kelas 6 / SMP)</option></select></div>
-      <label class="lb" style="margin-top:10px">Isi cepat semua siswa</label>
+      <div class="kk-add" id="ekLainBox" hidden style="margin-top:6px"><input type="text" id="ekLain" maxlength="30" placeholder="Nama ekskul, mis. Robotik" aria-label="Nama ekskul lain" oninput="ekD().lain=this.value.replace(/\s+/g,' ').trim();simpan();"/></div>
+      <div id="ekGolBox"><label class="lb" for="ekGol" style="margin-top:10px">Golongan Pramuka</label>
+      <select id="ekGol" onchange="ekD().golM=1;ekSet()"><option value="mula">Siaga Mula (kelas 1)</option><option value="bantu">Siaga Bantu (kelas 2)</option><option value="tata">Siaga Tata (kelas 3)</option><option value="ramu">Penggalang Ramu (kelas 4)</option><option value="rakit">Penggalang Rakit (kelas 5)</option><option value="terap">Penggalang Terap (kelas 6 / SMP)</option><option value="tegak">Penegak (SMA/SMK)</option></select>
+      <p class="ek-sum" id="ekGolInfo" style="padding:0;margin-top:6px"></p></div>
+      <div class="ek-act"><button class="btn-sec" type="button" onclick="EK_NAMA=1;aturLangkah()"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Daftar siswa</button><button class="btn-primary" type="button" onclick="ekLangkah(3)">Lanjut isi nilai <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+      </div>
+      <div class="ek3">
+      <label class="lb">Isi cepat semua siswa</label>
       <div class="ek-nil" id="ekSemua"><button type="button" data-ea="SB">Sangat Baik</button><button type="button" data-ea="B">Baik</button><button type="button" data-ea="C">Cukup</button><button type="button" data-ea="K">Kurang</button></div>
       <div id="ekList"></div>
+      <div class="ek-act"><button class="btn-sec" type="button" onclick="ekLangkah(2)"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg> Ganti ekskul</button><button class="btn-primary" type="button" onclick="ekLangkah(4)">Lanjut download <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+      </div>
+      <div class="ek4">
+      <p style="font-size:.8125rem;margin:0 0 6px">Ekskul yang sudah diisi:</p>
+      <ul class="ek-sum" id="ekRingkas"></ul>
       <div class="ek-act"><button class="btn-sec" type="button" onclick="ekSalinSemua()"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin semua</button><button class="btn-primary" type="button" onclick="ekExcel()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Download Excel</button></div>
-      <button class="btn-sec" type="button" style="width:100%;margin-top:8px" onclick="EK_NAMA=1;aturLangkah();window.scrollTo({top:0})"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Ubah daftar siswa</button>
+      <button class="btn-sec" type="button" style="width:100%;margin-top:8px" onclick="ekLangkah(2)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Isi ekskul lain</button>
+      </div>
     </div>
     <div class="card" id="cardKoku" hidden>
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-sprout"/></svg> Deskripsi kokurikuler</div>
@@ -1011,11 +1021,12 @@ try{if(location.hash==='#kokurikuler'||(!location.hash&&localStorage.getItem('bg
 window.addEventListener('hashchange',()=>{if(location.hash==='#kokurikuler'&&MODE!=='koku')kkMode('koku');});
 
 /* ── Ekskul Pramuka (bank kalimat, tanpa AI) ── */
-const EK_G={mula:['Siaga Mula','mengenal Dwi Satya dan Dwi Darma, salam Pramuka, serta tepuk Pramuka','baris-berbaris sederhana dan menyanyikan lagu Pramuka'],
- bantu:['Siaga Bantu','mengamalkan Dwi Darma, memakai seragam dan atribut Pramuka dengan rapi','simpul dasar tali-temali dan permainan regu dalam barung'],
+const EK_G={mula:['Siaga Mula','mengenal Dwi Satya dan Dwi Darma, salam Pramuka, serta tepuk Pramuka','melakukan baris-berbaris sederhana dan menyanyikan lagu Pramuka'],
+ bantu:['Siaga Bantu','mengamalkan Dwi Darma, memakai seragam dan atribut Pramuka dengan rapi','membuat simpul dasar tali-temali dan bermain bersama dalam barung'],
  tata:['Siaga Tata','memahami lambang Pramuka, arah mata angin, dan simpul tali-temali','bekerja sama dalam barung serta menolong teman'],
- ramu:['Penggalang Ramu','memahami Dasa Darma, sandi sederhana, dan simpul serta ikatan','baris-berbaris dan kerja sama dalam regu'],
- rakit:['Penggalang Rakit','mengamalkan Dasa Darma, membaca kompas dan peta sederhana, serta tali-temali','memimpin dan bekerja sama dalam kegiatan regu'],
+ ramu:['Penggalang Ramu','memahami Dasa Darma, sandi sederhana, dan simpul serta ikatan','melakukan baris-berbaris dan bekerja sama dalam regu'],
+ rakit:['Penggalang Rakit','mengamalkan Dasa Darma, membaca kompas, serta membuat tali-temali','memimpin dan bekerja sama dalam kegiatan regu'],
+ tegak:['Penegak','mengamalkan Trisatya dan Dasa Darma, merencanakan kegiatan, dan memimpin rapat ambalan','berkemah, melakukan bakti masyarakat, dan membina adik tingkat'],
  terap:['Penggalang Terap','menerapkan Dasa Darma, pionering, semaphore, dan P3K sederhana','berkemah, memimpin regu, dan menjadi teladan bagi adik tingkat']};
 let EK_NAMA=0;const EK_X={pramuka:['Pramuka'],
  tari:['Tari','menguasai gerak dasar dan ragam tari daerah','menampilkan tarian dengan luwes, kompak, dan ekspresif'],
@@ -1042,16 +1053,18 @@ let EK_NAMA=0;const EK_X={pramuka:['Pramuka'],
  catur:['Catur','memahami langkah buah catur dan strategi dasar','berpikir teliti dan sportif saat bertanding'],
  lain:['Lainnya','menguasai materi latihan','menerapkan keterampilan yang dipelajari']};
 const EK_L={SB:'Sangat Baik',B:'Baik',C:'Cukup',K:'Kurang'};
-const EK_A={SB:['sangat aktif','sangat bersemangat','sangat antusias'],B:['aktif','bersemangat','rajin'],C:['cukup aktif','cukup bersemangat','cukup rajin'],K:['kurang aktif','belum rutin','masih kurang aktif']};
-const EK_K={SB:['dan mampu {a} dengan sangat baik','serta terampil dalam {a}'],B:['dan mampu {a} dengan baik','serta melaksanakan {a} dengan baik'],C:['dan cukup mampu {a}','namun masih perlu bimbingan dalam {a}'],K:['dan perlu bimbingan dalam {a}','sehingga perlu motivasi untuk {a}']};
+const EK_A={SB:['sangat aktif','sangat bersemangat','sangat antusias'],B:['aktif','bersemangat','rajin'],C:['cukup aktif','cukup bersemangat','cukup rajin'],K:['kurang aktif','kurang rutin','belum aktif']};
+const EK_K={SB:['dan sangat mampu {a}','serta terampil {a}'],B:['dan mampu {a} dengan baik','serta sudah dapat {a}'],C:['dan cukup mampu {a}, tetapi masih perlu bimbingan','serta mulai dapat {a} dengan bimbingan'],K:['dan belum mampu {a} sehingga perlu bimbingan','dan masih perlu bimbingan untuk {a}']};
 const EK_S={SB:['Menunjukkan sikap disiplin, mandiri, dan bertanggung jawab.','Menjadi teladan dalam kedisiplinan dan kerja sama.','Percaya diri, peduli, dan suka menolong teman.'],B:['Menunjukkan sikap disiplin dan bertanggung jawab.','Mampu bekerja sama dengan teman.','Bersikap sopan dan peduli kepada teman.'],C:['Perlu meningkatkan kedisiplinan dan keberanian tampil.','Perlu lebih percaya diri saat kegiatan.','Perlu meningkatkan kerja sama dalam kelompok.'],K:['Perlu meningkatkan kehadiran dan kedisiplinan.','Perlu dorongan agar lebih percaya diri dan bertanggung jawab.','Diharapkan lebih rutin mengikuti latihan.']};
 function ekD(){D.eks=D.eks||{gol:'tata'};if(!D.eks.j)D.eks.j='pramuka';return D.eks;}
 function ekNm(j){return j==='lain'?(ekD().lain||'Lainnya'):EK_X[j][0];}
 function ekV(s,j){s.ekv=s.ekv||{};if(s.ek&&!s.ekv.pramuka){s.ekv.pramuka=s.ek;}delete s.ek;return s.ekv[j||ekD().j];}
 function ekTeks(s,i,j){j=j||ekD().j;const r=ekV(s,j);if(!r)return'';const v=EK_L[r]?r:'B',h=(i*7+s.nama.length+j.length)%6;const g=j==='pramuka'?['Pramuka '+(EK_G[ekD().gol]||EK_G.tata)[0],(EK_G[ekD().gol]||EK_G.tata)[1],(EK_G[ekD().gol]||EK_G.tata)[2]]:[ekNm(j),EK_X[j][1],EK_X[j][2]];
  const kalimat='Ananda '+EK_A[v][h%3]+' mengikuti kegiatan '+g[0]+' '+EK_K[v][h%2].replace('{a}',h%2?g[2]:g[1])+'. '+EK_S[v][(h+1)%3];return kalimat;}
-function ekRender(q){const E=ekD();if(!q){$('ekJenis').innerHTML=Object.keys(EK_X).map(k=>`<option value="${k}">${k==='lain'?'Lainnya (ketik sendiri)':EK_X[k][0]}${D.sis.some(s=>s.ekv&&s.ekv[k])?' ✓':''}</option>`).join('');$('ekJenis').value=E.j;$('ekLain').value=E.lain||'';}$('ekGol').value=E.gol;$('ekGolBox').hidden=E.j!=='pramuka';$('ekLainBox').hidden=E.j!=='lain';
+function ekRender(q){const E=ekD();if(!q){$('ekJenis').innerHTML=Object.keys(EK_X).map(k=>`<option value="${k}">${k==='lain'?'Lainnya (ketik sendiri)':EK_X[k][0]}${D.sis.some(s=>s.ekv&&s.ekv[k])?' ✓':''}</option>`).join('');$('ekJenis').value=E.j;$('ekLain').value=E.lain||'';}ekGolAuto();$('ekGol').value=E.gol;$('ekGolInfo').textContent=E.golM?'':'Dipilih otomatis dari kelas'+(D.kelas?' '+D.kelas:'')+'. Bisa diganti.';$('ekJudul').textContent=EKL===2?'Pilih ekstrakurikuler':EKL===3?'Nilai '+ekNm(E.j)+(E.j==='pramuka'?' '+(EK_G[E.gol]||EK_G.tata)[0]:''):'Download deskripsi';$('cardEks').dataset.k=EKL;$('ekRingkas').innerHTML=Object.keys(EK_X).map(k=>{const n=D.sis.filter(s=>ekV(s,k)).length;return n?`<li>${esc(k==='pramuka'?'Pramuka':ekNm(k))}: ${n} siswa</li>`:''}).join('')||'<li>Belum ada. Isi nilai dulu.</li>';$('ekGolBox').hidden=E.j!=='pramuka';$('ekLainBox').hidden=E.j!=='lain';
  $('ekList').innerHTML=D.sis.map((s,i)=>{const t=ekTeks(s,i);return `<div class="ek-row"><b>${i+1}. ${esc(s.nama)}</b><div class="ek-nil">${Object.keys(EK_L).map(k=>`<button type="button" data-ek="${i}" data-v="${k}" class="${ekV(s)===k?'on':''}" aria-pressed="${ekV(s)===k}">${EK_L[k]}</button>`).join('')}</div>${t?`<div class="ek-out"><span>${esc(t)}<small>${t.length} karakter</small></span><button type="button" data-ekc="${i}" aria-label="Salin deskripsi ${esc(s.nama)}"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button></div>`:''}</div>`;}).join('')||'<p>Belum ada siswa.</p>';}
+function ekGolAuto(){const E=ekD();if(E.golM)return;const n=nomorKelas(),g=D.gaya;E.gol=n?(['','mula','bantu','tata','ramu','rakit','terap','terap','terap','terap','tegak','tegak','tegak'][n]||'tata'):g==='rendah'?'bantu':g==='tinggi'?'ramu':g==='smp'?'terap':g==='sma'?'tegak':E.gol||'tata';}
+let EKL=2;function ekLangkah(n){if(n>2&&!D.sis.length)n=1;if(n===1){EK_NAMA=1;}else EK_NAMA=0;EKL=n;aturLangkah();window.scrollTo({top:0,behavior:'smooth'});}
 function ekSet(){ekD().gol=$('ekGol').value;ekD().j=$('ekJenis').value;simpan();ekRender();}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ek],[data-ea],[data-ekc]');if(!b)return;
  if(b.dataset.ekc!==undefined){const i=+b.dataset.ekc;if(await salinTeks(ekTeks(D.sis[i],i)))toast('Deskripsi '+sapa(D.sis[i].nama)+' disalin.');return;}
@@ -1064,10 +1077,13 @@ async function ekExcel(){const rows=[['No','Nama','Ekstrakurikuler','Nilai','Des
  const _al2=aturLangkah;aturLangkah=function(){const x=MODE==='eks';document.body.classList.toggle('eks',x);$('mdEks').classList.toggle('on',x);$('mdEks').setAttribute('aria-pressed',x);
   if(!x){$('cardEks').hidden=true;_al2();return;}
   $('mdWalas').classList.remove('on');$('mdKoku').classList.remove('on');document.body.classList.remove('koku');
-  const ada=D.sis.length>0&&!EK_NAMA;$('cardNama').hidden=ada;$('cardEks').hidden=!ada;$('cardKoku').hidden=true;$('cardIsi').hidden=true;$('cardHasil').hidden=true;$('lokalNote').hidden=false;
-  if(!ada){const nb=$('namaRingkas')&&$('namaRingkas').querySelector('.btn-primary');if(nb){nb.textContent='Lanjut isi ekskul';nb.onclick=()=>{EK_NAMA=0;aturLangkah();};}}else ekRender();};
- const _pn2=pakaiNama;pakaiNama=function(){_pn2.apply(this,arguments);if(MODE==='eks'){EK_NAMA=0;aturLangkah();}};
+  const sis=D.sis.length>0;if(!sis)EK_NAMA=1;const ada=sis&&!EK_NAMA,cur=ada?EKL:1,isi=D.sis.some(s=>s.ekv&&Object.values(s.ekv).some(Boolean));const LB={1:'Daftar siswa',2:'Pilih ekskul',3:'Isi nilai',4:'Download'},HD={1:['Langkah 1: Masukkan nama siswa','Daftar siswanya sama dengan Catatan Wali Kelas. Isi kelas dan jenjang supaya golongan Pramuka terpilih otomatis.'],2:['Langkah 2: Pilih ekstrakurikuler','Pilih ekskulnya. Untuk Pramuka, golongan mengikuti kelas.'],3:['Langkah 3: Ketuk nilai tiap siswa','Pakai isi cepat, lalu ubah siswa yang berbeda. Siswa yang tidak ikut biarkan kosong.'],4:['Langkah 4: Download hasilnya','Download Excel memuat semua ekskul. Salin semua menyalin ekskul yang sedang dipilih.']};
+  document.querySelectorAll('.cw-stepper [data-step]').forEach(b=>{const n=+b.dataset.step,t=b.lastChild;if(t&&t.nodeType===3)t.nodeValue=LB[n];const ok=n===1?sis:n===2?sis:n===3?isi:false;b.disabled=n>1&&!sis;b.classList.toggle('cur',n===cur);b.classList.toggle('ok',ok&&n!==cur);b.classList.remove('x');b.querySelector('.cw-sc').innerHTML=ok&&n!==cur?'<svg class="ic" aria-hidden="true" style="width:16px;height:16px"><use href="#i-check"/></svg>':n;if(n===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  $('cwHead').innerHTML=`<b>${HD[cur][0]}</b><p>${HD[cur][1]}</p>`;$('cardNama').hidden=ada;$('cardEks').hidden=!ada;$('cardKoku').hidden=true;$('cardIsi').hidden=true;$('cardHasil').hidden=true;$('lokalNote').hidden=cur!==1&&cur!==4;
+  if(!ada){const nb=$('namaRingkas')&&$('namaRingkas').querySelector('.btn-primary');if(nb){nb.textContent='Lanjut isi ekskul';nb.onclick=()=>ekLangkah(2);}}else ekRender();};
+ const _pn2=pakaiNama;pakaiNama=function(){_pn2.apply(this,arguments);if(MODE==='eks'&&D.sis.length)ekLangkah(2);};
  try{if(location.hash==='#ekskul'||(!location.hash&&localStorage.getItem('bgy_catatan_mode')==='eks'))MODE='eks';}catch(e){}
+ document.addEventListener('click',e=>{if(MODE!=='eks')return;const b=e.target.closest('.cw-stepper [data-step]');if(!b||b.disabled)return;e.stopImmediatePropagation();ekLangkah(+b.dataset.step);},true);
  window.addEventListener('hashchange',()=>{if(location.hash==='#ekskul'&&MODE!=='eks')kkMode('eks');});}
 tampil();
 
