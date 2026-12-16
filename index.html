@@ -143,7 +143,7 @@ body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 9
 .fan a:nth-child(4){transform:rotate(7deg) translateY(18px)}
 .fan a:nth-child(5){transform:rotate(14deg) translateY(56px)}
 @media(hover:hover){.fan a:hover{transform:translateY(-10px) rotate(0)!important;z-index:3}}
-@media(max-width:560px){.hero{padding-top:20px}.lead{font-size:1rem;margin-bottom:16px}.ctas .pill{min-height:48px}.trust{margin-top:10px}.stats{margin-top:14px}.stats a{min-height:60px;padding:6px 8px}.fan{height:190px;margin-top:22px}.fan a{width:100px;border-radius:14px;border-width:3px;margin:0 -20px}.fan a:nth-child(1),.fan a:nth-child(5){transform:rotate(-12deg) translateY(40px)}.fan a:nth-child(5){transform:rotate(12deg) translateY(40px)}.fan a:active{transform:translateY(-8px) rotate(0)!important;z-index:3}}
+@media(max-width:560px){.hero{padding-top:20px}.lead{font-size:1rem;margin-bottom:16px}.ctas .pill{min-height:48px}.trust{margin-top:10px}.stats{margin-top:14px}.stats a{min-height:60px;padding:6px 8px}.fan{height:200px;margin-top:34px;touch-action:pan-y}.fan a.up{transform:translateY(-14px) rotate(0) scale(1.06)!important;z-index:4;box-shadow:0 22px 44px rgba(10,40,40,.3)}.fan a{width:100px;border-radius:14px;border-width:3px;margin:0 -20px}.fan a:nth-child(1),.fan a:nth-child(5){transform:rotate(-12deg) translateY(40px)}.fan a:nth-child(5){transform:rotate(12deg) translateY(40px)}.fan a:active{transform:translateY(-8px) rotate(0)!important;z-index:3}}
 @media(prefers-reduced-motion:reduce){.fan a{transition:none}}
 /* sections */
 section.s{padding:64px 0}
@@ -509,6 +509,14 @@ function recent(){let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}ca
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.closest('#recentList'))return;const t=T.find(t=>{try{return new URL(t[1],location.href).href.replace(/\/$/,'')===a.href.replace(/[?#].*$/,'').replace(/\/$/,'')}catch(_){return false}});if(!t)return;
  let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(_){}it=[{name:t[0],icon:'',href:a.href},...it.filter(o=>o.href!==a.href)].slice(0,4);try{localStorage.setItem(RK,JSON.stringify(it))}catch(_){}},true);
 recent();
+
+// HP: geser jari di atas screenshot, kartu yang disentuh terangkat seperti hover di laptop
+(function(){const f=document.querySelector('.fan');if(!f)return;let aktif=null;
+const set=el=>{if(aktif===el)return;if(aktif)aktif.classList.remove('up');aktif=el;if(el)el.classList.add('up')};
+const ambil=e=>{const t=e.touches?e.touches[0]:e;const el=document.elementFromPoint(t.clientX,t.clientY);return el&&el.closest('.fan a')};
+f.addEventListener('touchstart',e=>set(ambil(e)),{passive:true});
+f.addEventListener('touchmove',e=>set(ambil(e)),{passive:true});
+f.addEventListener('touchend',()=>setTimeout(()=>set(null),350));})();
 // install (bgy-info.js membatasi 1x sehari lewat #installBanner)
 let dp=null;const iso=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const sa=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function tawar(){if(sa())return;try{if(sessionStorage.getItem('install-dismissed'))return}catch(e){}if(iso){document.querySelector('#installBanner small').textContent='Di Safari: tekan Bagikan, lalu "Tambahkan ke Layar Utama".';$('instYa').hidden=true;}setTimeout(()=>$('installBanner').classList.remove('hidden'),1200);}
