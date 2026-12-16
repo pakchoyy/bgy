@@ -163,7 +163,7 @@ body.dark .item .ico{color:#5eead4}
 .item:hover .go .ic{transform:translateX(3px)}.go .ic{transition:transform .2s;width:18px;height:18px}
 /* how */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.steps button{transition:transform .2s,box-shadow .2s,border-color .2s;width:100%;min-height:76px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;font-weight:700;font-size:.875rem;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.steps button[aria-selected=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}.steps button:active{transform:scale(.97)}
+.steps button{transition:transform .2s,box-shadow .2s,border-color .2s;width:100%;min-height:76px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;font-weight:700;font-size:.875rem;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.steps button[aria-pressed=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}.steps button:active{transform:scale(.97)}
 .stepinfo{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:.9375rem;animation:fadeUp .35s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--sun);color:#3d2c00;font-size:.875rem}
 /* creator */
@@ -251,7 +251,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 .recent{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.recent::-webkit-scrollbar{display:none}
 .recent a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.875rem;text-decoration:none}
 .recent a .ic{width:18px;height:18px;color:var(--teal2)}
-.stats-bawah{position:relative;z-index:3;margin-top:18px!important;padding-bottom:8px}@media(max-width:560px){.stats-bawah{margin-top:52px!important}}.stats-bawah a{background:linear-gradient(145deg,#0ea5a0,#0b7f7b)!important;border-color:transparent!important;color:#e6fffb!important;box-shadow:0 12px 26px -12px rgba(11,127,123,.6)}.stats-bawah a b{color:#fff!important}.stats-bawah a:nth-child(2){background:linear-gradient(145deg,#ffd166,#f4b63f)!important;color:#5a3d00!important}.stats-bawah a:nth-child(2) b{color:#3d2c00!important}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:20px auto 0}
+.stats-bawah{position:relative;z-index:3;margin-top:18px!important;padding-bottom:8px}@media(max-width:560px){.stats-bawah{margin-top:52px!important}}.stats-bawah a{background:var(--card)!important;box-shadow:0 10px 26px -14px rgba(10,40,40,.3)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:20px auto 0}
 .stats a{display:flex;flex-direction:column;justify-content:center;min-height:72px;text-decoration:none;transition:transform .15s}.stats a:active{transform:scale(.97)}.stats span,.stats a{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:.8125rem;color:var(--soft)}
 .stats b{display:block;font-size:1.125rem;color:var(--ink);letter-spacing:-.02em}
 .inst{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--teal);border-radius:22px;padding:16px;margin:0 0 20px}
@@ -355,7 +355,7 @@ html{scroll-behavior:smooth}
  <section class="s" style="padding-top:0">
   <div class="wrap">
    <p class="label">Cara pakai</p>
-   <ol class="steps" role="tablist"><li><button type="button" role="tab" aria-selected="true" data-i="0"><b>1</b>Pilih tool</button></li><li><button type="button" role="tab" aria-selected="false" data-i="1"><b>2</b>Isi seperlunya</button></li><li><button type="button" role="tab" aria-selected="false" data-i="2"><b>3</b>Salin / unduh</button></li></ol>
+   <ol class="steps"><li><button type="button" aria-pressed="true" data-i="0"><b>1</b>Pilih tool</button></li><li><button type="button" aria-pressed="false" data-i="1"><b>2</b>Isi seperlunya</button></li><li><button type="button" aria-pressed="false" data-i="2"><b>3</b>Salin / unduh</button></li></ol>
    <p class="stepinfo" id="stepInfo" role="tabpanel">Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.</p>
     </div>
  </section>
@@ -366,7 +366,7 @@ html{scroll-behavior:smooth}
    <h2>Kata guru yang sudah pakai.</h2>
    <p class="tsum"><span class="st" id="tAvgS" style="color:#f59e0b;letter-spacing:2px"></span><span id="tAvg"></span><button class="pill ghost" type="button" id="tulis" hidden style="min-height:40px">Tulis ulasan</button></p>
   </div>
-  <div class="testi"><div class="ttrack" id="tTrack"></div></div>
+  <div class="testi" tabindex="0" role="region" aria-label="Ulasan guru, bisa digeser"><div class="ttrack" id="tTrack"></div></div>
  </section>
 
  <section class="s" style="padding-top:0">
@@ -483,7 +483,7 @@ document.querySelectorAll('.top .pill[href="#semua"]').forEach(a=>a.onclick=e=>{
 
 // cara pakai: kartu bisa diketuk
 (function(){const INFO=['Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.','Pilih kelas, mapel, dan isi data seperlunya. Banyak tool punya tombol contoh supaya cepat paham.','Hasil bisa disalin, dibagikan ke WA, atau diunduh jadi Word, Excel, atau PDF. Data tersimpan di HP sendiri.'];
-document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.steps button').forEach(x=>x.setAttribute('aria-selected',x===b));const el=$('stepInfo');el.textContent=INFO[b.dataset.i];el.style.animation='none';el.offsetWidth;el.style.animation='';});})();
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.steps button').forEach(x=>x.setAttribute('aria-pressed',x===b));const el=$('stepInfo');el.textContent=INFO[b.dataset.i];el.style.animation='none';el.offsetWidth;el.style.animation='';});})();
 // donasi QRIS (diatur di /admin > Promo > Traktir)
 $('donasi').onclick=()=>{if(window.bgyTraktir)bgyTraktir('home');else location.href='/dukung/';};
 // efek muncul halus saat digulir

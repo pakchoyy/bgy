@@ -19,3 +19,13 @@ input[type=file]{min-height:40px;font-size:.875rem!important}
 .jenjang-chip{min-height:40px}
 .cb-label,.check-row{min-height:40px;align-items:center}
 .lnk{min-height:40px}
+/* kontras teks (WCAG AA) di mode terang */
+body:not(.dark){--blue:#0a7470}
+body:not(.dark) .hint-bar span,body:not(.dark) #mdWalas,body:not(.dark) #mode-rapor b,body:not(.dark) label > small{color:#0a5f6b!important}
+body:not(.dark) .jenjang-chip span{color:#0a6662}
+body:not(.dark) #limitInfo[style*="059669"],body:not(.dark) #rkSaved{color:#047857!important}
+body:not(.dark) #limitInfo[style*="d97706"]{color:#b45309!important}
+body:not(.dark) #limitInfo{filter:brightness(.8)}
+body:not(.dark) #opsiNote,body:not(.dark) .row-3 label > span,body:not(.dark) .hint-box strong,body:not(.dark) .pdf-hint b{color:#0a5f6b!important}
+#tabKodeBtn{background:#b45309!important}
+.btn-chatgpt{background:#0b7a5e!important}

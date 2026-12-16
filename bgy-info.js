@@ -1722,4 +1722,17 @@
   else { mount(); mountNav(); mountHelp(); }
   window.bgyBantuanMount = mountHelp;
   try { promoSoal(); } catch (e) {}
+
+  // Aksesibilitas: isian tanpa label terhubung diberi aria-label dari teks label terdekat.
+  function labeliIsian() {
+    document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(function (el) {
+      if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el.labels && el.labels.length)) return;
+      var t = '', p = el.previousElementSibling;
+      while (p && !t) { if (/^(LABEL|SPAN|DIV|P|B|STRONG)$/.test(p.tagName)) t = (p.innerText || '').trim(); p = p.previousElementSibling; }
+      if (!t && el.parentElement) { var l = el.parentElement.querySelector('label'); if (l) t = (l.innerText || '').trim(); }
+      t = t || el.placeholder || el.title || el.name || el.id;
+      if (t) el.setAttribute('aria-label', t.split('\n')[0].slice(0, 80));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labeliIsian); else labeliIsian();
 })();
