@@ -537,11 +537,19 @@ window.addEventListener('appinstalled',()=>$('installBanner').classList.add('hid
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 (function(){const U='https://xtmpiqpmwirsrcsphsto.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
- const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','presensi':'Presensi','game-ifp':'Game IFP','home':'Bantu Guru Yuk'};
+ const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','presensi':'Presensi','game-ifp':'Game IFP','buat':'Prompt Game','home':'Bantu Guru Yuk'};
  const C=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
  const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
- Promise.all([fetch(U+'/rest/v1/bgy_reviews?select=id,tool,rating,body,name,school&approved=eq.true&body=not.is.null&order=created_at.desc&limit=12',{headers:H}).then(r=>r.ok?r.json():[]),
+ Promise.all([fetch(U+'/rest/v1/bgy_settings?select=value&key=eq.ulasan_pilihan',{headers:H}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(P=>{
+   const ids=(P[0]&&Array.isArray(P[0].value)?P[0].value:[]).map(Number).filter(Boolean).slice(0,17);
+   if(ids.length)return fetch(U+'/rest/v1/bgy_reviews?select=id,tool,rating,body,name,school&approved=eq.true&id=in.('+ids.join(',')+')',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>ids.map(i=>L.find(x=>x.id===i)).filter(Boolean));
+   // Otomatis: ulasan bintang 4-5 yang cukup panjang, digilir antar tool supaya bervariasi.
+   return fetch(U+'/rest/v1/bgy_reviews?select=id,tool,rating,body,name,school&approved=eq.true&body=not.is.null&rating=gte.4&order=created_at.desc&limit=300',{headers:H}).then(r=>r.ok?r.json():[]).then(L=>{
+     L=L.filter(r=>(r.body||'').trim().length>=40);const g={};L.forEach(r=>(g[r.tool]=g[r.tool]||[]).push(r));
+     Object.values(g).forEach(a=>a.sort((x,y)=>Math.min(y.body.length,220)-Math.min(x.body.length,220)));
+     const out=[],ks=Object.keys(g);for(let k=0;out.length<17&&ks.some(t=>g[t][k]);k++)ks.forEach(t=>{if(g[t][k]&&out.length<17)out.push(g[t][k]);});return out;});
+  }),
   fetch(U+'/rest/v1/rpc/bgy_review_stats',{method:'POST',headers:H,body:'{}'}).then(r=>r.ok?r.json():[])]).then(([L,S])=>{
   const s0=Array.isArray(S)&&S[0];if(!Array.isArray(L)||!L.length||!s0||!Number(s0.total))return;const a=Number(s0.avg_rating);
   document.getElementById('tAvgS').innerHTML=st(Math.round(a));document.getElementById('tAvg').innerHTML='<b>'+a.toFixed(1).replace('.',',')+'</b> dari '+s0.total+' ulasan';

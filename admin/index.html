@@ -464,7 +464,8 @@ main{padding-bottom:90px!important;}
           <div class="stat"><b id="du7">-</b><span>7 hari</span></div>
           <div class="stat"><b id="du30">-</b><span>30 hari</span></div>
         </div>
-        <div class="chart" id="duChart" role="img" aria-label="Grafik guru BGY per hari" style="height:100px"></div>
+        <div class="chart" id="duChart" aria-label="Grafik guru BGY per hari, ketuk batang untuk detail" style="height:100px"></div>
+        <div class="chart-tip" id="duTip" aria-live="polite"></div>
         <button class="btn btn-wide" style="margin-top:10px;width:100%;" onclick="showTab('stat')"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> Lihat Detail</button>
       </div>
     </div>
@@ -584,12 +585,14 @@ main{padding-bottom:90px!important;}
         <div class="stat"><b id="stAvg">-</b><span>Rata-rata</span></div>
         <div class="stat"><b id="stShown">-</b><span>Tampil</span></div>
         <div class="stat"><b id="stHidden">-</b><span>Disembunyikan</span></div>
+        <div class="stat"><b id="stPilih">-</b><span>Pilihan utama</span></div>
       </div>
       <div class="toolbar">
-        <select id="fStatus" onchange="renderReviews()"><option value="all">Semua</option><option value="shown">Tampil</option><option value="hidden">Disembunyikan</option></select>
+        <select id="fStatus" onchange="renderReviews()"><option value="all">Semua</option><option value="shown">Tampil</option><option value="hidden">Disembunyikan</option><option value="pilih">Pilihan utama</option></select>
         <select id="fTool" onchange="renderReviews()"><option value="">Semua tool</option></select>
         <button class="btn" onclick="loadReviews()"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg> Muat ulang</button>
       </div>
+      <p class="hint">Pilihan utama tampil di beranda (maksimal 17, urut sesuai urutan dipilih). Kalau kosong, beranda memilih otomatis: bintang 4–5, kalimat cukup panjang, digilir antar tool.</p>
       <div id="reviewList"></div>
     </div></div>
 
@@ -900,7 +903,7 @@ async function boot(){
     show('notAdmin');return;
   }
   show('panel');_booted=true;
-  loadJokian();loadSendiri();loadInvoices();loadLangganan();loadPortal();loadLinks();loadReviews();loadPromo();loadTraktir();loadAffDash();loadLisensi();loadPaket();loadPaketMa();
+  loadOpsi();loadJokian();loadSendiri();loadInvoices();loadLangganan();loadPortal();loadLinks();loadReviews();loadPromo();loadTraktir();loadAffDash();loadLisensi();loadPaket();loadPaketMa();
   maybeLoadDashUsage();
 }
 document.getElementById('loginForm').addEventListener('submit',async e=>{
@@ -1177,7 +1180,7 @@ const EMAIL_RE=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 function akunRekap(){
   const map=new Map();
   const add=(email,peran,proyek)=>{const e=email.toLowerCase();if(!map.has(e))map.set(e,{email:e,pakai:[],catatan:'',nama:''});map.get(e).pakai.push({peran,proyek});};
-  const scan=(p,kind)=>{[['login','Login admin'],['supabase','Supabase'],['akun_lain','Akun lain']].forEach(([k,label])=>{(String(p[k]||'').match(EMAIL_RE)||[]).forEach(e=>add(e,label,(kind==='jokian'?'Klien: ':'')+(p.name||'-')));});};
+  const scan=(p,kind)=>{[['login','Login admin'],['supabase','Supabase'],['akun_lain','Akun lain'],['akun_hosting','Hosting'],['akun_domain','Domain']].forEach(([k,label])=>{(String(p[k]||'').match(EMAIL_RE)||[]).forEach(e=>add(e,label,(kind==='jokian'?'Klien: ':'')+(p.name||'-')));});};
   jokianData.forEach(p=>scan(p,'jokian'));sendiriData.forEach(p=>scan(p,'sendiri'));
   langgananData.forEach(l=>(String(l.akun||'').match(EMAIL_RE)||[]).forEach(e=>add(e,'Langganan',(l.jenis||'')+' · '+(l.customer||''))));
   (akunManual||[]).forEach(a=>{const e=(a.email||'').toLowerCase();if(!e)return;if(!map.has(e))map.set(e,{email:e,pakai:[],catatan:'',nama:''});const x=map.get(e);x.catatan=a.catatan||'';x.nama=a.nama||'';x.sbLain=Number(a.sbLain)||0;x.manual=true;x.sembunyi=!!a.sembunyi;});
@@ -1258,7 +1261,7 @@ function sbRekap(){
   const map=new Map();
   const get=e=>{e=e.toLowerCase();if(!map.has(e))map.set(e,{email:e,kuota:SB_GRATIS,kuotaNeon:0,sb:[],neon:[],lain:[],sbManual:[],neonManual:[],catatan:'',ada:false});return map.get(e);};
   const em=v=>(String(v||'').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)||[''])[0];
-  const taruh=(p,kind)=>{const e=em(p.supabase);if(!e)return;get(e)[{supabase:'sb',neon:'neon',lain:'lain'}[dbJenis(p)]||'sb'].push({nama:p.name||'-',kind,id:p.id});};
+  const taruh=(p,kind)=>{const e=em(p.supabase);if(!e)return;get(e)[{supabase:'sb',neon:'neon'}[dbJenis(p)]||'lain'].push({nama:p.name||'-',kind,id:p.id});};
   jokianData.forEach(p=>taruh(p,'jokian'));sendiriData.forEach(p=>taruh(p,'sendiri'));
   (sbManual||[]).forEach(a=>{const e=(a.email||'').toLowerCase();if(!e)return;const x=get(e);x.ada=true;x.kuota=Number(a.kuota)||SB_GRATIS;x.kuotaNeon=Number(a.kuotaNeon)||0;
     x.sbManual=Array.isArray(a.proyek)?a.proyek:[];x.neonManual=Array.isArray(a.neon)?a.neon:[];x.catatan=a.catatan||'';});
@@ -1404,8 +1407,44 @@ function dueLabel(iso){
   return diff<0?'Lewat '+(-diff)+' hari':diff===0?'Hari ini':'H-'+diff;
 }
 // Jenis database proyek: pilihan eksplisit, atau ditebak dari keterangan ("neon db") untuk data lama.
+
+/* ─── Pilihan hosting/database/registrar yang bisa ditambah sendiri (key 'admin_opsi') ─── */
+const OPSI_AWAL={frontend:['Cloudflare','Vercel','Netlify','GitHub Pages'],database:['Supabase','Neon','Cloudflare D1','Firebase'],registrar:['Indodomain','Domainesia','Rumahweb','Niagahoster','Cloudflare']};
+let opsiData=JSON.parse(JSON.stringify(OPSI_AWAL));
+async function loadOpsi(){try{const {data}=await sb.from('bgy_settings').select('value').eq('key','admin_opsi').maybeSingle();if(data&&data.value)Object.keys(OPSI_AWAL).forEach(k=>{if(Array.isArray(data.value[k]))opsiData[k]=data.value[k];});}catch(e){}}
+async function saveOpsi(){const {error}=await sb.from('bgy_settings').upsert({key:'admin_opsi',value:opsiData,updated_at:new Date().toISOString()});if(error)toast('Gagal simpan pilihan: '+error.message);}
+const DB_KEY={Supabase:'supabase',Neon:'neon'};
+function optVal(kind,lbl){return kind==='database'?(DB_KEY[lbl]||lbl):lbl;}
+function optSelect(id,kind,val){
+  const L=opsiData[kind]||[];const v=val||'';
+  const ada=L.some(l=>optVal(kind,l)===v);
+  return `<select id="${id}" data-kind="${kind}" onchange="optTambah(this)">${kind==='database'?'':'<option value="">Belum diisi</option>'}${L.map(l=>`<option value="${esc(optVal(kind,l))}"${optVal(kind,l)===v?' selected':''}>${esc(l)}</option>`).join('')}${v&&!ada&&v!=='lain'?`<option value="${esc(v)}" selected>${esc(v)}</option>`:''}${kind==='database'?`<option value="lain"${v==='lain'?' selected':''}>Lainnya</option>`:''}<option value="__tambah__">+ Tambah pilihan…</option></select>`;
+}
+async function optTambah(sel){
+  if(sel.value!=='__tambah__')return;
+  const kind=sel.dataset.kind;const nama=(prompt('Nama pilihan baru:')||'').trim().slice(0,40);
+  if(!nama){sel.selectedIndex=0;return;}
+  if(!opsiData[kind].some(x=>x.toLowerCase()===nama.toLowerCase())){opsiData[kind].push(nama);saveOpsi();}
+  const tmp=document.createElement('div');tmp.innerHTML=optSelect(sel.id,kind,optVal(kind,nama));sel.replaceWith(tmp.firstChild);
+  toast('Pilihan "'+nama+'" ditambahkan.');
+}
+function emailList(){const dl=document.getElementById('dlEmail');if(dl)dl.innerHTML=akunRekap().map(a=>`<option value="${esc(a.email)}">`).join('');}
+function infraHtml(p,x){
+  setTimeout(emailList);
+  return `<div class="row2">
+      <div class="fg"><label for="${x}Hosting">Hosting frontend</label>${optSelect(x+'Hosting','frontend',p.hosting||'')}</div>
+      <div class="fg"><label for="${x}AkunHosting">Akun hosting (email)</label><input id="${x}AkunHosting" list="dlEmail" maxlength="100" value="${esc(p.akun_hosting||'')}" autocomplete="off"/></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label for="${x}Domain">Domain</label><input id="${x}Domain" maxlength="100" value="${esc(p.domain||'')}" placeholder="contoh.web.id" autocomplete="off"/></div>
+      <div class="fg"><label for="${x}Registrar">Beli domain di</label>${optSelect(x+'Registrar','registrar',p.registrar||'')}</div>
+      <div class="fg"><label for="${x}AkunDomain">Akun domain (email)</label><input id="${x}AkunDomain" list="dlEmail" maxlength="100" value="${esc(p.akun_domain||'')}" autocomplete="off"/></div>
+    </div><datalist id="dlEmail"></datalist>`;
+}
+function infraRead(x){const v=k=>(document.getElementById(x+k)||{}).value?.trim()||'';return {hosting:v('Hosting'),akun_hosting:v('AkunHosting'),domain:v('Domain'),registrar:v('Registrar'),akun_domain:v('AkunDomain')};}
+
 function dbJenis(p){return p.db_jenis||(/neon/i.test(p.keterangan||'')?'neon':'supabase');}
-function dbLabel(p){return {supabase:'Supabase',neon:'Neon',lain:'Database'}[dbJenis(p)]||'Supabase';}
+function dbLabel(p){const j=dbJenis(p);return {supabase:'Supabase',neon:'Neon',lain:'Database'}[j]||j||'Supabase';}
 // Email login & Supabase langsung di atas kartu (tanpa buka "Selengkapnya"); tekan untuk menyalin.
 function emailBaris(p){
   const pick=v=>(String(v||'').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)||[''])[0];
@@ -1422,6 +1461,7 @@ function renderProyekItem(p,kind){
     : url?`<a class="btn-action primary" href="${esc(url)}" target="_blank" rel="noopener">${use('i-ext')} Buka Web</a>`:`<div class="btn-action" style="opacity:.4;cursor:not-allowed;">Tanpa URL</div>`;
   const pills=[];
   if(p.langganan)pills.push(`<span class="pill teal">${esc(p.langganan)}</span>`);
+  [p.hosting,p.supabase?dbLabel(p):'',p.registrar].filter(Boolean).forEach(x=>pills.push(`<span class="pill gray">${esc(x)}</span>`));
   if(p.keterangan)pills.push(`<span class="pill gray">${esc(p.keterangan)}</span>`);
   const expandId='exp-'+kind+'-'+p.id;
   const toggleId='tog-'+kind+'-'+p.id;
@@ -1433,6 +1473,8 @@ function renderProyekItem(p,kind){
     p.supabase?{k:dbLabel(p),v:esc(p.supabase)}:null,
     p.supabase_pass?{k:'Sandi '+dbLabel(p),v:`<span class="sandi-wrap"><span class="sandi-val" data-sandi="${esc(p.supabase_pass)}">••••••</span><button type="button" class="sandi-toggle" onclick="togglePjSandi(this)" aria-label="Lihat sandi">${use('i-eye')}</button></span>`}:null,
     p.akun_lain?{k:'Akun lain',v:esc(p.akun_lain)}:null,
+    p.hosting||p.akun_hosting?{k:'Hosting',v:esc([p.hosting,p.akun_hosting].filter(Boolean).join(' · '))}:null,
+    p.domain||p.registrar||p.akun_domain?{k:'Domain',v:esc([p.domain,p.registrar,p.akun_domain].filter(Boolean).join(' · '))}:null,
     p.repo?{k:'Repo',v:esc(p.repo)}:null,
     p.tanggal?{k:'Tanggal',v:esc(p.tanggal)}:null,
     p.tanggal_perpanjangan?{k:'Perpanjangan',v:tgl(p.tanggal_perpanjangan)}:null
@@ -1535,8 +1577,8 @@ function openJokian(id){
       <div class="fg"><label for="jSandi">Sandi</label><input id="jSandi" type="password" maxlength="60" value="${esc(p.sandi||'')}"/></div>
     </div>
     <div class="row2">
-      <div class="fg"><label for="jSupabase">Akun database (email)</label><input id="jSupabase" maxlength="100" value="${esc(p.supabase||'')}"/></div>
-      <div class="fg"><label for="jDb">Jenis database</label><select id="jDb"><option value="supabase"${dbJenis(p)==='supabase'?' selected':''}>Supabase</option><option value="neon"${dbJenis(p)==='neon'?' selected':''}>Neon</option><option value="lain"${dbJenis(p)==='lain'?' selected':''}>Lainnya</option></select></div>
+      <div class="fg"><label for="jSupabase">Akun database (email)</label><input id="jSupabase" list="dlEmail" maxlength="100" value="${esc(p.supabase||'')}"/></div>
+      <div class="fg"><label for="jDb">Jenis database</label>${optSelect('jDb','database',dbJenis(p))}</div>
       <div class="fg"><label for="jSupabasePass">Sandi database</label><input id="jSupabasePass" type="password" maxlength="60" value="${esc(p.supabase_pass||'')}"/></div>
     </div>
     <div class="row2">
@@ -1549,6 +1591,7 @@ function openJokian(id){
       <div class="fg"><label for="jTanggal">Tanggal (teks bebas)</label><input id="jTanggal" maxlength="30" value="${esc(p.tanggal||'')}" placeholder="mis. 6 Juni"/></div>
       <div class="fg"><label for="jTglPerpanjangan">Tanggal perpanjangan (next)</label><input id="jTglPerpanjangan" type="date" value="${esc(p.tanggal_perpanjangan||'')}"/></div>
     </div>
+    ${infraHtml(p,'j')}
     <div class="fg"><label for="jKet">Keterangan</label><input id="jKet" maxlength="200" value="${esc(p.keterangan||'')}"/></div>
     <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn" style="flex:1;" onclick="closeModal()">Batal</button><button class="btn-primary" style="flex:2;" onclick="saveJokianItem('${esc(id||'')}')">Simpan</button></div>`;
   document.getElementById('modal').hidden=false;
@@ -1557,7 +1600,7 @@ async function saveJokianItem(id){
   const val=k=>document.getElementById(k).value.trim();
   const name=val('jName');
   if(!name)return toast('Judul wajib diisi.');
-  const row={name,url:val('jUrl'),admin_url:val('jAdminUrl'),hp:val('jHp'),user:val('jUser'),login:val('jLogin'),sandi:val('jSandi'),supabase:val('jSupabase'),db_jenis:val('jDb'),supabase_pass:val('jSupabasePass'),repo:val('jRepo'),akun_lain:val('jAkunLain'),langganan:val('jLangganan'),tanggal:val('jTanggal'),tanggal_perpanjangan:val('jTglPerpanjangan'),periode:val('jPeriode'),keterangan:val('jKet')};
+  const row={name,url:val('jUrl'),admin_url:val('jAdminUrl'),hp:val('jHp'),user:val('jUser'),login:val('jLogin'),sandi:val('jSandi'),supabase:val('jSupabase'),db_jenis:val('jDb'),...infraRead('j'),supabase_pass:val('jSupabasePass'),repo:val('jRepo'),akun_lain:val('jAkunLain'),langganan:val('jLangganan'),tanggal:val('jTanggal'),tanggal_perpanjangan:val('jTglPerpanjangan'),periode:val('jPeriode'),keterangan:val('jKet')};
   if(id){
     const idx=jokianData.findIndex(x=>x.id===id);
     if(idx>=0){row.id=id;jokianData[idx]=row;}
@@ -1616,8 +1659,9 @@ function openSendiri(id){
       <div class="fg"><label for="sLogin">Admin login</label><input id="sLogin" maxlength="100" value="${esc(p.login||'')}"/></div>
       <div class="fg"><label for="sSandi">Sandi</label><input id="sSandi" type="password" maxlength="60" value="${esc(p.sandi||'')}"/></div>
     </div>
-    <div class="fg"><label for="sSupabase">Akun database (email)</label><input id="sSupabase" maxlength="100" value="${esc(p.supabase||'')}"/></div>
-    <div class="fg"><label for="sDb">Jenis database</label><select id="sDb"><option value="supabase"${dbJenis(p)==='supabase'?' selected':''}>Supabase</option><option value="neon"${dbJenis(p)==='neon'?' selected':''}>Neon</option><option value="lain"${dbJenis(p)==='lain'?' selected':''}>Lainnya</option></select></div>
+    <div class="fg"><label for="sSupabase">Akun database (email)</label><input id="sSupabase" list="dlEmail" maxlength="100" value="${esc(p.supabase||'')}"/></div>
+    <div class="fg"><label for="sDb">Jenis database</label>${optSelect('sDb','database',dbJenis(p))}</div>
+    ${infraHtml(p,'s')}
     <div class="fg"><label for="sKet">Keterangan</label><input id="sKet" maxlength="200" value="${esc(p.keterangan||'')}"/></div>
     <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn" style="flex:1;" onclick="closeModal()">Batal</button><button class="btn-primary" style="flex:2;" onclick="saveSendiriItem('${esc(id||'')}')">Simpan</button></div>`;
   document.getElementById('modal').hidden=false;
@@ -1626,7 +1670,7 @@ async function saveSendiriItem(id){
   const val=k=>document.getElementById(k).value.trim();
   const name=val('sName');
   if(!name)return toast('Judul wajib diisi.');
-  const row={name,url:val('sUrl'),admin_url:val('sAdminUrl'),login:val('sLogin'),sandi:val('sSandi'),supabase:val('sSupabase'),db_jenis:val('sDb'),keterangan:val('sKet')};
+  const row={name,url:val('sUrl'),admin_url:val('sAdminUrl'),login:val('sLogin'),sandi:val('sSandi'),supabase:val('sSupabase'),db_jenis:val('sDb'),...infraRead('s'),keterangan:val('sKet')};
   if(id){
     const idx=sendiriData.findIndex(x=>x.id===id);
     if(idx>=0){row.id=id;sendiriData[idx]=row;}
@@ -2071,8 +2115,15 @@ async function loadDashUsage(){
   const chart=document.getElementById('duChart');
   if(chart){
     chart.innerHTML='<div class="chart-grid"><span>'+fmtN(max)+'</span></div>'+daily.map(d=>
-      `<div class="bar" aria-label="${esc(fmtDay(d.day))}: ${d.guru} guru"><i style="height:${d.guru?Math.max(3,Math.round(d.guru/max*100)):0}%"></i></div>`).join('');
+      `<button type="button" class="bar" data-i="${daily.indexOf(d)}" aria-label="${esc(fmtDay(d.day))}: ${d.guru} guru"><i style="height:${d.guru?Math.max(3,Math.round(d.guru/max*100)):0}%"></i></button>`).join('');
     chart.style.setProperty('--n',daily.length);
+    const tip=document.getElementById('duTip');
+    const show=i=>{const d=daily[i];if(!d||!tip)return;const prev=daily[i-1];let beda='';
+      if(prev&&prev.guru){const pct=Math.round((d.guru-prev.guru)/prev.guru*100);beda=' · <span style="color:'+(pct>=0?'#0d7a8a':'#b91c1c')+'">'+(pct>=0?'naik ':'turun ')+Math.abs(pct)+'% dari hari sebelumnya</span>';}
+      tip.innerHTML='<b>'+esc(fmtDay(d.day))+'</b> · '+fmtN(d.guru)+' guru'+(d.hasil!=null?' · '+fmtN(d.hasil)+' hasil':'')+beda;
+      chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));const b=chart.querySelector('.bar[data-i="'+i+'"]');if(b)b.classList.add('on');};
+    chart.querySelectorAll('.bar').forEach(b=>{const i=+b.dataset.i;b.addEventListener('click',()=>show(i));b.addEventListener('mouseenter',()=>show(i));b.addEventListener('focus',()=>show(i));});
+    if(daily.length)show(daily.length-1);
   }
 }
 function maybeLoadDashUsage(){
@@ -2504,7 +2555,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 /* ─── Ulasan ─── */
+let pilihUlasan=[];
 async function loadReviews(){
+  try{const {data:pv}=await sb.from('bgy_settings').select('value').eq('key','ulasan_pilihan').maybeSingle();pilihUlasan=Array.isArray(pv&&pv.value)?pv.value.map(Number):[];}catch(e){}
   const {data,error}=await sb.from('bgy_reviews').select('*').order('created_at',{ascending:false}).limit(1000);
   if(error) return fail(error);
   reviews=data;
@@ -2519,20 +2572,32 @@ function renderReviews(){
   document.getElementById('stShown').textContent=shown.length;
   document.getElementById('stHidden').textContent=reviews.length-shown.length;
   const st=document.getElementById('fStatus').value,tool=document.getElementById('fTool').value;
-  const list=reviews.filter(r=>(st==='all'||(st==='shown')===r.approved)&&(!tool||r.tool===tool));
+  document.getElementById('stPilih').textContent=pilihUlasan.length+'/17';
+  const list=reviews.filter(r=>(st==='all'||(st==='pilih'?pilihUlasan.includes(r.id):(st==='shown')===r.approved))&&(!tool||r.tool===tool));
+  if(st==='pilih')list.sort((a,b)=>pilihUlasan.indexOf(a.id)-pilihUlasan.indexOf(b.id));
   const box=document.getElementById('reviewList');
   if(!list.length){box.innerHTML='<div class="empty">Belum ada ulasan.</div>';return;}
   box.innerHTML=list.map(r=>`<div class="item${r.approved?'':' off'}">
     <div class="item-body">
-      <div class="item-title"><span class="stars">${stars(r.rating)}</span><span class="pill teal">${esc(TOOL_NAMES[r.tool]||r.tool)}</span>${r.approved?'':'<span class="pill gray">Disembunyikan</span>'}</div>
+      <div class="item-title"><span class="stars">${stars(r.rating)}</span><span class="pill teal">${esc(TOOL_NAMES[r.tool]||r.tool)}</span>${r.approved?'':'<span class="pill gray">Disembunyikan</span>'}${pilihUlasan.includes(r.id)?'<span class="pill teal">Pilihan utama</span>':''}</div>
       <div class="item-sub">${esc(r.name||'Tanpa nama')}${r.school?' · '+esc(r.school):''} · ${tgl(r.created_at)}</div>
       ${r.body?`<div class="review-body">${esc(r.body)}</div>`:'<div class="item-sub"><i>(tanpa teks ulasan)</i></div>'}
       <div class="item-actions">
+        <button class="btn" onclick="togglePilih(${r.id})" aria-pressed="${pilihUlasan.includes(r.id)}">${use('i-star')} ${pilihUlasan.includes(r.id)?'Lepas pilihan':'Jadikan pilihan'}</button>
         <button class="btn" onclick="toggleReview(${r.id})">${use(r.approved?'i-eye-off':'i-eye')} ${r.approved?'Sembunyikan':'Tampilkan'}</button>
         <button class="btn" onclick="openReview(${r.id})" aria-label="Edit">${use('i-pen')}<span class="bl"> Edit</span></button>
         <button class="btn danger" onclick="deleteReview(${r.id})" aria-label="Hapus">${use('i-trash')}<span class="bl"> Hapus</span></button>
       </div>
     </div></div>`).join('');
+}
+async function togglePilih(id){
+  const r=reviews.find(x=>x.id===id);const ada=pilihUlasan.includes(id);
+  if(!ada&&pilihUlasan.length>=17)return toast('Pilihan utama sudah 17. Lepas salah satu dulu.');
+  if(!ada&&!r.approved)return toast('Tampilkan ulasan ini dulu sebelum dijadikan pilihan.');
+  const baru=ada?pilihUlasan.filter(x=>x!==id):[...pilihUlasan,id];
+  const {error}=await sb.from('bgy_settings').upsert({key:'ulasan_pilihan',value:baru,updated_at:new Date().toISOString()});
+  if(error)return fail(error);
+  pilihUlasan=baru;renderReviews();toast(ada?'Dilepas dari pilihan utama.':'Masuk pilihan utama ('+baru.length+'/17).');
 }
 async function toggleReview(id){
   const r=reviews.find(x=>x.id===id);
