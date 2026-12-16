@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="/guru-cibisd2.png">
+<link rel="manifest" href="/manifest.json">
 <style>
 :root{--bg:#fbf8f1;--ink:#14161a;--soft:#4a4f57;--line:#e6e0d3;--teal:#0ea5a0;--teal2:#0b7f7b;--sun:#ffc94d;--card:#fff;--chip:#f1ece0}
 body.dark{--bg:#111315;--ink:#f3f1ec;--soft:#b4b8be;--line:#2a2e33;--card:#1a1d21;--chip:#23272c}
@@ -109,7 +110,7 @@ body.dark .tl .ico{color:#5eead4}
  .tabbar .on{color:var(--teal2)}body.dark .tabbar .on{color:#5eead4}
  .tabbar .hb{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;background:var(--chip)}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- .beta{bottom:calc(72px + env(safe-area-inset-bottom))}
+ .beta{bottom:calc(72px + env(safe-area-inset-bottom))}body{padding-bottom:0}
 }
 .dnav{display:none;gap:4px}
 @media(min-width:760px){.dnav{display:flex}.dnav a{padding:10px 14px;border-radius:999px;font-weight:700;font-size:.9375rem;text-decoration:none;color:var(--soft)}.dnav a:hover{color:var(--ink);background:var(--chip)}}
@@ -161,6 +162,19 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 .upd li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--bg)}
 .upd li.g::before{background:var(--sun)}
 .upd b{display:block;font-size:1rem;letter-spacing:-.01em}.upd small{color:var(--soft);font-size:.875rem}
+.recent{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.recent::-webkit-scrollbar{display:none}
+.recent a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.875rem;text-decoration:none}
+.recent a .ic{width:18px;height:18px;color:var(--teal2)}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.stats span{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:.8125rem;color:var(--soft)}
+.stats b{display:block;font-size:1.125rem;color:var(--ink);letter-spacing:-.02em}
+.inst{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--teal);border-radius:22px;padding:16px;margin:0 0 20px}
+.inst.hidden{display:none}
+.inst .ico{width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.inst div{flex:1;min-width:0}.inst b{display:block}.inst small{color:var(--soft);font-size:.8125rem}
+.inst .pill{min-height:40px;padding:0 16px}
+.inst .x{width:40px;height:40px;border:0;background:none;color:var(--soft);cursor:pointer;flex:none}
+.links{display:flex;gap:8px;flex-wrap:wrap}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </style>
@@ -213,6 +227,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
     <a class="pill" href="#tools">Mulai sekarang <svg class="ic"><use href="#i-down"/></svg></a>
    </div>
    <p class="trust">Tanpa daftar. Bisa langsung dari HP.</p>
+   <div class="stats"><span><b id="stTool">21</b>Tool</span><span><b id="stFree">13</b>Gratis Full</span><span><b>SD–SMA</b>Semua jenjang</span></div>
   </div>
   <div class="fan" aria-label="Contoh tampilan tool">
    <a href="/draft-tp/"><img src="img/draft-tp.webp" alt="Draft TP" width="300" height="431" loading="lazy"></a>
@@ -225,6 +240,8 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 
  <section class="s" id="tools">
   <div class="wrap">
+   <div class="inst hidden" id="installBanner"><span class="ico"><svg class="ic"><use href="#i-down"/></svg></span><div><b>Install Bantu Guru Yuk</b><small class="install-banner-sub">Buka lebih cepat langsung dari layar HP.</small></div><button class="pill install-banner-btn-yes" type="button" id="instYa">Install</button><button class="x install-banner-btn-no" type="button" id="instNo" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+   <div id="recentBox" hidden style="margin:0 0 28px"><p class="label">TERAKHIR DIGUNAKAN</p><div class="recent" id="recentList"></div></div>
    <p class="label">01 / PALING SERING DIPAKAI</p>
    <h2>Mau beresin apa hari ini?</h2>
    <p class="legend"><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
@@ -292,21 +309,16 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
     <div>
      <h3>Dibuat guru, untuk guru.</h3>
      <p>Halo, saya Pak Choy. Ada saran atau kendala? Langsung chat saja.</p>
-     <a class="pill" href="/dukung/">Dukung BGY <svg class="ic"><use href="#i-arrow"/></svg></a>
+     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat WhatsApp</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">@pak.choyy</a><a class="pill" href="/dukung/" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">Dukung BGY</a></div>
     </div>
    </div>
   </div>
  </section>
 </main>
 
+<div data-bgy-info data-bgy-info-static></div>
 <footer>© Bantu Guru Yuk · dibuat oleh <a href="https://www.tiktok.com/@pak.choyy">pak.choyy</a></footer>
-<nav class="tabbar" aria-label="Navigasi bawah">
- <button type="button" data-cari><svg class="ic"><use href="#i-grid"/></svg>Tools</button>
- <a href="/soal/"><svg class="ic"><use href="#i-pen"/></svg>Soal</a>
- <a href="#" class="on" aria-current="page"><span class="hb"><svg class="ic"><use href="#i-home"/></svg></span>Beranda</a>
- <a href="/modul-ajar/"><svg class="ic"><use href="#i-book"/></svg>Modul</a>
- <a href="/lkpd/"><svg class="ic"><use href="#i-file"/></svg>LKPD</a>
-</nav>
+
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Cari tool">
  <div class="box">
   <div class="row"><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q2" type="search" placeholder="Cari tool: nilai, absen, PDF…" autocomplete="off" aria-label="Cari tool"></label><button class="iconbtn" type="button" id="tutup" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
@@ -358,6 +370,24 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true;if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.querySelector('[data-cari]').click();}});
 grid();
 
+// statistik
+$('stTool').textContent=T.length;$('stFree').textContent=T.filter(t=>t[6]==='f').length;
+// terakhir digunakan (kunci sama dengan beranda lama)
+const RK='bgy-recent-tools';const ICO=Object.fromEntries(T.map(t=>[t[1].replace(/\/$/,''),t[3]]));
+function recent(){let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}it=it.filter(x=>x&&x.href);$('recentBox').hidden=!it.length;
+ $('recentList').innerHTML=it.map(x=>{let u;try{u=new URL(x.href,location.href)}catch(e){return''}const k=(u.origin===location.origin?u.pathname:u.href).replace(/\/$/,'');return `<a href="${u.href}"><svg class="ic"><use href="#${ICO[k]||'i-grid'}"/></svg>${String(x.name||'').replace(/[<>&"]/g,'')}</a>`;}).join('');}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.closest('#recentList'))return;const t=T.find(t=>{try{return new URL(t[1],location.href).href.replace(/\/$/,'')===a.href.replace(/[?#].*$/,'').replace(/\/$/,'')}catch(_){return false}});if(!t)return;
+ let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(_){}it=[{name:t[0],icon:'',href:a.href},...it.filter(o=>o.href!==a.href)].slice(0,4);try{localStorage.setItem(RK,JSON.stringify(it))}catch(_){}},true);
+recent();
+// install (bgy-info.js membatasi 1x sehari lewat #installBanner)
+let dp=null;const iso=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const sa=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function tawar(){if(sa())return;try{if(sessionStorage.getItem('install-dismissed'))return}catch(e){}if(iso){document.querySelector('#installBanner small').textContent='Di Safari: tekan Bagikan, lalu "Tambahkan ke Layar Utama".';$('instYa').hidden=true;}setTimeout(()=>$('installBanner').classList.remove('hidden'),1200);}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;tawar();});if(iso&&!sa())tawar();
+$('instNo').onclick=()=>{$('installBanner').classList.add('hidden');try{sessionStorage.setItem('install-dismissed','1')}catch(e){}};
+$('instYa').onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')$('instNo').click();};
+window.addEventListener('appinstalled',()=>$('installBanner').classList.add('hidden'));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
 (function(){const U='https://xtmpiqpmwirsrcsphsto.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
  const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','home':'Bantu Guru Yuk'};
  const C=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
@@ -378,5 +408,7 @@ var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 set(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
 btn.onclick=function(){var d=!b.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};})();
 </script>
+<script src="/kontak.js" defer></script>
+<script src="/bgy-info.js" defer></script>
 </body>
 </html>
