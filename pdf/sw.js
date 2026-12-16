@@ -1,5 +1,5 @@
 /* BGY PDF Tools — Service Worker */
-const CACHE_NAME = 'bgy-pdf-v5';
+const CACHE_NAME = 'bgy-pdf-v6';
 const CORE = [
   '/pdf/',
   '/pdf/manifest.json',
