@@ -1,5 +1,5 @@
 /* BGY Teks Sekolah — Service Worker */
-const CACHE_NAME = 'bgy-teks-v19';
+const CACHE_NAME = 'bgy-teks-v20';
 const CACHE_URLS = [
   '/teks-sekolah/',
   '/teks-sekolah/index.html',

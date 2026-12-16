@@ -17,7 +17,7 @@
 <!-- Primary Meta Tags -->
 <title>Bantu Guru Yuk | Tools Digital untuk Mempermudah Pekerjaan Guru</title>
 <meta name="title" content="Bantu Guru Yuk | Tools Digital untuk Mempermudah Pekerjaan Guru">
-<meta name="description" content="Bantu Guru Yuk menyediakan berbagai tools digital untuk membantu guru menyelesaikan pekerjaan lebih cepat, mulai dari penyusun jadwal pelajaran, generator soal, LKPD, modul ajar, presensi, administrasi sekolah, hingga berbagai kebutuhan pembelajaran lainnya dalam satu platform.">
+<meta name="description" content="Kumpulan tool untuk guru SD–SMA: buat soal, modul ajar, prompt LKPD, katrol nilai, catatan rapor, dan administrasi sekolah. Sebagian gratis penuh, sebagian gratis dengan batas pemakaian.">
 <meta name="keywords" content="bantu guru yuk, tools guru, aplikasi guru, platform guru, jadwal pelajaran, penyusun jadwal sekolah, generator soal, LKPD, modul ajar, presensi siswa, administrasi sekolah, guru Indonesia, perangkat pembelajaran, aplikasi sekolah, tools pendidikan">
 
 <!-- Canonical -->
@@ -30,13 +30,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.bantuguruyuk.web.id/">
 <meta property="og:title" content="Bantu Guru Yuk | Tools Digital untuk Mempermudah Pekerjaan Guru">
-<meta property="og:description" content="Bantu Guru Yuk menyediakan berbagai tools digital untuk membantu guru menyelesaikan pekerjaan lebih cepat, mulai dari penyusun jadwal pelajaran, generator soal, LKPD, modul ajar, presensi, administrasi sekolah, hingga berbagai kebutuhan pembelajaran lainnya dalam satu platform.">
+<meta property="og:description" content="Kumpulan tool untuk guru SD–SMA: buat soal, modul ajar, prompt LKPD, katrol nilai, catatan rapor, dan administrasi sekolah. Sebagian gratis penuh, sebagian gratis dengan batas pemakaian.">
 <meta property="og:image" content="https://www.bantuguruyuk.web.id/guru-cibisd2.png">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bantu Guru Yuk | Tools Digital untuk Mempermudah Pekerjaan Guru">
-<meta name="twitter:description" content="Bantu Guru Yuk menyediakan berbagai tools digital untuk membantu guru menyelesaikan pekerjaan lebih cepat, mulai dari penyusun jadwal pelajaran, generator soal, LKPD, modul ajar, presensi, administrasi sekolah, hingga berbagai kebutuhan pembelajaran lainnya dalam satu platform.">
+<meta name="twitter:description" content="Kumpulan tool untuk guru SD–SMA: buat soal, modul ajar, prompt LKPD, katrol nilai, catatan rapor, dan administrasi sekolah. Sebagian gratis penuh, sebagian gratis dengan batas pemakaian.">
 <meta name="twitter:image" content="https://www.bantuguruyuk.web.id/guru-cibisd2.png">
 
 <!-- Icons -->
@@ -116,7 +116,7 @@ a{color:inherit}
 .pill.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .iconbtn{width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 /* hero */
-.hero{position:relative;overflow:hidden;padding:40px 0 0;text-align:center;isolation:isolate}
+.hero{position:relative;overflow:hidden;padding:28px 0 0;text-align:center;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:-10% -30% 0;z-index:-2;background:
  radial-gradient(60% 55% at 50% 100%,#0ea5a0 0%,rgba(14,165,160,.0) 70%),
  radial-gradient(40% 40% at 15% 70%,#ffc94d 0%,rgba(255,201,77,0) 70%),
@@ -126,7 +126,7 @@ a{color:inherit}
 body.dark .hero::before{opacity:.55}body.dark .hero::after{mix-blend-mode:overlay}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--soft)}
 .eyebrow b{color:var(--teal2)}body.dark .eyebrow b{color:#5eead4}
-h1{font-size:clamp(2.25rem,9.5vw,5rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:14px 0 12px}
+h1{font-size:clamp(2.25rem,min(9.5vw,9vh),4.25rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:14px 0 12px}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 90%,transparent 90%);padding:0 .06em}
 body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 90%,transparent 90%)}
 .lead{max-width:520px;margin:0 auto 24px;font-size:1.0625rem;color:var(--soft)}
@@ -184,7 +184,7 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:.8125rem;text-align:cente
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
 .tl{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:132px;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
 @media(hover:hover){.tl:hover,.stats a:hover,.steps button:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(13,122,138,.35);border-color:color-mix(in srgb,var(--teal,#0ea5a0) 45%,var(--line))}.tc:hover{transform:translateY(-3px)}}
-.tl:active{transform:scale(.98)}.tc{transition:transform .2s}
+.tl:active{transform:scale(.98)}.pill,.eyebrow,#kat button,#recentList a,.dnav a{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s}@media(hover:hover){.pill:hover,#kat button:hover,#recentList a:hover{transform:scale(1.05);box-shadow:0 8px 20px -10px rgba(13,122,138,.45)}.dnav a:hover{transform:translateY(-2px)}.fan a:hover img{filter:brightness(1.03)}}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.tc{transition:transform .2s}
 .tl:active{transform:scale(.98)}
 .tl .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--teal2)}
 body.dark .tl .ico{color:#5eead4}
@@ -321,7 +321,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
    <span class="eyebrow"><b>Gratis*</b> · dipakai ribuan guru se-Indonesia</span>
    <h1>Kerjaan guru.<br><em>Beres</em> lebih cepat.</h1>
-   <p class="lead">Buat soal, modul ajar, katrol nilai, sampai catatan rapor. Tinggal isi, hasil langsung jadi.</p>
+   <p class="lead">Buat soal, modul ajar, prompt LKPD, katrol nilai, sampai catatan rapor. Tinggal isi form, hasil jadi. Tetap cek dan sesuaikan dengan kebutuhan Bapak/Ibu.</p>
    <div class="ctas">
     <a class="pill" href="#tools">Mulai sekarang <svg class="ic"><use href="#i-down"/></svg></a>
    </div>
@@ -458,7 +458,7 @@ function res(){const q=$('q2').value;const tk='<div class="tk"><span>Merasa terb
  const L=T.filter(t=>cocok(t,q));$('res').innerHTML=(L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>')+tk;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-traktir]')){$('sheet').hidden=true;window.bgyTraktir?bgyTraktir('tools'):location.href='/dukung/';}});
 $('q').addEventListener('input',grid);$('q2').addEventListener('input',res);
-document.addEventListener('click',e=>{const sa=e.target.closest('.stats a[href="#semua"]');if(sa){e.preventDefault();setTimeout(()=>{const g=$('q');const y=g.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})},30);if(sa.dataset.kat){kat=sa.dataset.kat}else{kat='all';semuaBuka=true}if(window.chips)chips();grid();}const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
+document.addEventListener('click',e=>{const sa=e.target.closest('.stats a[href="#semua"]');if(sa){e.preventDefault();setTimeout(()=>{const g=$('q');const y=g.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})},30);if(sa.dataset.kat){kat=sa.dataset.kat}else{kat='all';semuaBuka=true}if(window.chips)chips();grid();}const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();const y=$('q').getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'});}}
  if(e.target.closest('[data-cari]')){$('sheet').hidden=false;$('q2').value='';res();setTimeout(()=>$('q2').focus(),50);}
  if(e.target.closest('#tutup')||e.target.id==='sheet')$('sheet').hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true;if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.querySelector('[data-cari]').click();}});
@@ -496,13 +496,13 @@ pasang();new MutationObserver(pasang).observe($('grid'),{childList:true});})();
 // ulasan bergeser sendiri; berhenti saat disentuh/kursor di atasnya, bisa digeser manual
 (function(){const box=document.querySelector('.testi');if(!box)return;let jeda=false,t=null,pos=0,last=0;
 const henti=()=>{jeda=true;clearTimeout(t)},lanjut=()=>{clearTimeout(t);t=setTimeout(()=>{jeda=false;pos=box.scrollLeft},1500)};
-box.addEventListener('mouseenter',henti);box.addEventListener('mouseleave',lanjut);
+let pelan=false;box.addEventListener('mouseenter',()=>pelan=true);box.addEventListener('mouseleave',()=>{pelan=false;if(jeda)lanjut()});
 let tx=0,ty=0,tm=null,arah='';box.addEventListener('touchstart',e=>{const p=e.touches[0];tx=p.clientX;ty=p.clientY;arah='';clearTimeout(tm);tm=setTimeout(()=>{if(!arah)henti()},250)},{passive:true});box.addEventListener('touchmove',e=>{if(arah)return;const p=e.touches[0],dx=Math.abs(p.clientX-tx),dy=Math.abs(p.clientY-ty);if(dx<6&&dy<6)return;clearTimeout(tm);arah=dx>dy?'x':'y';if(arah==='x')henti()},{passive:true});box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.shiftKey===false)return;henti();lanjut()},{passive:true});
 box.addEventListener('touchend',()=>{clearTimeout(tm);if(jeda)lanjut()});
-let drag=null;box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:box.scrollLeft};box.style.cursor='grabbing'});
-addEventListener('pointerup',()=>{if(drag){drag=null;box.style.cursor=''}});addEventListener('pointermove',e=>{if(drag)box.scrollLeft=drag.s-(e.clientX-drag.x)});
+let drag=null;box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;henti();drag={x:e.clientX,s:box.scrollLeft};box.style.cursor='grabbing'});
+addEventListener('pointerup',()=>{if(drag){drag=null;box.style.cursor='';lanjut()}});addEventListener('pointermove',e=>{if(drag)box.scrollLeft=drag.s-(e.clientX-drag.x)});
 function step(ts){const dt=last?Math.min(ts-last,50):16;last=ts;const half=box.scrollWidth/2;
-if(!jeda&&half>box.clientWidth&&!document.hidden){pos+=dt*0.035;if(pos>=half)pos-=half;box.scrollLeft=pos}else{pos=box.scrollLeft;if(half&&pos>=half){pos-=half;box.scrollLeft=pos}}
+if(!jeda&&half>box.clientWidth&&!document.hidden){pos+=dt*(pelan?0.012:0.035);if(pos>=half)pos-=half;box.scrollLeft=pos}else{pos=box.scrollLeft;if(half&&pos>=half){pos-=half;box.scrollLeft=pos}}
 requestAnimationFrame(step)}requestAnimationFrame(step);})();
 function recent(){let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}it=it.filter(x=>x&&x.href);$('recentBox').hidden=!it.length;
  $('recentList').innerHTML=it.map(x=>{let u;try{u=new URL(x.href,location.href)}catch(e){return''}const k=(u.origin===location.origin?u.pathname:u.href).replace(/\/$/,'');return `<a href="${u.href}"><svg class="ic"><use href="#${ICO[k]||'i-grid'}"/></svg>${String(x.name||'').replace(/[<>&"]/g,'')}</a>`;}).join('');}
