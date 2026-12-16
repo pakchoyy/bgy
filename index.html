@@ -126,7 +126,7 @@ a{color:inherit}
 body.dark .hero::before{opacity:.55}body.dark .hero::after{mix-blend-mode:overlay}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--soft)}
 .eyebrow b{color:var(--teal2)}body.dark .eyebrow b{color:#5eead4}
-h1{font-size:clamp(2.25rem,min(9.5vw,9vh),4.25rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:14px 0 12px}
+h1{font-size:clamp(2.25rem,9.5vw,5.5rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:14px 0 12px}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 90%,transparent 90%);padding:0 .06em}
 body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 90%,transparent 90%)}
 .lead{max-width:520px;margin:0 auto 24px;font-size:1.0625rem;color:var(--soft)}
@@ -251,7 +251,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 .recent{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.recent::-webkit-scrollbar{display:none}
 .recent a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.875rem;text-decoration:none}
 .recent a .ic{width:18px;height:18px;color:var(--teal2)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:20px auto 0}
+.stats-bawah{position:relative;z-index:3;margin-top:-28px!important;padding-bottom:8px}.stats-bawah a{background:var(--card)!important;box-shadow:0 10px 26px -12px rgba(10,40,40,.35)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin:20px auto 0}
 .stats a{display:flex;flex-direction:column;justify-content:center;min-height:72px;text-decoration:none;transition:transform .15s}.stats a:active{transform:scale(.97)}.stats span,.stats a{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:.8125rem;color:var(--soft)}
 .stats b{display:block;font-size:1.125rem;color:var(--ink);letter-spacing:-.02em}
 .inst{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--teal);border-radius:22px;padding:16px;margin:0 0 20px}
@@ -326,7 +326,6 @@ html{scroll-behavior:smooth}
     <a class="pill" href="#tools">Mulai sekarang <svg class="ic"><use href="#i-down"/></svg></a>
    </div>
    <p class="trust">Tanpa daftar. Bisa langsung dari HP.</p>
-   <div class="stats"><a href="#semua" data-semua><b id="stTool">21</b>Tool</a><a href="#semua" data-kat="gratis"><b id="stFree">13</b>Gratis Full</a><a href="#tentang"><b>SD–SMA</b>Semua jenjang</a></div>
   </div>
   <div class="fan" aria-label="Contoh tampilan tool">
    <a href="/draft-tp/"><img src="/beta/img/draft-tp.webp" alt="Draft TP" width="300" height="431" loading="lazy"></a>
@@ -335,6 +334,7 @@ html{scroll-behavior:smooth}
    <a href="/catatan-walas/"><img src="/beta/img/catatan-walas.webp" alt="Catatan Wali Kelas" width="300" height="431"></a>
    <a href="/modul-ajar/"><img src="/beta/img/modul-ajar.webp" alt="Modul Ajar" width="300" height="431" loading="lazy"></a>
   </div>
+  <div class="wrap"><div class="stats stats-bawah"><a href="#semua" data-semua><b id="stTool">21</b>Tool</a><a href="#semua" data-kat="gratis"><b id="stFree">13</b>Gratis Full</a><a href="#tentang"><b>SD–SMA</b>Semua jenjang</a></div></div>
  </section>
 
  <section class="s" id="semua"><span id="tools"></span>
