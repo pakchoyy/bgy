@@ -14,3 +14,8 @@ header .hdr-btn,header .hdr-menu-btn{border-radius:12px}
 /* pilihan chip: huruf biasa, lebih mudah dibaca */
 .jenjang-chip span,.mode-chip,.chip,.dim-chip{text-transform:none!important;letter-spacing:0!important}
 input[type=file]{min-height:40px;font-size:.875rem!important}
+.dim-chip{min-height:40px;padding:6px 14px!important;font-size:.875rem!important}
+:has(> .dim-chip){gap:8px!important}
+.jenjang-chip{min-height:40px}
+.cb-label,.check-row{min-height:40px;align-items:center}
+.lnk{min-height:40px}
