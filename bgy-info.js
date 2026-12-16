@@ -1168,24 +1168,25 @@
     'html.bgnv-on #toast,html.bgnv-on .toast,html.bgnv-on .bgym-toast{bottom:calc(120px + env(safe-area-inset-bottom))!important;}',
     '.bgnv-sheet{position:fixed;inset:0;z-index:960;background:rgba(15,23,42,.5);display:none;}',
     '.bgnv-sheet.open{display:block;}',
-    '.bgnv-panel{position:absolute;left:0;top:0;bottom:0;width:min(300px,82vw);background:#0d2b3e;overflow-y:auto;overscroll-behavior:contain;',
-    'padding-bottom:calc(76px + env(safe-area-inset-bottom));box-shadow:4px 0 24px rgba(0,0,0,.3);animation:bgnvIn .2s ease;}',
+    '.bgnv-panel{position:absolute;left:0;top:0;bottom:0;width:min(300px,82vw);background:#fbf8f1;overflow-y:auto;overscroll-behavior:contain;',
+    'padding-bottom:calc(76px + env(safe-area-inset-bottom));box-shadow:4px 0 24px rgba(0,0,0,.18);animation:bgnvIn .25s cubic-bezier(.22,1,.36,1);}',
     '@keyframes bgnvIn{from{transform:translateX(-100%);}to{transform:none;}}',
-    '.bgnv-head{display:flex;align-items:center;gap:12px;padding:20px 16px 16px 20px;border-bottom:1px solid rgba(14,165,160,.25);}',
-    '.bgnv-logo{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(14,165,160,.15);border:1.5px solid rgba(14,165,160,.3);overflow:hidden;}',
+    '.bgnv-head{display:flex;align-items:center;gap:12px;padding:20px 16px 16px 20px;border-bottom:1px solid #e6e0d3;}',
+    '.bgnv-logo{width:44px;height:44px;flex:none;border-radius:12px;background:#fff;border:1px solid #e6e0d3;overflow:hidden;}',
     '.bgnv-logo img{width:100%;height:100%;object-fit:contain;display:block;}',
-    '.bgnv-name{flex:1;min-width:0;font-weight:700;font-size:15px;color:#f5f0e8;line-height:1.2;}',
-    '.bgnv-name small{display:block;margin-top:3px;font-size:12px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;color:rgba(14,165,160,.75);}',
-    '.bgnv-head button{width:40px;height:40px;flex:none;border:0;background:rgba(255,255,255,.08);border-radius:10px;color:#e0f2fe;cursor:pointer;display:flex;align-items:center;justify-content:center;}',
-    '.bgnv-sec{display:flex;align-items:center;gap:8px;padding:18px 20px 6px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(14,165,160,.8);}',
-    '.bgnv-sec::after{content:"";flex:1;height:1px;background:rgba(14,165,160,.2);}',
+    '.bgnv-name{flex:1;min-width:0;font-weight:700;font-size:15px;color:#14161a;line-height:1.2;}',
+    '.bgnv-name small{display:block;margin-top:3px;font-size:12px;font-weight:500;letter-spacing:.4px;color:#4a4f57;}',
+    '.bgnv-head button{width:40px;height:40px;flex:none;border:0;background:#fff;border:1px solid #e6e0d3;border-radius:999px;color:#14161a;cursor:pointer;display:flex;align-items:center;justify-content:center;}',
+    '.bgnv-sec{display:flex;align-items:center;gap:8px;padding:18px 20px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4a4f57;}',
+    '.bgnv-sec::after{content:"";flex:1;height:1px;background:#e6e0d3;}',
     '.bgnv-grid a{display:flex;align-items:center;gap:12px;margin:2px 12px;padding:8px 12px;min-height:44px;border-radius:10px;',
-    'color:rgba(224,242,254,.85);font-size:15px;font-weight:500;text-decoration:none;}',
-    '.bgnv-grid a:active,.bgnv-grid a:hover{background:rgba(14,165,160,.14);color:#fff;}',
-    '.bgnv-ic{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(14,165,160,.12);color:#5eead4;display:flex;align-items:center;justify-content:center;}',
+    'color:#14161a;font-size:15px;font-weight:600;text-decoration:none;}',
+    '.bgnv-grid a:active,.bgnv-grid a:hover{background:#f1ece0;}',
+    '.bgnv-ic{flex:none;width:34px;height:34px;border-radius:9px;background:#f1ece0;color:#0b7f7b;display:flex;align-items:center;justify-content:center;}',
     '.bgnv-ic svg{width:18px;height:18px;}',
     'html.bgnv-on footer{display:none!important;}',
     'html.bgnv-on footer{display:none!important;}',
+    'body.dark .bgnv-panel,[data-theme="dark"] .bgnv-panel{background:#111315;}body.dark .bgnv-name,body.dark .bgnv-grid a,body.dark .bgnv-head button{color:#f3f1ec;}body.dark .bgnv-head button,body.dark .bgnv-logo{background:#1a1d21;border-color:#2a2e33;}body.dark .bgnv-head,body.dark .bgnv-sec::after{border-color:#2a2e33;background-color:transparent;}body.dark .bgnv-sec::after{background:#2a2e33;}body.dark .bgnv-sec,body.dark .bgnv-name small{color:#b4b8be;}body.dark .bgnv-ic{background:#23272c;color:#5eead4;}body.dark .bgnv-grid a:hover{background:#23272c;}'+
     'body.dark .bgnv,[data-theme="dark"] .bgnv{background:#0f172a;border-color:#1e293b;}',
     'body.dark .bgnv a,body.dark .bgnv button,[data-theme="dark"] .bgnv a,[data-theme="dark"] .bgnv button{color:#94a3b8;}',
     'body.dark .bgnv .on,[data-theme="dark"] .bgnv .on{color:#2dd4bf;}body.dark .bgnv .on svg,[data-theme="dark"] .bgnv .on svg{background:#134e4a;}',
@@ -1207,8 +1208,8 @@
     document.head.appendChild(st);
     var sheet = document.createElement('div');
     sheet.className = 'bgnv-sheet';
-    sheet.innerHTML = '<div class="bgnv-panel" role="dialog" aria-label="Tools"><div class="bgnv-head"><span class="bgnv-logo"><img src="/guru-cibisd2.png" alt=""></span>' +
-      '<span class="bgnv-name">Bantu Guru Yuk<small>AI Tools untuk semua guru</small></span><button type="button" aria-label="Tutup">' +
+    sheet.innerHTML = '<div class="bgnv-panel" role="dialog" aria-label="Tools"><div class="bgnv-head"><span class="bgnv-logo"><img src="/beta/img/logo-bgy.svg" alt=""></span>' +
+      '<span class="bgnv-name">Bantu Guru Yuk<small>Semua tool untuk guru</small></span><button type="button" aria-label="Tutup">' +
       svgIcon(NAV_ICONS.x) + '</button></div><div class="bgnv-grid"></div></div>';
     var grid = sheet.querySelector('.bgnv-grid'), lastGroup = '';
     // Kelompokkan per kategori sesuai urutan kategori pertama muncul, supaya judul tidak berulang.

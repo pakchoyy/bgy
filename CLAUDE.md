@@ -17,3 +17,6 @@ Untuk tool berbayar (batas gratis, aktivasi, Lynk, Supabase, promo), **ikuti `PR
 - Hanya `main` yang di-build (`ignoreCommand` di `vercel.json`). Branch kerja boleh di-push kapan saja.
 - Gabungkan perubahan jadi satu push ke `main`. Jangan push ke `main` per commit kecil; perbaikan teks/rapi-rapi ikut push berikutnya kecuali mendesak.
 - Jangan memicu deploy ulang tanpa kebutuhan (commit kosong, redeploy berulang). Redeploy manual hanya bila push ke `main` terbukti tidak memicu deploy.
+
+## Huruf besar-kecil teks UI
+Aturan di `ui-casing.json`: semua teks UI memakai Sentence case (huruf besar hanya di awal), termasuk tombol, judul, tab, menu, label, dan placeholder. Label kecil yang tampil kapital (mis. "01 / Tools", nama kelompok) ditulis Sentence case lalu dibesarkan lewat CSS `text-transform:uppercase`. Nama produk/singkatan di `names` tetap seperti aslinya.

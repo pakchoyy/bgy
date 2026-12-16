@@ -126,7 +126,7 @@ a{color:inherit}
 body.dark .hero::before{opacity:.55}body.dark .hero::after{mix-blend-mode:overlay}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--soft)}
 .eyebrow b{color:var(--teal2)}body.dark .eyebrow b{color:#5eead4}
-h1{font-size:clamp(2.75rem,11vw,6.25rem);line-height:.95;letter-spacing:-.045em;font-weight:900;margin:18px 0 16px}
+h1{font-size:clamp(2.75rem,11vw,6.25rem);line-height:1.04;letter-spacing:-.035em;font-weight:900;margin:18px 0 16px}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 90%,transparent 90%);padding:0 .06em}
 body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 90%,transparent 90%)}
 .lead{max-width:520px;margin:0 auto 24px;font-size:1.0625rem;color:var(--soft)}
@@ -147,9 +147,9 @@ body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 9
 @media(prefers-reduced-motion:reduce){.fan a{transition:none}}
 /* sections */
 section.s{padding:64px 0}
-.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;color:var(--teal2);letter-spacing:.04em;margin:0 0 6px}
+.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;color:var(--teal2);letter-spacing:.04em;margin:0 0 6px;text-transform:uppercase}
 body.dark .label{color:#5eead4}
-h2{font-size:clamp(2rem,7vw,3.5rem);line-height:1;letter-spacing:-.04em;font-weight:900;margin:0 0 28px}
+h2{font-size:clamp(1.875rem,7vw,3.5rem);line-height:1.1;letter-spacing:-.03em;font-weight:900;margin:0 0 28px}
 .list{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr;column-gap:40px}}
 .item{display:grid;grid-template-columns:48px 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
@@ -177,7 +177,7 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:.8125rem;text-align:cente
 
 .searchbar{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);max-width:520px;margin:0 auto 18px;cursor:text}
 .searchbar input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-height:50px;outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;padding:2px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -211,10 +211,9 @@ body.dark .tl .ico{color:#5eead4}
 .res .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--teal2);flex:none}
 .res b{display:block;font-size:.9375rem}.res small{color:var(--soft);font-size:.8125rem}
 section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
-.side{display:none}
+.side{display:none}#sideOv{position:fixed;inset:0;z-index:965;background:rgba(15,23,42,.35);display:none}#sideOv.open{display:block}
 @media(min-width:1024px){
- body{padding-left:272px}
- .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:272px;z-index:15;background:var(--card);border-right:1px solid var(--line);padding:14px 12px;overflow-y:auto}
+ .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:300px;z-index:970;transform:translateX(-105%);transition:transform .3s cubic-bezier(.22,1,.36,1);box-shadow:8px 0 30px rgba(0,0,0,.12);background:var(--card);border-right:1px solid var(--line);padding:14px 12px;overflow-y:auto}
  .side .brand{padding:4px 8px 14px}
  .side .searchbar{min-height:44px;margin:0 0 10px;padding:0 12px}.side .searchbar input{min-height:40px;font-size:.9375rem}
  .side details{border-top:1px solid var(--line);padding:4px 0}
@@ -222,21 +221,19 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
  .side summary::-webkit-details-marker{display:none}.side summary::after{content:"+"}.side details[open] summary::after{content:"–"}
  .side a.sl{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.9375rem;min-height:40px}
  .side a.sl:hover{background:var(--chip)}.side a.sl .ic{color:var(--teal2);width:18px;height:18px}
- .top .brand,.dnav,.top [data-cari]{display:none}
+ .side.open{transform:none}
 }
 @media(max-width:759px){.sheet{padding:0}.sheet .box{max-width:none;max-height:none;height:100dvh;border-radius:0;padding:14px 16px}}
 .sheet .searchbar,.searchbar input{min-width:0}.sheet .row .iconbtn{flex:none}@media(min-width:1024px){.beta{left:auto;right:12px}.top .wrap{justify-content:flex-end}}
 .res h4{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 8px 4px}
-.bd{display:inline-flex;align-items:center;font-size:.6875rem;font-weight:800;letter-spacing:.01em;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.bd{display:inline-flex;align-items:center;font-size:.75rem;font-weight:800;letter-spacing:0;padding:3px 9px;border-radius:999px;white-space:nowrap;vertical-align:middle}
 .bf{background:#dcfce7;color:#166534}.bl{background:#fef3c7;color:#92400e}
 body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{background:rgba(245,158,11,.18);color:#fcd34d}
 .tl .bd{align-self:flex-start}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8125rem;color:var(--soft);margin:-12px 0 18px}
 .testi{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.ttrack{display:flex;gap:14px;width:max-content;animation:geser 60s linear infinite}
-.testi:hover .ttrack{animation-play-state:paused}
+.ttrack{display:flex;gap:14px;width:max-content}
 @keyframes geser{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ttrack{animation:none}.testi{overflow-x:auto}}
 .tc{width:280px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .tc .st{color:#f59e0b;letter-spacing:2px;font-size:.9375rem}.tc .st i{color:var(--line);font-style:normal}
 .tc q{font-size:.9375rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;quotes:"\201C" "\201D"}
@@ -268,7 +265,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 .dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);width:280px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);overflow-y:auto;display:none;z-index:400}
 .dropdown-menu.open{display:block}.dropdown-item{display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:40px;font-size:.875rem;font-weight:600;color:inherit;text-decoration:none}.dropdown-item:hover{background:var(--line)}.dropdown-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 #menuOverlay{position:fixed;inset:0;z-index:9;display:none}#menuOverlay.open{display:block}
-html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -312,6 +309,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 </header>
 
 <div id="menuOverlay"></div>
+<div id="sideOv"></div>
 <main>
  <section class="hero">
   <div class="wrap">
@@ -336,10 +334,10 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
  <section class="s" id="semua"><span id="tools"></span>
   <div class="wrap">
    <div class="inst hidden" id="installBanner"><span class="ico"><svg class="ic"><use href="#i-down"/></svg></span><div><b>Install Bantu Guru Yuk</b><small class="install-banner-sub">Buka lebih cepat langsung dari layar HP.</small></div><button class="pill install-banner-btn-yes" type="button" id="instYa">Install</button><button class="x install-banner-btn-no" type="button" id="instNo" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
-   <div id="recentBox" hidden style="margin:0 0 28px"><p class="label">TERAKHIR DIGUNAKAN</p><div class="recent" id="recentList"></div></div>
-   <p class="label">01 / TOOLS</p>
+   <div id="recentBox" hidden style="margin:0 0 28px"><p class="label">Terakhir digunakan</p><div class="recent" id="recentList"></div></div>
+   <p class="label">01 / Tools</p>
    <h2>Mau beresin apa hari ini?</h2>
-   <p class="legend"><small style="display:block;width:100%;margin-bottom:6px">*Sebagian tool gratis penuh, sebagian gratis dengan batas pemakaian.</small><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
+   <p class="legend"><small style="display:block;width:100%;margin-bottom:6px;font-size:.8125rem">*Sebagian tool gratis penuh, sebagian gratis dengan batas pemakaian.</small><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
    <label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cari: nilai, rapor, PDF, absen…" autocomplete="off" aria-label="Cari tool"></label>
    <div class="chips" id="kat" role="group" aria-label="Kategori"></div>
    <div class="grid" id="grid"></div>
@@ -350,7 +348,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 
  <section class="s" style="padding-top:0">
   <div class="wrap">
-   <p class="label">02 / CARA PAKAI</p>
+   <p class="label">02 / Cara pakai</p>
    <ol class="steps" role="tablist"><li><button type="button" role="tab" aria-selected="true" data-i="0"><b>1</b>Pilih tool</button></li><li><button type="button" role="tab" aria-selected="false" data-i="1"><b>2</b>Isi seperlunya</button></li><li><button type="button" role="tab" aria-selected="false" data-i="2"><b>3</b>Salin / unduh</button></li></ol>
    <p class="stepinfo" id="stepInfo" role="tabpanel">Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.</p>
     </div>
@@ -358,7 +356,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 
  <section class="s" id="ulasan" hidden style="padding-top:0">
   <div class="wrap">
-   <p class="label">03 / KATA GURU</p>
+   <p class="label">03 / Kata guru</p>
    <h2>Kata guru yang sudah pakai.</h2>
    <p class="tsum"><span class="st" id="tAvgS" style="color:#f59e0b;letter-spacing:2px"></span><span id="tAvg"></span><button class="pill ghost" type="button" id="tulis" hidden style="min-height:40px">Tulis ulasan</button></p>
   </div>
@@ -367,7 +365,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 
  <section class="s" style="padding-top:0">
   <div class="wrap">
-   <p class="label">04 / UPDATE TERBARU</p>
+   <p class="label">04 / Update terbaru</p>
    <h2>Yang baru di BGY.</h2>
    <ul class="upd">
     <li><b>Deskripsi Ekstrakurikuler</b><small>56 ekskul, golongan Pramuka otomatis dari kelas, di Catatan Wali Kelas — Desember 2026</small></li>
@@ -385,8 +383,8 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
     <img src="/guru-cibisd2.png" alt="Pak Choy" width="72" height="72" loading="lazy">
     <div>
      <h3>Dibuat guru, untuk guru.</h3>
-     <p>Halo, saya Pak Choy. Ada saran atau kendala? Langsung chat saja. BGY gratis berkat dukungan guru-guru, donasi seikhlasnya sangat membantu.</p>
-     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat WhatsApp</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">@pak.choyy</a><button class="pill" type="button" id="donasi" style="background:var(--sun);color:#3d2c00"><svg class="ic"><use href="#i-heart"/></svg> Donasi via QRIS</button></div>
+     <p>Halo, saya Pak Choy. Ada saran atau kendala? Langsung chat saja. Kalau BGY terbantu, boleh traktir kopi seikhlasnya.</p>
+     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat WhatsApp</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">@pak.choyy</a><button class="pill" type="button" id="donasi" style="background:var(--sun);color:#3d2c00"><svg class="ic"><use href="#i-heart"/></svg> Traktir Pak Choy</button></div>
     </div>
    </div>
   </div>
@@ -462,7 +460,10 @@ b.onclick=()=>{const on=!m.classList.contains('open');m.classList.toggle('open',
 o.onclick=tutup;document.addEventListener('click',e=>{if(e.target.closest('#dropdownMenu a,#dropdownMenu button'))tutup()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});})();
 // tombol Tools di navbar bawah membuka daftar tool beranda
-window.openSidebar=function(){$('sheet').hidden=false;$('q2').value='';res();};
+window.openSidebar=function(){if(innerWidth>=1024){$('sidebar').classList.add('open');$('sideOv').classList.add('open');setTimeout(()=>$('q3').focus(),250);}else{$('sheet').hidden=false;$('q2').value='';res();}};
+function tutupSide(){$('sidebar').classList.remove('open');$('sideOv').classList.remove('open')}
+$('sideOv').onclick=tutupSide;document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupSide()});
+document.querySelectorAll('.top .pill[href="#semua"]').forEach(a=>a.onclick=e=>{if(innerWidth>=1024){e.preventDefault();openSidebar();}});
 
 // cara pakai: kartu bisa diketuk
 (function(){const INFO=['Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.','Pilih kelas, mapel, dan isi data seperlunya. Banyak tool punya tombol contoh supaya cepat paham.','Hasil bisa disalin, dibagikan ke WA, atau diunduh jadi Word, Excel, atau PDF. Data tersimpan di HP sendiri.'];
@@ -470,11 +471,22 @@ document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{document.qu
 // donasi QRIS (diatur di /admin > Promo > Traktir)
 $('donasi').onclick=()=>{if(window.bgyTraktir)bgyTraktir('home');else location.href='/dukung/';};
 // efek muncul halus saat digulir
-(function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){if(!('IntersectionObserver'in window))return;
 const st=document.createElement('style');st.textContent='.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}';document.head.appendChild(st);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const pasang=()=>document.querySelectorAll('main .s .wrap > *:not(.rv), #grid > a:not(.rv), .tl-item:not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 pasang();new MutationObserver(pasang).observe($('grid'),{childList:true});})();
+
+// ulasan bergeser sendiri; berhenti saat disentuh/kursor di atasnya, bisa digeser manual
+(function(){const box=document.querySelector('.testi');if(!box)return;let jeda=false,t=null,pos=0,last=0;
+const henti=()=>{jeda=true;clearTimeout(t)},lanjut=()=>{clearTimeout(t);t=setTimeout(()=>{jeda=false;pos=box.scrollLeft},1500)};
+box.addEventListener('mouseenter',henti);box.addEventListener('mouseleave',lanjut);
+box.addEventListener('touchstart',henti,{passive:true});box.addEventListener('touchend',lanjut);
+let drag=null;box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:box.scrollLeft};box.style.cursor='grabbing'});
+addEventListener('pointerup',()=>{if(drag){drag=null;box.style.cursor=''}});addEventListener('pointermove',e=>{if(drag)box.scrollLeft=drag.s-(e.clientX-drag.x)});
+function step(ts){const dt=last?Math.min(ts-last,50):16;last=ts;const half=box.scrollWidth/2;
+if(!jeda&&half>box.clientWidth&&!document.hidden){pos+=dt*0.035;if(pos>=half)pos-=half;box.scrollLeft=pos}else{pos=box.scrollLeft;if(half&&pos>=half){pos-=half;box.scrollLeft=pos}}
+requestAnimationFrame(step)}requestAnimationFrame(step);})();
 function recent(){let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}it=it.filter(x=>x&&x.href);$('recentBox').hidden=!it.length;
  $('recentList').innerHTML=it.map(x=>{let u;try{u=new URL(x.href,location.href)}catch(e){return''}const k=(u.origin===location.origin?u.pathname:u.href).replace(/\/$/,'');return `<a href="${u.href}"><svg class="ic"><use href="#${ICO[k]||'i-grid'}"/></svg>${String(x.name||'').replace(/[<>&"]/g,'')}</a>`;}).join('');}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.closest('#recentList'))return;const t=T.find(t=>{try{return new URL(t[1],location.href).href.replace(/\/$/,'')===a.href.replace(/[?#].*$/,'').replace(/\/$/,'')}catch(_){return false}});if(!t)return;

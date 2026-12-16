@@ -1,0 +1,7 @@
+{
+  "lang": "id",
+  "default": "sentence",
+  "roles": { "badge": "sentence" },
+  "names": ["BGY", "Bantu Guru Yuk", "Pak Choy", "Kurikulum Merdeka", "QRIS", "WhatsApp", "WA", "Excel", "Word", "PDF", "Pro", "TP", "CP", "SD", "SMP", "SMA", "SMK", "KBC", "K13", "LKPD", "CBT", "SPMB", "ASTS", "ASAS", "KKTP", "e-Rapor", "Indonesia", "Perangkat Ajar", "Tentang & Kontak", "Gratis Full"],
+  "ignore": ["lama/**", "admin/**"]
+}
