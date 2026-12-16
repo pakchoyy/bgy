@@ -2,7 +2,7 @@
 
 /* SANDI service worker — caches core assets for offline use. */
 
-const CACHE_NAME = 'sandi-cache-v30';
+const CACHE_NAME = 'sandi-cache-v31';
 const CORE_ASSETS = [
   './',
   './index.html',
