@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf8f1">
-<link rel="icon" href="/guru-cibisd2.png">
+<link rel="icon" href="/img/icon-192.png">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
 <script>
@@ -40,8 +40,8 @@
 <meta name="twitter:image" content="https://www.bantuguruyuk.web.id/guru-cibisd2.png">
 
 <!-- Icons -->
-<link rel="icon" href="/guru-cibisd2.png" type="image/png"/>
-<link rel="apple-touch-icon" href="/guru-cibisd2.png"/>
+<link rel="icon" href="/img/icon-192.png" type="image/png"/>
+<link rel="apple-touch-icon" href="/img/icon-192.png"/>
 
 <!-- PWA -->
 <link rel="manifest" href="/manifest.json"/>
@@ -267,7 +267,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 #menuOverlay{position:fixed;inset:0;z-index:9;display:none}#menuOverlay.open{display:block}
 html{scroll-behavior:smooth}
 .about{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 18px;font-size:.9375rem;line-height:1.6}.about p{margin:0 0 10px}.about ul{margin:0 0 10px;padding-left:20px}.about li{margin:4px 0}.about .muted{margin:0;font-size:.875rem}.about a{color:var(--teal2);font-weight:700}
-.tnav{display:flex;gap:10px;justify-content:center;margin-top:14px}
+
 .tk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 4px 8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--sun) 22%,var(--card));font-size:.9375rem;font-weight:600}.tk .pill{background:var(--sun);color:#3d2c00;min-height:40px}
 .sheet .box{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
@@ -365,7 +365,6 @@ html{scroll-behavior:smooth}
    <p class="tsum"><span class="st" id="tAvgS" style="color:#f59e0b;letter-spacing:2px"></span><span id="tAvg"></span><button class="pill ghost" type="button" id="tulis" hidden style="min-height:40px">Tulis ulasan</button></p>
   </div>
   <div class="testi"><div class="ttrack" id="tTrack"></div></div>
-   <div class="tnav"><button type="button" class="iconbtn" id="tPrev" aria-label="Ulasan sebelumnya"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button><button type="button" class="iconbtn" id="tNext" aria-label="Ulasan berikutnya"><svg class="ic"><use href="#i-arrow"/></svg></button></div>
  </section>
 
  <section class="s" style="padding-top:0">
@@ -395,8 +394,8 @@ html{scroll-behavior:smooth}
     <img src="/guru-cibisd2.png" alt="Pak Choy" width="72" height="72" loading="lazy">
     <div>
      <h3>Dibuat guru, untuk guru.</h3>
-     <p>Halo, saya Pak Choy, guru yang membuat BGY. Ada kendala atau usulan? Chat saya, atau gabung grup WA guru BGY. Kalau BGY terbantu, boleh traktir kopi seikhlasnya.</p>
-     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat Pak Choy</a><a class="pill" href="https://chat.whatsapp.com/H5RcC4v3Age2C3nE37Vn3r" target="_blank" rel="noopener"><svg class="ic"><use href="#i-users"/></svg> Grup WA guru</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">TikTok @pak.choyy</a><button class="pill" type="button" id="donasi" style="background:var(--sun);color:#3d2c00"><svg class="ic"><use href="#i-heart"/></svg> Traktir</button></div>
+     <p>Halo, saya Pak Choy, guru yang membuat BGY. Ada kendala atau usulan? Chat saya, atau gabung grup WA guru BGY. Kalau merasa terbantu dengan BGY, boleh traktir kopi seikhlasnya.</p>
+     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat Pak Choy</a><a class="pill" href="https://chat.whatsapp.com/H5RcC4v3Age2C3nE37Vn3r" target="_blank" rel="noopener" style="background:#25D366;color:#0b2e17"><svg class="ic"><use href="#i-users"/></svg> Grup WA guru</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener">TikTok @pak.choyy</a><button class="pill" type="button" id="donasi" style="background:var(--sun);color:#3d2c00"><svg class="ic"><use href="#i-heart"/></svg> Traktir</button></div>
     </div>
    </div>
   </div>
@@ -452,7 +451,7 @@ const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilita
 function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>grp(t)===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
 function side(){const q=$('q3').value;$('sideList').innerHTML=kelompok(q,(k,L)=>`<details open><summary>${KN[k]}</summary>${L.map(t=>`<a class="sl" href="${t[1]}"><svg class="ic"><use href="#${t[3]}"/></svg>${t[0]}</a>`).join('')}</details>`)||'<p class="kosong">Belum ketemu.</p>';}
 $('q3').addEventListener('input',side);side();
-function res(){const q=$('q2').value;const tk='<div class="tk"><span>Merasa terbantu? Boleh traktir kopi Pak Choy.</span><button type="button" class="pill" data-traktir>Traktir</button></div>';
+function res(){const q=$('q2').value;const tk='<div class="tk"><span>Merasa terbantu dengan BGY? Boleh traktir kopi Pak Choy.</span><button type="button" class="pill" data-traktir>Traktir</button></div>';
  if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join(''))+tk;return;}
  const L=T.filter(t=>cocok(t,q));$('res').innerHTML=(L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>')+tk;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-traktir]')){$('sheet').hidden=true;window.bgyTraktir?bgyTraktir('tools'):location.href='/dukung/';}});
@@ -496,8 +495,8 @@ pasang();new MutationObserver(pasang).observe($('grid'),{childList:true});})();
 (function(){const box=document.querySelector('.testi');if(!box)return;let jeda=false,t=null,pos=0,last=0;
 const henti=()=>{jeda=true;clearTimeout(t)},lanjut=()=>{clearTimeout(t);t=setTimeout(()=>{jeda=false;pos=box.scrollLeft},1500)};
 box.addEventListener('mouseenter',henti);box.addEventListener('mouseleave',lanjut);
-box.addEventListener('touchstart',henti,{passive:true});box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.shiftKey===false)return;henti();lanjut()},{passive:true});
-const lompat=d=>{henti();const c=box.querySelector('.ttrack > *');const w=c?c.offsetWidth+14:300;box.scrollTo({left:box.scrollLeft+d*w,behavior:'smooth'});lanjut()};$('tPrev').onclick=()=>lompat(-1);$('tNext').onclick=()=>lompat(1);box.addEventListener('touchend',lanjut);
+let tx=0,ty=0,tm=null,arah='';box.addEventListener('touchstart',e=>{const p=e.touches[0];tx=p.clientX;ty=p.clientY;arah='';clearTimeout(tm);tm=setTimeout(()=>{if(!arah)henti()},250)},{passive:true});box.addEventListener('touchmove',e=>{if(arah)return;const p=e.touches[0],dx=Math.abs(p.clientX-tx),dy=Math.abs(p.clientY-ty);if(dx<6&&dy<6)return;clearTimeout(tm);arah=dx>dy?'x':'y';if(arah==='x')henti()},{passive:true});box.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&e.shiftKey===false)return;henti();lanjut()},{passive:true});
+box.addEventListener('touchend',()=>{clearTimeout(tm);if(jeda)lanjut()});
 let drag=null;box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:box.scrollLeft};box.style.cursor='grabbing'});
 addEventListener('pointerup',()=>{if(drag){drag=null;box.style.cursor=''}});addEventListener('pointermove',e=>{if(drag)box.scrollLeft=drag.s-(e.clientX-drag.x)});
 function step(ts){const dt=last?Math.min(ts-last,50):16;last=ts;const half=box.scrollWidth/2;

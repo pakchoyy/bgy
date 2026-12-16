@@ -1,5 +1,5 @@
 /* BGY foto — Service Worker */
-const CACHE_NAME = 'bgy-foto-v4';
+const CACHE_NAME = 'bgy-foto-v5';
 const CORE = [
   '/foto/',
   '/foto/manifest.json',

@@ -2,26 +2,28 @@
   "name": "Bantu Guru Yuk",
   "short_name": "GuruYuk",
   "description": "Generator LKPD, Poster, dan Media Pembelajaran",
-
   "start_url": "/lkpd/",
   "scope": "/lkpd/",
-
   "display": "standalone",
   "orientation": "portrait",
-
-  "background_color": "#ffffff",
+  "background_color": "#fbf8f1",
   "theme_color": "#2e7d32",
-
   "icons": [
     {
-      "src": "/lkpd/guru-cibisd2.png",
+      "src": "/img/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/lkpd/guru-cibisd2.png",
+      "src": "/img/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

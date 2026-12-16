@@ -5,15 +5,30 @@
   "start_url": "/teks-sekolah/",
   "scope": "/teks-sekolah/",
   "display": "standalone",
-  "background_color": "#f0f4f8",
+  "background_color": "#fbf8f1",
   "theme_color": "#0ea5a0",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "../guru-cibisd2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "../guru-cibisd2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "../guru-cibisd2.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "../guru-cibisd2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "lang": "id"
 }

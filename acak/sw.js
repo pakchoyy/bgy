@@ -1,5 +1,5 @@
 /* BGY acak — Service Worker */
-const CACHE_NAME = 'bgy-acak-v4';
+const CACHE_NAME = 'bgy-acak-v5';
 const CORE = [
   '/acak/',
   '/acak/manifest.json',
