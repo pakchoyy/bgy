@@ -186,7 +186,6 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:.8125rem;text-align:cente
 @media(hover:hover){.tl:hover,.stats a:hover,.steps button:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(13,122,138,.35);border-color:color-mix(in srgb,var(--teal,#0ea5a0) 45%,var(--line))}.tc:hover{transform:translateY(-3px)}}
 .tl:active{transform:scale(.98)}.pill,.eyebrow,#kat button,#recentList a,.dnav a{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s}@media(hover:hover){.pill:hover,#kat button:hover,#recentList a:hover{transform:scale(1.05);box-shadow:0 8px 20px -10px rgba(13,122,138,.45)}.dnav a:hover{transform:translateY(-2px)}.fan a:hover img{filter:brightness(1.03)}}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.tc{transition:transform .2s}
 .tl:active{transform:scale(.98)}
-.tl{overflow:hidden}.tl .th{display:block;margin:-16px -16px 0;aspect-ratio:312/170;overflow:hidden;background:var(--chip);border-bottom:1px solid var(--line)}.tl .th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s cubic-bezier(.22,1,.36,1)}@media(hover:hover){.tl:hover .th img{transform:scale(1.04)}}.tl .ico{position:relative;margin-top:-26px;margin-left:2px;border:3px solid var(--card);box-sizing:content-box}
 .tl .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--teal2)}
 body.dark .tl .ico{color:#5eead4}
 .tl b{font-size:1rem;letter-spacing:-.01em;line-height:1.25}
@@ -273,6 +272,19 @@ html{scroll-behavior:smooth}
 
 .tk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 4px 8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--sun) 22%,var(--card));font-size:.9375rem;font-weight:600}.tk .pill{background:var(--sun);color:#3d2c00;min-height:40px}
 .sheet .box{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+
+/* Warna per kategori: tint lembut + ikon berwarna */
+.tl{--w:#0d7a8a;--wb:#e3f4f2;background:linear-gradient(180deg,color-mix(in srgb,var(--wb) 55%,var(--card)) 0,var(--card) 62%)}
+.tl.w-rapor{--w:#0d7a8a;--wb:#dcf3ef}
+.tl.w-ajar{--w:#b45309;--wb:#fdefd6}
+.tl.w-admin{--w:#4f46e5;--wb:#e7e8fd}
+.tl.w-util{--w:#be185d;--wb:#fbe4ee}
+.tl .ico{background:var(--wb)!important;color:var(--w)!important}
+@media(hover:hover){.tl:hover{border-color:color-mix(in srgb,var(--w) 45%,var(--line))!important;box-shadow:0 12px 28px -14px color-mix(in srgb,var(--w) 55%,transparent)!important}}
+body.dark .tl.w-rapor{--w:#5eead4;--wb:#173b38}
+body.dark .tl.w-ajar{--w:#fbbf24;--wb:#3a2c12}
+body.dark .tl.w-admin{--w:#a5b4fc;--wb:#25284a}
+body.dark .tl.w-util{--w:#f9a8d4;--wb:#3d1f2f}
 </style>
 </head>
 <body>
@@ -442,11 +454,10 @@ const $=id=>document.getElementById(id);let kat='all';
 const cocok=(t,q)=>{q=q.trim().toLowerCase();return !q||(t[0]+' '+t[4]+' '+t[5]).toLowerCase().includes(q);};
 const ext=u=>/^https/.test(u);
 const POP=['/soal/','/modul-ajar/','/katrol-nilai/','/catatan-walas/','/draft-tp/','/kokurikuler/','/lkpd/','/teks-sekolah/'];let semuaBuka=false;
-const TH={'https://cbt-yuk.web.id':'cbt','https://bjadwal.bantuguruyuk.web.id':'jadwal','https://wkelas.web.id':'wkelas','https://spmbz.web.id':'spmb'};function thn(u){return TH[u]||u.replace(/\//g,'')}
 function grid(){const q=$('q').value;let L=T.filter(t=>(kat==='all'||(kat==='gratis'?t[6]==='f':grp(t)===kat))&&cocok(t,q));if(kat==='all')L=[...L].sort((a,b)=>(grp(a)==='lain')-(grp(b)==='lain'));
  const ringkas=kat==='all'&&!q.trim()&&!semuaBuka;if(ringkas)L=[...L].sort((a,b)=>(POP.indexOf(a[1])+1||99)-(POP.indexOf(b[1])+1||99)).slice(0,8);
  $('lebih').hidden=!ringkas;
- $('grid').innerHTML=L.map(t=>`<a class="tl${ext(t[1])?' x':''}" href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="th"><img src="/img/tool/${thn(t[1])}.webp" loading="lazy" decoding="async" width="312" height="240" alt=""></span><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b>${bdg(t)}<small>${t[4]}</small>${ext(t[1])?'<span class="ext">Buka web terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
+ $('grid').innerHTML=L.map(t=>`<a class="tl w-${t[2]}${ext(t[1])?' x':''}" href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b>${bdg(t)}<small>${t[4]}</small>${ext(t[1])?'<span class="ext">Buka web terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
  $('kat').innerHTML=K.map(k=>`<button type="button" data-k="${k[0]}" class="${k[0]===kat?'on':''}" aria-pressed="${k[0]===kat}">${k[1]}</button>`).join('');}
 const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilitas',lain:'Aplikasi lain ↗'};const grp=t=>/^https/.test(t[1])?'lain':t[2];
 function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>grp(t)===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
