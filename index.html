@@ -106,7 +106,7 @@ a{color:inherit}
 .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 /* header */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.0625rem;text-decoration:none;letter-spacing:-.01em}
 .brand img{width:34px;height:34px}
@@ -163,7 +163,8 @@ body.dark .item .ico{color:#5eead4}
 .item:hover .go .ic{transform:translateX(3px)}.go .ic{transition:transform .2s;width:18px;height:18px}
 /* how */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-weight:700;font-size:.875rem;line-height:1.3}
+.steps button{width:100%;min-height:76px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;font-weight:700;font-size:.875rem;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.steps button[aria-selected=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}.steps button:active{transform:scale(.97)}
+.stepinfo{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:.9375rem;animation:fadeUp .35s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--sun);color:#3d2c00;font-size:.875rem}
 /* creator */
 .creator{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--bg);border-radius:28px;padding:26px}
@@ -267,6 +268,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 .dropdown-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);width:280px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);overflow-y:auto;display:none;z-index:400}
 .dropdown-menu.open{display:block}.dropdown-item{display:flex;align-items:center;gap:10px;padding:11px 16px;min-height:40px;font-size:.875rem;font-weight:600;color:inherit;text-decoration:none}.dropdown-item:hover{background:var(--line)}.dropdown-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 #menuOverlay{position:fixed;inset:0;z-index:9;display:none}#menuOverlay.open{display:block}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -291,13 +293,13 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><rect x="2" y="6" width="20" height="12" rx="4"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
- <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
 <aside id="sidebar" class="side" aria-label="Daftar tool"><a class="brand" href="/"><img src="/beta/img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="/"><img src="/beta/img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a>
+  <span class="brand"><img src="/beta/img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
   <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Utilitas</a></nav>
   <div class="nav">
    <button class="iconbtn" type="button" data-cari aria-label="Cari tool"><svg class="ic"><use href="#i-search"/></svg></button>
@@ -313,7 +315,7 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 <main>
  <section class="hero">
   <div class="wrap">
-   <span class="eyebrow"><b>Gratis</b> · dipakai ribuan guru se-Indonesia</span>
+   <span class="eyebrow"><b>Gratis*</b> · dipakai ribuan guru se-Indonesia</span>
    <h1>Kerjaan guru.<br><em>Beres</em> lebih cepat.</h1>
    <p class="lead">Buat soal, modul ajar, katrol nilai, sampai catatan rapor. Tinggal isi, hasil langsung jadi.</p>
    <div class="ctas">
@@ -337,10 +339,11 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
    <div id="recentBox" hidden style="margin:0 0 28px"><p class="label">TERAKHIR DIGUNAKAN</p><div class="recent" id="recentList"></div></div>
    <p class="label">01 / TOOLS</p>
    <h2>Mau beresin apa hari ini?</h2>
-   <p class="legend"><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
+   <p class="legend"><small style="display:block;width:100%;margin-bottom:6px">*Sebagian tool gratis penuh, sebagian gratis dengan batas pemakaian.</small><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
    <label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cari: nilai, rapor, PDF, absen…" autocomplete="off" aria-label="Cari tool"></label>
    <div class="chips" id="kat" role="group" aria-label="Kategori"></div>
    <div class="grid" id="grid"></div>
+   <p style="margin:18px 0 0;text-align:center"><button class="pill ghost" type="button" id="lebih" onclick="semuaBuka=true;grid()">Lihat selengkapnya (<span id="nT">21</span> tool) <svg class="ic"><use href="#i-arrow"/></svg></button></p>
   </div>
  </section>
 
@@ -348,7 +351,8 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
  <section class="s" style="padding-top:0">
   <div class="wrap">
    <p class="label">02 / CARA PAKAI</p>
-   <ol class="steps"><li><b>1</b>Pilih tool</li><li><b>2</b>Isi seperlunya</li><li><b>3</b>Salin / unduh</li></ol>
+   <ol class="steps" role="tablist"><li><button type="button" role="tab" aria-selected="true" data-i="0"><b>1</b>Pilih tool</button></li><li><button type="button" role="tab" aria-selected="false" data-i="1"><b>2</b>Isi seperlunya</button></li><li><button type="button" role="tab" aria-selected="false" data-i="2"><b>3</b>Salin / unduh</button></li></ol>
+   <p class="stepinfo" id="stepInfo" role="tabpanel">Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.</p>
     </div>
  </section>
 
@@ -381,8 +385,8 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
     <img src="/guru-cibisd2.png" alt="Pak Choy" width="72" height="72" loading="lazy">
     <div>
      <h3>Dibuat guru, untuk guru.</h3>
-     <p>Halo, saya Pak Choy. Ada saran atau kendala? Langsung chat saja.</p>
-     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat WhatsApp</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">@pak.choyy</a><a class="pill" href="/dukung/" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">Dukung BGY</a></div>
+     <p>Halo, saya Pak Choy. Ada saran atau kendala? Langsung chat saja. BGY gratis berkat dukungan guru-guru, donasi seikhlasnya sangat membantu.</p>
+     <div class="links"><a class="pill" href="https://wa.me/" data-bgy-wa target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg> Chat WhatsApp</a><a class="pill" href="https://tiktok.com/@pak.choyy" target="_blank" rel="noopener" style="background:transparent;color:var(--bg);border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent)">@pak.choyy</a><button class="pill" type="button" id="donasi" style="background:var(--sun);color:#3d2c00"><svg class="ic"><use href="#i-heart"/></svg> Donasi via QRIS</button></div>
     </div>
    </div>
   </div>
@@ -428,7 +432,10 @@ const K=[['all','Semua'],['rapor','Rapor'],['ajar','Perangkat Ajar'],['admin','A
 const $=id=>document.getElementById(id);let kat='all';
 const cocok=(t,q)=>{q=q.trim().toLowerCase();return !q||(t[0]+' '+t[4]+' '+t[5]).toLowerCase().includes(q);};
 const ext=u=>/^https/.test(u);
-function grid(){const q=$('q').value,L=T.filter(t=>(kat==='all'||t[2]===kat)&&cocok(t,q));
+const POP=['/soal/','/modul-ajar/','/katrol-nilai/','/catatan-walas/','/draft-tp/','/kokurikuler/','/lkpd/','/teks-sekolah/'];let semuaBuka=false;
+function grid(){const q=$('q').value;let L=T.filter(t=>(kat==='all'||t[2]===kat)&&cocok(t,q));
+ const ringkas=kat==='all'&&!q.trim()&&!semuaBuka;if(ringkas)L=[...L].sort((a,b)=>(POP.indexOf(a[1])+1||99)-(POP.indexOf(b[1])+1||99)).slice(0,8);
+ $('lebih').hidden=!ringkas;
  $('grid').innerHTML=L.map(t=>`<a class="tl" href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b>${bdg(t)}<small>${t[4]}</small>${ext(t[1])?'<span class="ext">Aplikasi terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
  $('kat').innerHTML=K.map(k=>`<button type="button" data-k="${k[0]}" class="${k[0]===kat?'on':''}" aria-pressed="${k[0]===kat}">${k[1]}</button>`).join('');}
 const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilitas'};
@@ -456,6 +463,18 @@ o.onclick=tutup;document.addEventListener('click',e=>{if(e.target.closest('#drop
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});})();
 // tombol Tools di navbar bawah membuka daftar tool beranda
 window.openSidebar=function(){$('sheet').hidden=false;$('q2').value='';res();};
+
+// cara pakai: kartu bisa diketuk
+(function(){const INFO=['Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.','Pilih kelas, mapel, dan isi data seperlunya. Banyak tool punya tombol contoh supaya cepat paham.','Hasil bisa disalin, dibagikan ke WA, atau diunduh jadi Word, Excel, atau PDF. Data tersimpan di HP sendiri.'];
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.steps button').forEach(x=>x.setAttribute('aria-selected',x===b));const el=$('stepInfo');el.textContent=INFO[b.dataset.i];el.style.animation='none';el.offsetWidth;el.style.animation='';});})();
+// donasi QRIS (diatur di /admin > Promo > Traktir)
+$('donasi').onclick=()=>{if(window.bgyTraktir)bgyTraktir('home');else location.href='/dukung/';};
+// efek muncul halus saat digulir
+(function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const st=document.createElement('style');st.textContent='.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}';document.head.appendChild(st);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const pasang=()=>document.querySelectorAll('main .s .wrap > *:not(.rv), #grid > a:not(.rv), .tl-item:not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+pasang();new MutationObserver(pasang).observe($('grid'),{childList:true});})();
 function recent(){let it=[];try{it=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}it=it.filter(x=>x&&x.href);$('recentBox').hidden=!it.length;
  $('recentList').innerHTML=it.map(x=>{let u;try{u=new URL(x.href,location.href)}catch(e){return''}const k=(u.origin===location.origin?u.pathname:u.href).replace(/\/$/,'');return `<a href="${u.href}"><svg class="ic"><use href="#${ICO[k]||'i-grid'}"/></svg>${String(x.name||'').replace(/[<>&"]/g,'')}</a>`;}).join('');}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.closest('#recentList'))return;const t=T.find(t=>{try{return new URL(t[1],location.href).href.replace(/\/$/,'')===a.href.replace(/[?#].*$/,'').replace(/\/$/,'')}catch(_){return false}});if(!t)return;

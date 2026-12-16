@@ -411,7 +411,7 @@
     }
   }
 
-  /* ---- 4b. Akses admin cepat: ketuk judul header 5x ---- */
+  /* ---- 4b. Akses admin cepat: ketuk logo/judul header 4x cepat ---- */
   function mountAdminTap() {
     if (page === 'admin') return;
     // Ketuk di mana saja pada bar header (atau judul besar beranda) 5x.
@@ -425,11 +425,13 @@
     // capture=true: tetap terhitung walau tombol di dalam header menahan event.
     target.addEventListener('click', function (e) {
       // Ketukan tombol/link/kolom cari di header tidak ikut dihitung.
-      if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"]')) return;
+      if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"], .dropdown-menu, [data-cari]')) return;
+      // Hanya logo atau judul yang dihitung.
+      if (!(e.target.closest && e.target.closest('h1, .header-brand, .brand, .hero-title'))) return;
       count++;
       if (timer) clearTimeout(timer);
-      timer = setTimeout(function () { count = 0; }, 4000);
-      if (count >= 5) {
+      timer = setTimeout(function () { count = 0; }, 1500);
+      if (count >= 4) {
         count = 0;
         if (timer) clearTimeout(timer);
         location.href = '/admin/';

@@ -1,13 +1,11 @@
-/* Tema baru BGY (senada beranda). Dimuat setelah <style> tool. Hanya tampilan, tidak mengubah fungsi. */
-:root{--bg:#fbf8f1;--card-bg:#fff;--text:#14161a;--text-light:#4a4f57;--border:#e6e0d3;--input-bg:#fffdf8;--gray-100:#f4efe4;--gray-200:#e6e0d3;--radius:16px;--shadow:0 1px 2px rgba(20,22,26,.04),0 6px 20px rgba(20,22,26,.06)}
+/* Tema baru BGY (senada beranda). Dimuat setelah <style> tool. Hanya tampilan, tidak mengubah fungsi.
+   Header tetap hijau khas BGY; yang berubah: logo, latar krem, garis dan sudut lebih lembut. */
+:root{--bg:#fbf8f1;--card-bg:#fff;--text:#14161a;--text-light:#4a4f57;--border:#e6e0d3;--input-bg:#fffdf8;--gray-100:#f4efe4;--gray-200:#e6e0d3;--radius:16px}
 body.dark{--bg:#111315;--card-bg:#1a1d21;--text:#f3f1ec;--text-light:#b4b8be;--border:#2a2e33;--input-bg:#15181b;--gray-100:#202429;--gray-200:#2a2e33}
 body{background:var(--bg)}
-/* header terang, tembus pandang */
-header,body.dark header{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none!important;border-bottom:1px solid var(--border)}
-header h1,header .header-title-inline,header .header-brand h1,header .header-brand-text h1{color:var(--text)!important;letter-spacing:-.01em}
-header .hdr-sep{color:var(--text-light)!important;opacity:1}
-header .header-brand img{content:url(/beta/img/logo-bgy.svg);width:36px!important;height:36px!important;border-radius:10px;background:none!important;border:0!important;padding:0!important;object-fit:contain}
-header .hdr-btn,header .hdr-menu-btn{border:1px solid var(--border)!important;background:var(--card-bg)!important;color:var(--text)!important;border-radius:999px!important}
-header .badge-free{background:var(--gray-100)!important;color:var(--text-light)!important;border:1px solid var(--border)!important}
-/* kartu & tombol */
+header .header-brand img{content:url(/beta/img/logo-bgy.svg);width:36px!important;height:36px!important;border-radius:10px;background:#fff!important;border:0!important;padding:0!important;object-fit:contain}
+header .hdr-btn,header .hdr-menu-btn{border-radius:12px}
 .card,.section-card,.panel{border-radius:20px}
+/* menu dropdown: teks jelas di HP */
+.dropdown-menu{border-radius:14px}
+.dropdown-item{font-size:.9rem!important;min-height:44px;color:var(--text)!important}

@@ -1,5 +1,5 @@
 /* BGY Dokumen Resmi — Service Worker */
-const CACHE_NAME = 'bgy-dok-v12';
+const CACHE_NAME = 'bgy-dok-v13';
 const CACHE_URLS = [
   '/dokumen/',
   '/dokumen/index.html',

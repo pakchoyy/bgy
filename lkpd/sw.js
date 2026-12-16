@@ -1,4 +1,4 @@
-const CACHE_NAME = "bantu-guru-v24";
+const CACHE_NAME = "bantu-guru-v25";
 
 // FILE WAJIB CACHE
 const CORE_ASSETS = [
