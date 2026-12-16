@@ -9,3 +9,7 @@ header .hdr-btn,header .hdr-menu-btn{border-radius:12px}
 /* menu dropdown: teks jelas di HP */
 .dropdown-menu{border-radius:14px}
 .dropdown-item{font-size:.9rem!important;min-height:44px;color:var(--text)!important}
+/* jarak keterangan kecil di bawah isian, supaya tidak menempel */
+.source-note,.form-hint,.field-hint{margin:6px 0 12px!important;font-size:.8125rem!important;line-height:1.5!important}
+/* pilihan chip: huruf biasa, lebih mudah dibaca */
+.jenjang-chip span,.mode-chip,.chip,.dim-chip{text-transform:none!important;letter-spacing:0!important}

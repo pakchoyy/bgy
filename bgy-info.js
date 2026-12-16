@@ -297,16 +297,23 @@
     d2.className = 'bgym-divider';
     slot.appendChild(d2);
     }
-    slot.appendChild(menuButton(ICONS.share, 'Bagikan ke teman guru', shareTool));
-    var tkBtn = menuButton(CUP, 'Traktir Pak Choy', function () { openTraktir('menu'); });
-    tkBtn.style.display = 'none';
-    slot.appendChild(tkBtn);
-    traktirSetting().then(function (v) { if (v) tkBtn.style.display = ''; });
     slot.appendChild(menuButton(ICONS.chat, 'Kritik & saran', function () {
       track('menu', 'Kritik & saran', 'wa');
       window.open(window.bgyWaUrl('Halo Pak Choy, saya pakai ' + toolName() + '. Kritik/saran/lapor bug: '), '_blank', 'noopener');
     }));
+    slot.appendChild(menuButton(ICONS.users || ICONS.chat, 'Grup WA guru BGY', function () {
+      track('menu', 'Grup WA', 'wa');
+      window.open(GRUP_WA, '_blank', 'noopener');
+    }));
+    var tkBtn = menuButton(CUP, 'Traktir Pak Choy', function () { openTraktir('menu'); });
+    tkBtn.style.display = 'none';
+    slot.appendChild(tkBtn);
+    traktirSetting().then(function (v) { if (v) tkBtn.style.display = ''; });
+    slot.appendChild(menuButton(ICONS.share, 'Bagikan ke teman guru', shareTool));
   }
+  // Grup WhatsApp guru BGY: tanya kendala & usulan.
+  var GRUP_WA = 'https://chat.whatsapp.com/H5RcC4v3Age2C3nE37Vn3r';
+  window.bgyGrupWa = GRUP_WA;
   function menuButton(icon, text, onClick) {
     var b = document.createElement('button');
     b.type = 'button';
