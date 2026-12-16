@@ -1192,7 +1192,11 @@
     '.bgnv-ic{flex:none;width:34px;height:34px;border-radius:9px;background:#f1ece0;color:#0b7f7b;display:flex;align-items:center;justify-content:center;}',
     '.bgnv-ic svg{width:18px;height:18px;}',
     'html.bgnv-on footer{display:none!important;}',
-    'html.bgnv-on footer{display:none!important;}',
+    '.bgnv{transition:transform .28s cubic-bezier(.22,1,.36,1);}html.bgnv-off .bgnv{transform:translateY(calc(100% + 2px))!important;}',
+    '.bgnv-tog{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:951;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#14161a;color:#fff;box-shadow:0 0 0 3px #0ea5a0,0 6px 18px rgba(0,0,0,.28);transition:bottom .28s cubic-bezier(.22,1,.36,1),box-shadow .2s;-webkit-tap-highlight-color:transparent;}',
+    '.bgnv-tog svg{width:20px;height:20px;}html.bgnv-on .bgnv{padding-right:56px;}html.bgnv-on .bgnv-tog{right:10px;bottom:calc(9px + env(safe-area-inset-bottom));width:40px;height:40px;box-shadow:0 0 0 3px #0ea5a0,0 0 12px rgba(14,165,160,.5);}',
+    'html.bgnv-off .rk-nav,html.bgnv-off .nav-wrap,html.bgnv-off .bnav{padding-right:68px!important;}html.bgnv-off .bgnv-tog{box-shadow:0 0 0 3px #9aa1aa,0 6px 18px rgba(0,0,0,.28);color:#c9ced4;}',
+    'body.dark .bgnv-tog,[data-theme="dark"] .bgnv-tog{background:#f3f1ec;color:#14161a;}',
     'body.dark .bgnv-panel,[data-theme="dark"] .bgnv-panel{background:#111315;}body.dark .bgnv-name,body.dark .bgnv-grid a,body.dark .bgnv-head button{color:#f3f1ec;}body.dark .bgnv-head button,body.dark .bgnv-logo{background:#1a1d21;border-color:#2a2e33;}body.dark .bgnv-head,body.dark .bgnv-sec::after{border-color:#2a2e33;background-color:transparent;}body.dark .bgnv-sec::after{background:#2a2e33;}body.dark .bgnv-sec,body.dark .bgnv-name small{color:#b4b8be;}body.dark .bgnv-ic{background:#23272c;color:#5eead4;}body.dark .bgnv-grid a:hover{background:#23272c;}'+
     'body.dark .bgnv,[data-theme="dark"] .bgnv{background:#0f172a;border-color:#1e293b;}',
     'body.dark .bgnv a,body.dark .bgnv button,[data-theme="dark"] .bgnv a,[data-theme="dark"] .bgnv button{color:#94a3b8;}',
@@ -1271,7 +1275,23 @@
     });
     document.body.appendChild(nav);
     document.body.appendChild(sheet);
-    document.documentElement.classList.add('bgnv-on');
+    var H = document.documentElement, tog = document.createElement('button');
+    tog.type = 'button'; tog.className = 'bgnv-tog';
+    tog.innerHTML = svgIcon('<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>');
+    function setNav(on) {
+      H.classList.toggle('bgnv-on', on); H.classList.toggle('bgnv-off', !on);
+      tog.setAttribute('aria-pressed', on ? 'true' : 'false');
+      tog.setAttribute('aria-label', on ? 'Sembunyikan menu bawah' : 'Tampilkan menu bawah');
+      tog.title = tog.getAttribute('aria-label');
+    }
+    var off = false; try { off = localStorage.getItem('bgy_nav_off') === '1'; } catch (e) {}
+    setNav(!off);
+    tog.addEventListener('click', function () {
+      var on = !H.classList.contains('bgnv-on'); setNav(on);
+      try { localStorage.setItem('bgy_nav_off', on ? '0' : '1'); } catch (e) {}
+      track('nav', on ? 'Menu bawah on' : 'Menu bawah off', '');
+    });
+    document.body.appendChild(tog);
   }
 
 
