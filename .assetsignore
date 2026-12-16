@@ -9,3 +9,4 @@ wrangler.toml
 vercel.json
 *.md
 .assetsignore
+.claude
