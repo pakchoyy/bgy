@@ -147,7 +147,7 @@ body.dark h1 em{background:linear-gradient(transparent 62%,#b98a12 62%,#b98a12 9
 @media(prefers-reduced-motion:reduce){.fan a{transition:none}}
 /* sections */
 section.s{padding:64px 0}
-.label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8125rem;color:var(--teal2);letter-spacing:.04em;margin:0 0 6px;text-transform:uppercase}
+.label{font-size:.875rem;font-weight:800;color:var(--teal2);margin:0 0 6px}
 body.dark .label{color:#5eead4}
 h2{font-size:clamp(1.875rem,7vw,3.5rem);line-height:1.1;letter-spacing:-.03em;font-weight:900;margin:0 0 28px}
 .list{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr}
@@ -268,6 +268,8 @@ body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{backgro
 html{scroll-behavior:smooth}
 .about{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 18px;font-size:.9375rem;line-height:1.6}.about p{margin:0 0 10px}.about ul{margin:0 0 10px;padding-left:20px}.about li{margin:4px 0}.about .muted{margin:0;font-size:.875rem}.about a{color:var(--teal2);font-weight:700}
 .tnav{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.tk{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 4px 8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--sun) 22%,var(--card));font-size:.9375rem;font-weight:600}.tk .pill{background:var(--sun);color:#3d2c00;min-height:40px}
+.sheet .box{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -295,10 +297,10 @@ html{scroll-behavior:smooth}
  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
-<aside id="sidebar" class="side" aria-label="Daftar tool"><a class="brand" href="/"><img src="/beta/img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
+<aside id="sidebar" class="side" aria-label="Daftar tool"><a class="brand" href="/"><img src="/img/logo-bgy.webp" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
 <header class="top">
  <div class="wrap">
-  <span class="brand"><img src="/beta/img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
+  <span class="brand"><img src="/img/logo-bgy.webp" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
   <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Utilitas</a></nav>
   <div class="nav">
    <button class="iconbtn" type="button" data-cari aria-label="Cari tool"><svg class="ic"><use href="#i-search"/></svg></button>
@@ -337,7 +339,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
    <div class="inst hidden" id="installBanner"><span class="ico"><svg class="ic"><use href="#i-down"/></svg></span><div><b>Install Bantu Guru Yuk</b><small class="install-banner-sub">Buka lebih cepat langsung dari layar HP.</small></div><button class="pill install-banner-btn-yes" type="button" id="instYa">Install</button><button class="x install-banner-btn-no" type="button" id="instNo" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
    <div id="recentBox" hidden style="margin:0 0 28px"><p class="label">Terakhir digunakan</p><div class="recent" id="recentList"></div></div>
-   <p class="label">01 / Tools</p>
+   <p class="label">Tools</p>
    <h2>Mau beresin apa hari ini?</h2>
    <p class="legend"><small style="display:block;width:100%;margin-bottom:6px;font-size:.8125rem">*Sebagian tool gratis penuh, sebagian gratis dengan batas pemakaian.</small><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
    <label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cari: nilai, rapor, PDF, absen…" autocomplete="off" aria-label="Cari tool"></label>
@@ -350,7 +352,7 @@ html{scroll-behavior:smooth}
 
  <section class="s" style="padding-top:0">
   <div class="wrap">
-   <p class="label">02 / Cara pakai</p>
+   <p class="label">Cara pakai</p>
    <ol class="steps" role="tablist"><li><button type="button" role="tab" aria-selected="true" data-i="0"><b>1</b>Pilih tool</button></li><li><button type="button" role="tab" aria-selected="false" data-i="1"><b>2</b>Isi seperlunya</button></li><li><button type="button" role="tab" aria-selected="false" data-i="2"><b>3</b>Salin / unduh</button></li></ol>
    <p class="stepinfo" id="stepInfo" role="tabpanel">Ketuk tool yang dibutuhkan di daftar atas, atau cari namanya. Tidak perlu daftar akun.</p>
     </div>
@@ -358,7 +360,7 @@ html{scroll-behavior:smooth}
 
  <section class="s" id="ulasan" hidden style="padding-top:0">
   <div class="wrap">
-   <p class="label">03 / Kata guru</p>
+   <p class="label">Ulasan</p>
    <h2>Kata guru yang sudah pakai.</h2>
    <p class="tsum"><span class="st" id="tAvgS" style="color:#f59e0b;letter-spacing:2px"></span><span id="tAvg"></span><button class="pill ghost" type="button" id="tulis" hidden style="min-height:40px">Tulis ulasan</button></p>
   </div>
@@ -368,7 +370,7 @@ html{scroll-behavior:smooth}
 
  <section class="s" style="padding-top:0">
   <div class="wrap">
-   <p class="label">04 / Update terbaru</p>
+   <p class="label">Update</p>
    <h2>Yang baru di BGY.</h2>
    <ul class="upd">
     <li><b>Deskripsi Ekstrakurikuler</b><small>56 ekskul, golongan Pramuka otomatis dari kelas, di Catatan Wali Kelas — Desember 2026</small></li>
@@ -382,7 +384,7 @@ html{scroll-behavior:smooth}
 
  <section class="s" id="tentang" style="padding-top:0">
   <div class="wrap">
-   <p class="label">05 / Tentang</p>
+   <p class="label">Tentang</p>
    <h2>Apa itu BGY?</h2>
    <div class="about">
     <p><b>Bantu Guru Yuk (BGY)</b> adalah kumpulan alat bantu kerja guru: membuat soal, modul ajar, LKPD, katrol nilai, catatan rapor, sampai surat dan administrasi kelas.</p>
@@ -450,7 +452,10 @@ const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilita
 function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>grp(t)===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
 function side(){const q=$('q3').value;$('sideList').innerHTML=kelompok(q,(k,L)=>`<details open><summary>${KN[k]}</summary>${L.map(t=>`<a class="sl" href="${t[1]}"><svg class="ic"><use href="#${t[3]}"/></svg>${t[0]}</a>`).join('')}</details>`)||'<p class="kosong">Belum ketemu.</p>';}
 $('q3').addEventListener('input',side);side();
-function res(){const q=$('q2').value;if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join(''));return;}const L=T.filter(t=>cocok(t,q));$('res').innerHTML=L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>';}
+function res(){const q=$('q2').value;const tk='<div class="tk"><span>Merasa terbantu? Boleh traktir kopi Pak Choy.</span><button type="button" class="pill" data-traktir>Traktir</button></div>';
+ if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join(''))+tk;return;}
+ const L=T.filter(t=>cocok(t,q));$('res').innerHTML=(L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>')+tk;}
+document.addEventListener('click',e=>{if(e.target.closest('[data-traktir]')){$('sheet').hidden=true;window.bgyTraktir?bgyTraktir('tools'):location.href='/dukung/';}});
 $('q').addEventListener('input',grid);$('q2').addEventListener('input',res);
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
  if(e.target.closest('[data-cari]')){$('sheet').hidden=false;$('q2').value='';res();setTimeout(()=>$('q2').focus(),50);}
@@ -484,7 +489,7 @@ $('donasi').onclick=()=>{if(window.bgyTraktir)bgyTraktir('home');else location.h
 (function(){if(!('IntersectionObserver'in window))return;
 const st=document.createElement('style');st.textContent='.rv{opacity:0;transform:translateY(18px)}.rv.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}';document.head.appendChild(st);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-const pasang=()=>document.querySelectorAll('main .s .wrap > *:not(.rv), #grid > a:not(.rv), .tl-item:not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+const pasang=()=>document.querySelectorAll('main .s:not(#ulasan) .wrap > *:not(.rv), #grid > a:not(.rv), .tl-item:not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
 pasang();new MutationObserver(pasang).observe($('grid'),{childList:true});})();
 
 // ulasan bergeser sendiri; berhenti saat disentuh/kursor di atasnya, bisa digeser manual
