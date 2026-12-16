@@ -219,6 +219,7 @@ footer a{color:inherit;}
   #printArea .detail td:first-child{width:120px;}
   #printArea .ttd,#printArea table{page-break-inside:avoid;}
 }
+.two-col>*{min-width:0}.jenis-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.jc{min-width:0}.jn,.jd{white-space:normal;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="/fonts/bgy-font.css?v=2">
 <script src="/kontak.js"></script>
@@ -801,7 +802,8 @@ function cetak(){ peringatanKosong(); siapCetak(); gaEvent('teks_cetak',{jenis})
 function mintaUlasan(){ if(window.bgyAskReview) window.bgyAskReview({delay:3000}); }
 function wordDoc(title,inner,css){
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title)}</title>`+
-    `<style>@page{size:21cm 29.7cm;margin:1.8cm 2cm;}body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;}p{margin:0 0 8pt;text-align:justify;}${css||''}</style></head><body>${inner}</body></html>`;
+    `<style>@page{size:21cm 29.7cm;margin:1.8cm 2cm;}body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;}p{margin:0 0 8pt;text-align:justify;}${css||''}.two-col>*{min-width:0}.jenis-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.jc{min-width:0}.jn,.jd{white-space:normal;overflow-wrap:anywhere}
+</style></head><body>${inner}</body></html>`;
 }
 function unduhBlob(html,nama){
   const blob=new Blob(['﻿',html],{type:'application/msword'});

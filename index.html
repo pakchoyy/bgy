@@ -180,8 +180,8 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:.8125rem;text-align:cente
 .chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible;padding:2px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.875rem;cursor:pointer}
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .tl{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:132px;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
 @media(hover:hover){.tl:hover,.stats a:hover,.steps button:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(13,122,138,.35);border-color:color-mix(in srgb,var(--teal,#0ea5a0) 45%,var(--line))}.tc:hover{transform:translateY(-3px)}}
 .tl:active{transform:scale(.98)}.pill,.eyebrow,#kat button,#recentList a,.dnav a{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background-color .18s}@media(hover:hover){.pill:hover,#kat button:hover,#recentList a:hover{transform:scale(1.05);box-shadow:0 8px 20px -10px rgba(13,122,138,.45)}.dnav a:hover{transform:translateY(-2px)}.fan a:hover img{filter:brightness(1.03)}}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.tc{transition:transform .2s}

@@ -1280,7 +1280,7 @@
     document.body.appendChild(nav);
     document.body.appendChild(sheet);
     var H = document.documentElement, tog = document.createElement('button');
-    tog.type = 'button'; tog.className = 'bgnv-tog';
+    tog.type = 'button'; tog.className = 'bgnv-tog ajak';
     tog.innerHTML = svgIcon('<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>');
     function setNav(on) {
       H.classList.toggle('bgnv-on', on); H.classList.toggle('bgnv-off', !on);
@@ -1288,7 +1288,7 @@
       tog.setAttribute('aria-label', on ? 'Sembunyikan menu bawah' : 'Tampilkan menu bawah');
       tog.title = tog.getAttribute('aria-label');
     }
-    var off = true; try { off = localStorage.getItem('bgy_nav_off') !== '0'; if (!localStorage.getItem('bgy_nav_tog_seen')) tog.classList.add('ajak'); } catch (e) {}
+    var off = true; try { off = localStorage.getItem('bgy_nav_off') !== '0'; } catch (e) {}
     setNav(!off);
     var POS = 'bgy_nav_tog_pos', dr = null, geser = false;
     function taruh(x, y) {
@@ -1319,7 +1319,6 @@
     addEventListener('resize', function () { if (tog.classList.contains('moved')) { var r = tog.getBoundingClientRect(); taruh(r.left, r.top); } });
     tog.addEventListener('click', function (e) {
       if (geser) { geser = false; e.preventDefault(); return; }
-      tog.classList.remove('ajak'); try { localStorage.setItem('bgy_nav_tog_seen', '1'); } catch (_) {}
       var on = !H.classList.contains('bgnv-on'); setNav(on);
       try { localStorage.setItem('bgy_nav_off', on ? '0' : '1'); } catch (e) {}
       track('nav', on ? 'Menu bawah on' : 'Menu bawah off', '');
