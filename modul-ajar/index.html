@@ -5,9 +5,9 @@
 <script>if(!/\/$/.test(location.pathname)&&!/\.[a-z0-9]+$/i.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Bantu Guru Yuk | Modul Ajar SD SMP SMA SMK</title>
-<link rel="icon" href="/img/icon-192.png" sizes="192x192" type="image/png"/>
-<link rel="shortcut icon" href="/img/icon-192.png" type="image/png"/>
-<link rel="apple-touch-icon" href="/img/icon-192.png"/>
+<link rel="icon" href="/img/icon-192.png?v=3" sizes="192x192" type="image/png"/>
+<link rel="shortcut icon" href="/img/icon-192.png?v=3" type="image/png"/>
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=3"/>
 <link rel="manifest" href="/modul-ajar/manifest.json"/>
 <meta name="theme-color" content="#0d9488"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2"></script>
@@ -64,7 +64,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);min-height
 
 /* GENERATE OVERLAY */
 #generateOverlay{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0d2137 0%,#0a3d4a 50%,#0d2137 100%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:0;}
-#generateOverlay .go-logo{width:72px;height:72px;border-radius:20px;margin-bottom:24px;box-shadow:0 0 40px rgba(14,165,160,.5);}
+#generateOverlay .go-logo{width:72px;height:72px;border-radius:50%;margin-bottom:24px;box-shadow:0 0 40px rgba(14,165,160,.5);}
 #generateOverlay .go-ring-wrap{position:relative;width:110px;height:110px;margin-bottom:28px;}
 #generateOverlay .go-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;}
 #generateOverlay .go-ring1{border-top-color:#0ea5a0;border-right-color:#0ea5a0;animation:goSpin1 1.2s linear infinite;}
@@ -268,7 +268,7 @@ footer a{color:inherit;text-decoration:underline;}
 
 <!-- LOADING -->
 <div id="loadingScreen">
-  <img src="../guru-cibisd2.png" alt="Logo"/>
+  <img src="/img/logo-bgy.webp?v=3" alt="Logo"/>
   <div class="ls-title">Bantu Guru Yuk</div>
   <div class="ls-sub">Generator Modul Ajar</div>
   <div class="ls-spinner"></div>
@@ -276,7 +276,8 @@ footer a{color:inherit;text-decoration:underline;}
 
 <!-- GENERATE OVERLAY -->
 <div id="generateOverlay">
-  <img src="../guru-cibisd2.png" alt="Logo" class="go-logo" onerror="this.style.display='none'"/>
+  <img src="/img/logo-bgy.webp?v=3" alt="Logo" class="go-logo" onerror="this.style.display='none'"/>
+  <div style="font-weight:800;font-size:18px;letter-spacing:-.01em;margin:-12px 0 18px">Bantu Guru Yuk</div>
   <div class="go-ring-wrap">
     <div class="go-ring go-ring1"></div>
     <div class="go-ring go-ring2"></div>
@@ -325,7 +326,7 @@ footer a{color:inherit;text-decoration:underline;}
 <header>
   <div class="header-inner">
     <div class="header-brand">
-      <img src="../guru-cibisd2.png" alt="Logo"/>
+      <img src="/img/logo-bgy.webp?v=3" alt="Logo"/>
       <div class="header-brand-text">
         <h1>BGY | Modul Ajar <span id="hBadge" class="badge-free">FREE</span></h1>
       </div>

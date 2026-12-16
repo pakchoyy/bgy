@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf8f1">
-<link rel="icon" href="/img/icon-192.png">
+<link rel="icon" href="/img/icon-192.png?v=3">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
 <script>
@@ -40,8 +40,8 @@
 <meta name="twitter:image" content="https://www.bantuguruyuk.web.id/guru-cibisd2.png">
 
 <!-- Icons -->
-<link rel="icon" href="/img/icon-192.png" type="image/png"/>
-<link rel="apple-touch-icon" href="/img/icon-192.png"/>
+<link rel="icon" href="/img/icon-192.png?v=3" type="image/png"/>
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=3"/>
 
 <!-- PWA -->
 <link rel="manifest" href="/manifest.json"/>
@@ -163,7 +163,7 @@ body.dark .item .ico{color:#5eead4}
 .item:hover .go .ic{transform:translateX(3px)}.go .ic{transition:transform .2s;width:18px;height:18px}
 /* how */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.steps button{width:100%;min-height:76px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;font-weight:700;font-size:.875rem;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.steps button[aria-selected=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}.steps button:active{transform:scale(.97)}
+.steps button{transition:transform .2s,box-shadow .2s,border-color .2s;width:100%;min-height:76px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;font:inherit;font-weight:700;font-size:.875rem;line-height:1.3;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.steps button[aria-selected=true]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}.steps button:active{transform:scale(.97)}
 .stepinfo{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:.9375rem;animation:fadeUp .35s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .steps b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--sun);color:#3d2c00;font-size:.875rem}
 /* creator */
@@ -182,7 +182,9 @@ footer{padding:32px 0 48px;color:var(--soft);font-size:.8125rem;text-align:cente
 .chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
-.tl{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:132px;transition:transform .15s}
+.tl{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:132px;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s}
+@media(hover:hover){.tl:hover,.stats a:hover,.steps button:hover{transform:translateY(-4px);box-shadow:0 12px 28px -12px rgba(13,122,138,.35);border-color:color-mix(in srgb,var(--teal,#0ea5a0) 45%,var(--line))}.tc:hover{transform:translateY(-3px)}}
+.tl:active{transform:scale(.98)}.tc{transition:transform .2s}
 .tl:active{transform:scale(.98)}
 .tl .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--teal2)}
 body.dark .tl .ico{color:#5eead4}
@@ -297,10 +299,10 @@ html{scroll-behavior:smooth}
  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol><symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
-<aside id="sidebar" class="side" aria-label="Daftar tool"><a class="brand" href="/"><img src="/img/logo-bgy.webp" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
+<aside id="sidebar" class="side" aria-label="Daftar tool"><a class="brand" href="/"><img src="/img/logo-bgy.webp?v=3" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
 <header class="top">
  <div class="wrap">
-  <span class="brand"><img src="/img/logo-bgy.webp" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
+  <span class="brand"><img src="/img/logo-bgy.webp?v=3" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
   <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Utilitas</a></nav>
   <div class="nav">
    <button class="iconbtn" type="button" data-cari aria-label="Cari tool"><svg class="ic"><use href="#i-search"/></svg></button>
@@ -456,7 +458,7 @@ function res(){const q=$('q2').value;const tk='<div class="tk"><span>Merasa terb
  const L=T.filter(t=>cocok(t,q));$('res').innerHTML=(L.map(t=>`<a href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>')+tk;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-traktir]')){$('sheet').hidden=true;window.bgyTraktir?bgyTraktir('tools'):location.href='/dukung/';}});
 $('q').addEventListener('input',grid);$('q2').addEventListener('input',res);
-document.addEventListener('click',e=>{const sa=e.target.closest('.stats a[href="#semua"]');if(sa){if(sa.dataset.kat){kat=sa.dataset.kat}else{kat='all';semuaBuka=true}if(window.chips)chips();grid();}const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
+document.addEventListener('click',e=>{const sa=e.target.closest('.stats a[href="#semua"]');if(sa){e.preventDefault();setTimeout(()=>{const g=$('q');const y=g.getBoundingClientRect().top+scrollY-90;scrollTo({top:y,behavior:'smooth'})},30);if(sa.dataset.kat){kat=sa.dataset.kat}else{kat='all';semuaBuka=true}if(window.chips)chips();grid();}const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
  if(e.target.closest('[data-cari]')){$('sheet').hidden=false;$('q2').value='';res();setTimeout(()=>$('q2').focus(),50);}
  if(e.target.closest('#tutup')||e.target.id==='sheet')$('sheet').hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true;if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.querySelector('[data-cari]').click();}});

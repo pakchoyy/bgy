@@ -1221,7 +1221,7 @@
     document.head.appendChild(st);
     var sheet = document.createElement('div');
     sheet.className = 'bgnv-sheet';
-    sheet.innerHTML = '<div class="bgnv-panel" role="dialog" aria-label="Tools"><div class="bgnv-head"><span class="bgnv-logo"><img src="/img/logo-bgy.webp" alt=""></span>' +
+    sheet.innerHTML = '<div class="bgnv-panel" role="dialog" aria-label="Tools"><div class="bgnv-head"><span class="bgnv-logo"><img src="/img/logo-bgy.webp?v=3" alt=""></span>' +
       '<span class="bgnv-name">Bantu Guru Yuk<small>Semua tool untuk guru</small></span><button type="button" aria-label="Tutup">' +
       svgIcon(NAV_ICONS.x) + '</button></div><div class="bgnv-grid"></div></div>';
     var grid = sheet.querySelector('.bgnv-grid'), lastGroup = '';
