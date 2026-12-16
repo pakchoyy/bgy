@@ -1735,3 +1735,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', labeliIsian); else labeliIsian();
 })();
+
+/* Badge paket gratis di header tampil "Gratis*" (ada batas pemakaian), bukan "FREE". */
+(function () {
+  function rapi(el) {
+    if (el && el.textContent.trim() === 'FREE') {
+      el.textContent = 'Gratis*';
+      el.title = 'Gratis dengan batas pemakaian';
+    }
+  }
+  function pasang() {
+    ['hBadge', 'headerBadge'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el._bgyRapi) return;
+      el._bgyRapi = 1; rapi(el);
+      new MutationObserver(function () { rapi(el); }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pasang); else pasang();
+  // Modul Ajar menulis ulang isi <h1>, jadi pasang lagi kalau badge diganti elemen baru.
+  new MutationObserver(function () { var e = document.getElementById('hBadge') || document.getElementById('headerBadge'); if (e && !e._bgyRapi) pasang(); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+})();
