@@ -423,7 +423,9 @@
     target.style.touchAction = 'manipulation';
     var count = 0, timer = null;
     // capture=true: tetap terhitung walau tombol di dalam header menahan event.
-    target.addEventListener('click', function () {
+    target.addEventListener('click', function (e) {
+      // Ketukan tombol/link/kolom cari di header tidak ikut dihitung.
+      if (e.target.closest && e.target.closest('button, a, input, select, textarea, label, [role="button"]')) return;
       count++;
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () { count = 0; }, 4000);
