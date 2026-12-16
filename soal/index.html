@@ -407,7 +407,8 @@ footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.8);}
   <div class="ls-title">Bantu Guru Yuk</div>
   <div class="ls-sub">Kurikulum Merdeka Based · Powered by AI</div>
   <div class="ls-spinner"></div>
-</div>
+</div><script>(function(){var t0=Date.now();function tutup(){var el=document.getElementById("loadingScreen");if(!el)return;setTimeout(function(){el.style.transition="opacity .45s";el.style.opacity="0";setTimeout(function(){el.remove()},450)},Math.max(0,1100-(Date.now()-t0)))}if(document.readyState==="complete")tutup();else addEventListener("load",tutup);setTimeout(tutup,4000)})();</script>
+
 
 <!-- ══ GENERATE LOADING OVERLAY ══ -->
 <div id="generateOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#0d2137 0%,#0a3d4a 50%,#0d2137 100%);flex-direction:column;align-items:center;justify-content:center;gap:0;">
@@ -1361,7 +1362,7 @@ const PAKET_DEFAULT={aktif:false,free:{harian:1},plus:{harian:4,kuota:20,bulan:3
 let PAKET=(()=>{try{return Object.assign({},PAKET_DEFAULT,JSON.parse(localStorage.getItem('bgy_paket_soal')||'{}'));}catch{return PAKET_DEFAULT;}})();
 // Init dijalankan setelah seluruh skrip terbaca, supaya semua let/const di bawah sudah siap.
 queueMicrotask(function init(){
-  const ls=document.getElementById('loadingScreen');
+  const ls=document.getElementById('loadingScreenX');
   try{
     window.addEventListener('load',()=>{
       if(ls){ls.style.opacity='0';ls.style.transition='opacity .4s';setTimeout(()=>{try{ls.remove();}catch(e){}},400);}

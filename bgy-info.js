@@ -1710,7 +1710,8 @@
       if (!punya) { punya = true; return; }
       siap = true;
       var a = document.activeElement, ngetik = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-      if (!window.BGY_NO_AUTORELOAD && (document.hidden || (!ngetik && sentuh < mulai))) muat(); else banner();
+      var isi = false; document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea').forEach(function (el) { if (el.value && el.value !== el.defaultValue) isi = true; });
+      if (!window.BGY_NO_AUTORELOAD && (document.hidden || (!ngetik && !isi))) muat(); else banner();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { sembunyi = Date.now(); if (siap === true && !window.BGY_NO_AUTORELOAD) muat(); return; }

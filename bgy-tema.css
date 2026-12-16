@@ -29,3 +29,10 @@ body:not(.dark) #limitInfo{filter:brightness(.8)}
 body:not(.dark) #opsiNote,body:not(.dark) .row-3 label > span,body:not(.dark) .hint-box strong,body:not(.dark) .pdf-hint b{color:#0a5f6b!important}
 #tabKodeBtn{background:#b45309!important}
 .btn-chatgpt{background:#0b7a5e!important}
+/* Form lebih mudah dibaca (label Sentence case, isian lebih besar) */
+.form-group > label,.field > label,.form-label,label.lbl,.card label:not(.chip):not(.dim-chip):not(.jenjang-chip):not(.cb-label):not(.check-row):not(.mode-chip){text-transform:none!important;letter-spacing:0!important;font-size:.9375rem!important;font-weight:700}
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],input:not([type]),select,textarea{min-height:48px;font-size:1rem!important;padding:10px 14px!important;border-radius:12px!important}
+textarea{min-height:96px}
+/* Tombol seragam: utama teal penuh, sekunder bergaris */
+.btn-primary,.btn-generate,.btn-main,#btnGenerate,.btn-next{min-height:52px!important;border-radius:14px!important;font-size:1rem!important;font-weight:800!important}
+.btn-secondary,.btn-outline{min-height:48px!important;border-radius:14px!important}

@@ -195,8 +195,9 @@ footer .visitor a{color:#fff;text-decoration:none;}
   <img src="/img/logo-bgy.webp?v=3" style="width:72px;height:72px;object-fit:contain;margin-bottom:12px;" alt="Logo">
   <div style="font-size:20px;font-weight:bold;">Bantu Guru Yuk</div>
   <div style="font-size:13px;margin-top:6px;">Loading...</div>
-</div>
-<script>window.addEventListener("load",()=>{const el=document.getElementById("loadingScreen");if(el)el.remove();});</script>
+</div><script>(function(){var t0=Date.now();function tutup(){var el=document.getElementById("loadingScreen");if(!el)return;setTimeout(function(){el.style.transition="opacity .45s";el.style.opacity="0";setTimeout(function(){el.remove()},450)},Math.max(0,1100-(Date.now()-t0)))}if(document.readyState==="complete")tutup();else addEventListener("load",tutup);setTimeout(tutup,4000)})();</script>
+
+<script>window.addEventListener("load",()=>{const el=document.getElementById("loadingScreenX");if(el)el.remove();});</script>
 
 <!-- INSTALL POPUP -->
 <div id="installPopup">
