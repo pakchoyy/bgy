@@ -5,6 +5,8 @@
 <script>if(!/\/$/.test(location.pathname)&&!/\.[a-z0-9]+$/i.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Bantu Guru Yuk | Buat Soal</title>
+<meta name="description" content="Buat soal untuk SD, SMP, SMA, dan SMK: PG, PG kompleks, benar/salah, isian, dan uraian. Atur level C1 sampai C6, HOTS, atau AKM, lengkap kunci jawaban dan kisi-kisi, lalu unduh Word."/>
+<meta property="og:description" content="Buat soal untuk SD, SMP, SMA, dan SMK: PG, PG kompleks, benar/salah, isian, dan uraian. Atur level C1 sampai C6, HOTS, atau AKM, lengkap kunci jawaban dan kisi-kisi, lalu unduh Word."/>
 <link rel="icon" href="/img/icon-192.png?v=3" sizes="192x192" type="image/png"/>
 <link rel="shortcut icon" href="/img/icon-192.png?v=3" type="image/png"/>
 <link rel="apple-touch-icon" href="/img/icon-192.png?v=3"/>
@@ -370,7 +372,7 @@ footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.8);}
     @keyframes goBar{0%{width:0%;margin-left:0;}50%{width:70%;margin-left:0;}100%{width:0%;margin-left:100%;};}
 
 #proWelcomeOverlay .pw-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
-    #proWelcomeOverlay .pw-confetti span{position:absolute;top:-20px;width:10px;height:10px;border-radius:2px;animation:pwFall linear infinite;}
+    #proWelcomeOverlay .pw-confetti span{position:absolute;top:-20px;width:10px;height:10px;border-radius:2px;animation:pwFall linear 1 both;}
     @keyframes pwFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
     #proWelcomeOverlay .pw-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:1rem;font-weight:900;padding:7px 22px;border-radius:99px;letter-spacing:2px;display:inline-block;margin-bottom:20px;box-shadow:0 4px 20px rgba(245,158,11,.5);animation:pwPulse 1.5s ease-in-out infinite;}
     @keyframes pwPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
@@ -405,7 +407,7 @@ footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.8);}
 <div id="loadingScreen">
   <img src="/img/logo-bgy.webp?v=3" alt="Logo"/>
   <div class="ls-title">Bantu Guru Yuk</div>
-  <div class="ls-sub">Kurikulum Merdeka Based · Powered by AI</div>
+  <div class="ls-sub">Generator soal</div>
   <div class="ls-spinner"></div>
 </div><script>(function(){var t0=Date.now();function tutup(){var el=document.getElementById("loadingScreen");if(!el)return;setTimeout(function(){el.style.transition="opacity .45s";el.style.opacity="0";setTimeout(function(){el.remove()},450)},Math.max(0,1100-(Date.now()-t0)))}if(document.readyState==="complete")tutup();else addEventListener("load",tutup);setTimeout(tutup,4000)})();</script>
 
@@ -4005,7 +4007,7 @@ function showProWelcome(){
   if(conf){
     conf.innerHTML='';
     const colors=['#f59e0b','#0ea5a0','#3b82f6','#10b981','#ef4444','#8b5cf6','#fff'];
-    for(let i=0;i<60;i++){
+    for(let i=0;i<24;i++){
       const s=document.createElement('span');
       const color=colors[i%colors.length];
       const size=6+Math.random()*8;

@@ -51,7 +51,7 @@
     { icon: ICONS.soal, title: 'Buat Soal', desc: 'Buat soal gak sampai 10 menit', url: 'https://www.bantuguruyuk.web.id/soal', path: '/soal' },
     { icon: ICONS.modul, title: 'Modul Ajar', desc: 'Sat-set, anti bingung', url: 'https://www.bantuguruyuk.web.id/modul-ajar', path: '/modul-ajar' },
     { icon: ICONS.lkpd, title: 'Prompt LKPD', desc: 'Praktis buat prompt LKPD', url: 'https://www.bantuguruyuk.web.id/lkpd', path: '/lkpd' },
-    { icon: ICONS.game, title: 'Prompt Game', desc: 'Sat-set buat prompt game IFP', url: 'https://bmedia.bantuguruyuk.web.id/buat', path: '/buat' }
+    { icon: ICONS.game, title: 'Game IFP', desc: 'Main game atau buat prompt game', url: 'https://www.bantuguruyuk.web.id/game-ifp/', path: '/game-ifp' }
   ];
   var ALL_TOOLS_URL = 'https://www.bantuguruyuk.web.id';
   var ROTATE_MS = 6000;
@@ -1145,7 +1145,6 @@
   ];
   var ALL_TOOLS = [
     ['Draft TP', 'Tujuan Pembelajaran siap e-Rapor', '/draft-tp/', '<path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" />', 'Persiapan Mengajar'],
-    ['Prompt Game', 'Game edukatif untuk IFP', 'https://bmedia.bantuguruyuk.web.id/buat', '<line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />', 'Pembelajaran'],
     ['Modul Kokurikuler', 'Sesuai Panduan Kokurikuler 2025', '/kokurikuler/', '<path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" />', 'Pembelajaran'],
     ['Katrol Nilai', 'Hitung & katrol nilai otomatis', '/katrol-nilai/', '<path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />', 'Administrasi'],
     ['Teks Sekolah', 'Undangan rapor & surat, sekali klik', '/teks-sekolah/', '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />', 'Administrasi'],
@@ -1155,10 +1154,9 @@
     ['Catatan Wali Kelas', 'Catatan rapor sapaan Ananda', '/catatan-walas/', '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>', 'Administrasi'],
     ['Acak Kelas', 'Kelompok & roda nama siswa', '/acak/', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', 'Tools Lainnya'],
     ['Foto Tools', 'Kompres foto & pas foto', '/foto/', '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/>', 'Tools Lainnya'],
-    ['Presensi Siswa', 'Absensi siswa QR & PJJ', 'https://presiswa.bantuguruyuk.web.id', '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" />', 'Web Lainnya'],
-    ['Presensi Guru', 'Absensi & rekap kehadiran guru', 'https://preguru.bantuguruyuk.web.id', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/>', 'Web Lainnya'],
+    ['Presensi', 'Presensi siswa & presensi guru', '/presensi/', '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" />', 'Web Lainnya'],
+    ['Game IFP', 'Main game atau buat prompt game', '/game-ifp/', '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.885 8.06A2 2 0 0 0 3.8 19c.786 0 1.524-.388 1.968-1.036L7.4 15.6a1 1 0 0 1 .826-.43h7.548a1 1 0 0 1 .826.43l1.632 2.364A2.39 2.39 0 0 0 20.2 19a2 2 0 0 0 1.983-2.35l-.885-8.06A4 4 0 0 0 17.32 5z"/>', 'Web Lainnya'],
     ['CBT Yuk', 'Ujian online untuk siswa', 'https://cbt-yuk.web.id', '<path d="m9 10 2 2 4-4"/><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/>', 'Web Lainnya'],
-    ['Media Belajar', 'Media interaktif karya guru', 'https://bmedia.bantuguruyuk.web.id', '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>', 'Web Lainnya'],
     ['Wali Kelas', 'Administrasi wali kelas', 'https://wkelas.web.id', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', 'Web Lainnya'],
     ['SPMB Zone', 'Halaman SPMB sekolah', 'https://spmbz.web.id', '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10"/><path d="M18 5v17"/><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>', 'Web Lainnya']
   ];
@@ -1241,7 +1239,7 @@
       }
       var a = document.createElement('a');
       a.href = t[2];
-      var luar = t[4] === 'Web Lainnya';
+      var luar = /^https?:/.test(t[2]);
       if (luar) { a.target = '_blank'; a.rel = 'noopener'; }
       a.innerHTML = '<span class="bgnv-ic">' + svgIcon(t[3]) + '</span><span></span>' +
         (luar ? '<span style="margin-left:auto;opacity:.6;display:flex">' + svgIcon('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>').replace('<svg ', '<svg width="14" height="14" ') + '</span>' : '');

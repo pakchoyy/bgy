@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bantu Guru Yuk | Game IFP</title>
+<meta name="description" content="Game edukasi SD sampai SMA untuk layar IFP, plus generator prompt untuk membuat game sendiri dengan Gemini, Claude, atau Canva AI."/>
+<link rel="canonical" href="https://www.bantuguruyuk.web.id/game-ifp/"/>
+<meta property="og:title" content="Bantu Guru Yuk | Game IFP"/>
+<meta property="og:description" content="Game edukasi SD sampai SMA untuk layar IFP, plus generator prompt untuk membuat game sendiri dengan Gemini, Claude, atau Canva AI."/>
+<meta property="og:image" content="https://www.bantuguruyuk.web.id/img/icon-512.png?v=3"/>
+<link rel="icon" href="/img/icon-192.png?v=3" sizes="192x192" type="image/png"/>
+<link rel="apple-touch-icon" href="/img/icon-192.png?v=3"/>
+<meta name="theme-color" content="#0ea5a0"/>
+<link rel="manifest" href="/manifest.json"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-83WBBEE5BG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-83WBBEE5BG');</script>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('pre-dark')}catch(e){}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fbf8f1;--card:#fff;--text:#14201f;--muted:#4b5b59;--line:#e7e1d3;--teal:#0a7470;--teal2:#0ea5a0;--soft:#e6f6f5}
+body.dark{--bg:#121716;--card:#1b2321;--text:#eef4f3;--muted:#a9b8b5;--line:#2b3634;--teal:#5eead4;--teal2:#2dd4bf;--soft:#173b38}
+html.pre-dark body{background:#121716}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.ic{width:1.2em;height:1.2em;flex:none}
+header{background:linear-gradient(135deg,#0ea5a0,#0d7a8a);color:#fff;position:sticky;top:0;z-index:50}
+.hin{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:60px}
+.hin img{width:40px;height:40px;border-radius:50%;background:#fbf8f1}
+.hin h1{font-size:1.05rem;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
+.hb:hover{background:rgba(255,255,255,.26)}
+.dd{position:absolute;right:16px;top:62px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);min-width:240px;padding:6px;display:none}
+.dd.open{display:block}
+.dd a,.dd button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;font:inherit;font-size:.95rem;color:inherit;text-decoration:none;border-radius:10px;cursor:pointer;text-align:left}
+.dd a:hover,.dd button:hover{background:var(--soft)}
+.dd hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+main{flex:1;max-width:960px;width:100%;margin:0 auto;padding:28px 16px 48px}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h2{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.15;margin:6px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.02rem;max-width:62ch}
+.pilih{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:640px){.pilih{grid-template-columns:minmax(0,1fr)}}
+.kartu{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){.kartu:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(10,60,60,.45);border-color:var(--teal2)}}
+.kartu:active{transform:scale(.99)}
+.ki{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--teal);display:grid;place-items:center}
+.ki .ic{width:26px;height:26px}
+.kartu h3{font-size:1.2rem}
+.untuk{font-size:.85rem;font-weight:700;color:var(--teal)}
+.kartu ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:.95rem}
+.kartu li{display:flex;gap:8px;align-items:flex-start}
+.kartu li .ic{color:var(--teal);margin-top:3px;width:1em;height:1em}
+.buka{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;background:#0a7470;color:#fff;font-weight:800}
+body.dark .buka{background:#2dd4bf;color:#062522}
+.catatan{margin-top:22px;font-size:.9rem;color:var(--muted)}
+footer{text-align:center;padding:22px 16px 28px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:var(--teal)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+<script src="/bgy-info.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.885 8.06A2 2 0 0 0 3.8 19c.786 0 1.524-.388 1.968-1.036L7.4 15.6a1 1 0 0 1 .826-.43h7.548a1 1 0 0 1 .826.43l1.632 2.364A2.39 2.39 0 0 0 20.2 19a2 2 0 0 0 1.983-2.35l-.885-8.06A4 4 0 0 0 17.32 5z"/></symbol><symbol id="i-buat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+</svg>
+<header><div class="hin">
+<img src="/img/logo-bgy.webp?v=3" alt="Logo BGY"/>
+<h1>BGY | Game IFP</h1>
+<button class="hb" id="btnDark" type="button" aria-label="Mode gelap/terang"><svg class="ic" aria-hidden="true"><use id="darkIcon" href="#i-moon"/></svg></button>
+<button class="hb" id="btnMenu" type="button" aria-label="Menu" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<div class="dd" id="dropdownMenu">
+<a href="/"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</a>
+<a href="/#tentang"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang &amp; kontak</a>
+<hr/>
+<div data-bgy-menu></div>
+</div>
+</div></header>
+<main>
+<div class="eyebrow">Game IFP</div>
+<h2>Mau main game atau bikin game?</h2>
+<p class="lead">Pakai game yang sudah jadi di Main-yuk, atau susun prompt supaya AI membuatkan game sesuai materi Bapak/Ibu.</p>
+<div class="pilih"><a class="kartu" href="https://bmedia.bantuguruyuk.web.id" target="_blank" rel="noopener" data-t="Main game"><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-main"/></svg></span><h3>Main game</h3><div class="untuk">Game siap pakai untuk SD sampai SMA</div><ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Tampil penuh di layar IFP</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Bisa main bareng dari HP (Mabar Yuk)</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Soal di game bisa diganti soal sendiri</span></li></ul><span class="buka">Buka Main-yuk <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span></a><a class="kartu" href="https://bmedia.bantuguruyuk.web.id/buat" target="_blank" rel="noopener" data-t="Buat prompt game"><span class="ki"><svg class="ic" aria-hidden="true"><use href="#i-buat"/></svg></span><h3>Buat prompt game</h3><div class="untuk">Bikin game sesuai materi sendiri</div><ul><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Isi jenjang, kelas, mapel, dan materi</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Prompt siap tempel ke Gemini, Claude, atau Canva AI</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Riwayat prompt tersimpan di perangkat</span></li></ul><span class="buka">Buka Prompt Game <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span></a></div>
+<p class="catatan">Keduanya terbuka di tab baru, di situs Main-yuk.</p>
+</main>
+<footer>Game IFP &bull; © 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a></footer>
+<script>
+(function(){
+var b=document.body,m=document.getElementById('dropdownMenu'),bm=document.getElementById('btnMenu');
+function set(d){b.classList.toggle('dark',d);document.getElementById('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');}
+try{set(localStorage.getItem('theme')==='dark')}catch(e){}
+document.documentElement.classList.remove('pre-dark');
+document.getElementById('btnDark').onclick=function(){var d=!b.classList.contains('dark');set(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}};
+bm.onclick=function(e){e.stopPropagation();var o=m.classList.toggle('open');bm.setAttribute('aria-expanded',o)};
+document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('open')});
+document.querySelectorAll('.kartu').forEach(function(a){a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','pilih_tool',{tool:a.dataset.t})})});
+})();
+</script>
+</body>
+</html>

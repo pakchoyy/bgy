@@ -417,26 +417,24 @@ html{scroll-behavior:smooth}
 
 <script>
 const T=[
-['Buat Soal','/soal/','ajar','i-file','Soal PG, isian, uraian + kunci, ekspor Word','ujian ulangan pg','l'],
-['Modul Ajar','/modul-ajar/','ajar','i-book','Modul ajar & RPP Deep Learning, KBC, K13','rpp','l'],
-['Draft TP','/draft-tp/','rapor','i-target','Tujuan pembelajaran sesuai CP, siap e-Rapor','tujuan pembelajaran cp','f'],
-['Katrol Nilai','/katrol-nilai/','rapor','i-chart','Hitung & katrol nilai sekelas, hasil Excel','nilai rapor','f'],
-['Catatan Wali Kelas','/catatan-walas/','rapor','i-pen','Catatan rapor, kokurikuler, ekstrakurikuler','walas ekskul pramuka deskripsi','f'],
-['Modul Kokurikuler','/kokurikuler/','ajar','i-sprout','Prompt modul kokurikuler SD 2025','p5','l'],
-['Prompt LKPD','/lkpd/','ajar','i-img','LKPD, poster, flashcard, lembar mewarnai','lembar kerja','l'],
-['Teks Sekolah','/teks-sekolah/','admin','i-msg','Undangan rapor, rapat, pemberitahuan libur','surat undangan wa','f'],
-['Acak Kelas','/acak/','util','i-users','Bagi kelompok, roda putar nama, urutan maju','kelompok undian','f'],
-['PDF Tools','/pdf/','util','i-file','Gabung, pisah, kompres, tanda tangan PDF','pdf','f'],
-['Foto Tools','/foto/','util','i-img','Kompres foto 100 KB, pas foto 3x4','pas foto kompres','f'],
-['Simpan Sandi','/sandi/','util','i-lock','Simpan akun digital guru, terenkripsi PIN','password akun','f'],
-['Prompt Game','https://bmedia.bantuguruyuk.web.id/buat','ajar','i-game','Game edukatif untuk papan interaktif','ifp','l'],
-['Media Belajar','https://bmedia.bantuguruyuk.web.id','ajar','i-game','Kumpulan media belajar interaktif','media',''],
-['CBT Yuk','https://cbt-yuk.web.id','ajar','i-check','Ujian online, nilai langsung keluar','ujian online cbt',''],
-['Buat Jadwal','https://bjadwal.bantuguruyuk.web.id','admin','i-cal','Jadwal pelajaran otomatis tanpa bentrok','jadwal pelajaran','f'],
-['Wali Kelas','https://wkelas.web.id','admin','i-users','Administrasi wali kelas dalam satu tempat','walas',''],
-['Presensi Siswa','https://presiswa.bantuguruyuk.web.id','admin','i-check','Absensi siswa QR/link, rekap bulanan','absen','l'],
-['Presensi Guru','https://preguru.bantuguruyuk.web.id','admin','i-check','Absensi dan rekap kehadiran guru','absen',''],
-['SPMB Zone','https://spmbz.web.id','admin','i-home','Halaman SPMB sekolah, daftar dari HP','ppdb pendaftaran','']];
+['Buat Soal','/soal/','ajar','i-file','PG, PG kompleks, benar/salah, isian, uraian. Atur level C1 sampai C6, lengkap kunci dan kisi-kisi, unduh Word','ujian ulangan pg hots akm kisi-kisi','l'],
+['Modul Ajar','/modul-ajar/','ajar','i-book','Modul Deep Learning, KBC, atau K13 dibuat langsung, lengkap asesmen dan rubrik. Unduh Word','rpp deep learning kbc','l'],
+['Draft TP','/draft-tp/','rapor','i-target','TP dari CP per fase, tiap TP maksimal 100 karakter sesuai batas e-Rapor. Tinggal salin','tujuan pembelajaran cp erapor','f'],
+['Katrol Nilai','/katrol-nilai/','rapor','i-chart','Upload Excel nilai sekelas, pilih cara katrol, unduh hasilnya. Ada versi file Excel juga','nilai rapor excel','f'],
+['Catatan Wali Kelas','/catatan-walas/','rapor','i-pen','Ketuk sikap siswa, draf catatan rapor jadi. Plus deskripsi kokurikuler dan 56 ekskul','walas ekskul pramuka deskripsi rapor','f'],
+['Modul Kokurikuler','/kokurikuler/','ajar','i-sprout','Prompt modul kokurikuler SD sesuai Panduan 2025, pilih dimensi profil lulusan','p5 kokurikuler dimensi profil','l'],
+['Prompt LKPD','/lkpd/','ajar','i-img','Prompt siap pakai untuk LKPD, poster, infografis, flashcard, dan lembar mewarnai','lembar kerja poster flashcard','l'],
+['Teks Sekolah','/teks-sekolah/','admin','i-msg','Undangan rapor, rapat wali murid, libur, panggilan orang tua. Cetak, Word, atau kirim WA','surat undangan wa pemberitahuan','f'],
+['Acak Kelas','/acak/','util','i-users','Bagi kelompok, roda putar nama, dan urutan maju. Bisa layar penuh di IFP','kelompok undian roda','f'],
+['PDF Tools','/pdf/','util','i-file','Gabung, pisah, kompres, dan tanda tangan PDF. File diproses di HP, tidak diunggah','pdf gabung kompres ttd','f'],
+['Foto Tools','/foto/','util','i-img','Kompres foto sampai 100 KB untuk PMM/SPMB, pas foto 2x3, 3x4, 4x6 latar merah atau biru','pas foto kompres','f'],
+['Simpan Sandi','/sandi/','util','i-lock','Simpan akun digital guru di HP sendiri, dikunci PIN, bisa offline','password akun','f'],
+['Game IFP','/game-ifp/','ajar','i-game','Game edukasi siap main di layar IFP, atau buat prompt game sesuai materi sendiri','ifp media belajar prompt game main-yuk',''],
+['CBT Yuk','https://cbt-yuk.web.id','ajar','i-check','Ujian online di HP siswa, nilai langsung keluar','ujian online cbt',''],
+['Buat Jadwal','https://bjadwal.bantuguruyuk.web.id','admin','i-cal','Susun jadwal pelajaran otomatis, jam guru tidak bentrok','jadwal pelajaran','f'],
+['Wali Kelas','https://wkelas.web.id','admin','i-users','Administrasi wali kelas dalam satu aplikasi','walas',''],
+['Presensi','/presensi/','admin','i-check','Presensi siswa lewat QR atau link, presensi guru dengan GPS dan selfie','absen presensi siswa guru qr gps','l'],
+['SPMB Zone','https://spmbz.web.id','admin','i-home','Halaman SPMB sekolah, calon siswa daftar dari HP','ppdb pendaftaran','']];
 const BD={f:['bf','Gratis Full'],l:['bl','Gratis · Ada Limit']};const bdg=t=>t[6]?`<span class="bd ${BD[t[6]][0]}">${BD[t[6]][1]}</span>`:'';
 const K=[['all','Semua'],['gratis','Gratis Full'],['rapor','Rapor'],['ajar','Perangkat Ajar'],['admin','Administrasi'],['util','Utilitas'],['lain','Aplikasi lain ↗']];
 const $=id=>document.getElementById(id);let kat='all';
@@ -526,7 +524,7 @@ window.addEventListener('appinstalled',()=>$('installBanner').classList.add('hid
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 (function(){const U='https://xtmpiqpmwirsrcsphsto.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
- const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','home':'Bantu Guru Yuk'};
+ const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','presensi':'Presensi','game-ifp':'Game IFP','home':'Bantu Guru Yuk'};
  const C=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
  const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
