@@ -139,6 +139,29 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
 @media(max-width:759px){.sheet{padding:0}.sheet .box{max-width:none;max-height:none;height:100dvh;border-radius:0;padding:14px 16px}}
 .sheet .searchbar,.searchbar input{min-width:0}.sheet .row .iconbtn{flex:none}@media(min-width:1024px){.beta{left:auto;right:12px}.top .wrap{justify-content:flex-end}}
 .res h4{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 8px 4px}
+.bd{display:inline-flex;align-items:center;font-size:.6875rem;font-weight:800;letter-spacing:.01em;padding:2px 8px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.bf{background:#dcfce7;color:#166534}.bl{background:#fef3c7;color:#92400e}
+body.dark .bf{background:rgba(34,197,94,.18);color:#86efac}body.dark .bl{background:rgba(245,158,11,.18);color:#fcd34d}
+.tl .bd{align-self:flex-start}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.8125rem;color:var(--soft);margin:-12px 0 18px}
+.testi{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ttrack{display:flex;gap:14px;width:max-content;animation:geser 60s linear infinite}
+.testi:hover .ttrack{animation-play-state:paused}
+@keyframes geser{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ttrack{animation:none}.testi{overflow-x:auto}}
+.tc{width:280px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tc .st{color:#f59e0b;letter-spacing:2px;font-size:.9375rem}.tc .st i{color:var(--line);font-style:normal}
+.tc q{font-size:.9375rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;quotes:"\201C" "\201D"}
+.tc .who{display:flex;gap:10px;align-items:center;margin-top:auto}
+.tc .av{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.tc b{display:block;font-size:.875rem}.tc small{color:var(--soft);font-size:.75rem}
+.tsum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-14px 0 18px;color:var(--soft)}
+.upd{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.upd li{position:relative;padding:0 0 18px 20px}
+.upd li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px var(--bg)}
+.upd li.g::before{background:var(--sun)}
+.upd b{display:block;font-size:1rem;letter-spacing:-.01em}.upd small{color:var(--soft);font-size:.875rem}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </style>
 </head>
@@ -204,13 +227,14 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
   <div class="wrap">
    <p class="label">01 / PALING SERING DIPAKAI</p>
    <h2>Mau beresin apa hari ini?</h2>
+   <p class="legend"><span class="bd bf">Gratis Full</span> Tanpa akun Pro <span class="bd bl">Gratis · Ada Limit</span> Coba gratis, unlimited butuh Pro</p>
    <div class="list">
-    <a class="item" href="/soal/"><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><h3>Buat Soal</h3><p>Soal pilihan ganda, isian, uraian, lengkap kunci jawaban.</p><span class="go">Buat soal <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-    <a class="item" href="/modul-ajar/"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span><h3>Modul Ajar</h3><p>Modul ajar Kurikulum Merdeka jadi dalam sekitar satu menit.</p><span class="go">Buat modul <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-    <a class="item" href="/katrol-nilai/"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Katrol Nilai</h3><p>Hitung dan katrol nilai sekelas, hasil langsung ke Excel.</p><span class="go">Katrol nilai <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-    <a class="item" href="/catatan-walas/"><span class="ico"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Catatan Wali Kelas <span class="tag">Baru: Ekskul</span></h3><p>Catatan rapor, deskripsi kokurikuler, dan ekstrakurikuler.</p><span class="go">Isi catatan <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-    <a class="item" href="/draft-tp/"><span class="ico"><svg class="ic"><use href="#i-target"/></svg></span><h3>Draft TP e-Rapor</h3><p>Tujuan pembelajaran semua mapel, sudah dihitung karakternya.</p><span class="go">Susun TP <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-    <a class="item" href="/kokurikuler/"><span class="ico"><svg class="ic"><use href="#i-sprout"/></svg></span><h3>Kokurikuler</h3><p>Rancang program kokurikuler sesuai tema dan jenjang.</p><span class="go">Rancang <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/soal/"><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><h3>Buat Soal <span class="bd bl">Gratis · Ada Limit</span></h3><p>Soal pilihan ganda, isian, uraian, lengkap kunci jawaban.</p><span class="go">Buat soal <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/modul-ajar/"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span><h3>Modul Ajar <span class="bd bl">Gratis · Ada Limit</span></h3><p>Modul ajar Kurikulum Merdeka jadi dalam sekitar satu menit.</p><span class="go">Buat modul <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/katrol-nilai/"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Katrol Nilai <span class="bd bf">Gratis Full</span></h3><p>Hitung dan katrol nilai sekelas, hasil langsung ke Excel.</p><span class="go">Katrol nilai <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/catatan-walas/"><span class="ico"><svg class="ic"><use href="#i-pen"/></svg></span><h3>Catatan Wali Kelas <span class="bd bf">Gratis Full</span> <span class="tag">Baru: Ekskul</span></h3><p>Catatan rapor, deskripsi kokurikuler, dan ekstrakurikuler.</p><span class="go">Isi catatan <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/draft-tp/"><span class="ico"><svg class="ic"><use href="#i-target"/></svg></span><h3>Draft TP e-Rapor <span class="bd bf">Gratis Full</span></h3><p>Tujuan pembelajaran semua mapel, sudah dihitung karakternya.</p><span class="go">Susun TP <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+    <a class="item" href="/kokurikuler/"><span class="ico"><svg class="ic"><use href="#i-sprout"/></svg></span><h3>Kokurikuler <span class="bd bl">Gratis · Ada Limit</span></h3><p>Rancang program kokurikuler sesuai tema dan jenjang.</p><span class="go">Rancang <svg class="ic"><use href="#i-arrow"/></svg></span></a>
    </div>
    <p style="margin:22px 0 0"><a class="pill ghost" href="#semua"><svg class="ic"><use href="#i-grid"/></svg> Lihat semua tool</a></p>
   </div>
@@ -235,6 +259,29 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
     <div class="step"><span class="n">02</span><h3>Isi seperlunya</h3><p>Pilih kelas dan mapel, ketik sedikit. Sisanya dibantu.</p></div>
     <div class="step"><span class="n">03</span><h3>Salin atau unduh</h3><p>Hasil bisa disalin, atau diunduh jadi Word dan Excel.</p></div>
    </div>
+  </div>
+ </section>
+
+ <section class="s" id="ulasan" hidden style="padding-top:0">
+  <div class="wrap">
+   <p class="label">04 / KATA GURU</p>
+   <h2>Kata guru yang sudah pakai.</h2>
+   <p class="tsum"><span class="st" id="tAvgS" style="color:#f59e0b;letter-spacing:2px"></span><span id="tAvg"></span><button class="pill ghost" type="button" id="tulis" hidden style="min-height:40px">Tulis ulasan</button></p>
+  </div>
+  <div class="testi"><div class="ttrack" id="tTrack"></div></div>
+ </section>
+
+ <section class="s" style="padding-top:0">
+  <div class="wrap">
+   <p class="label">05 / UPDATE TERBARU</p>
+   <h2>Yang baru di BGY.</h2>
+   <ul class="upd">
+    <li><b>Deskripsi Ekstrakurikuler</b><small>56 ekskul, golongan Pramuka otomatis dari kelas, di Catatan Wali Kelas — Desember 2026</small></li>
+    <li><b>Katrol Nilai versi Excel</b><small>Template Excel dengan rumus katrol, ada sheet contoh — Desember 2026</small></li>
+    <li class="g"><b>Modul Ajar lebih cepat</b><small>Mode Buat Modul Langsung jadi bawaan, proses sekitar satu menit — Desember 2026</small></li>
+    <li><b>Dokumen Resmi diluncurkan</b><small>Peraturan &amp; panduan kementerian lengkap dengan ringkasan — September 2026</small></li>
+    <li><b>Simpan Sandi diluncurkan</b><small>Simpan akun digital guru, terenkripsi PIN &amp; bisa offline — September 2026</small></li>
+   </ul>
   </div>
  </section>
 
@@ -270,45 +317,60 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
 
 <script>
 const T=[
-['Buat Soal','/soal/','ajar','i-file','Soal PG, isian, uraian + kunci, ekspor Word','ujian ulangan pg'],
-['Modul Ajar','/modul-ajar/','ajar','i-book','Modul ajar & RPP Deep Learning, KBC, K13','rpp'],
-['Draft TP','/draft-tp/','rapor','i-target','Tujuan pembelajaran sesuai CP, siap e-Rapor','tujuan pembelajaran cp'],
-['Katrol Nilai','/katrol-nilai/','rapor','i-chart','Hitung & katrol nilai sekelas, hasil Excel','nilai rapor'],
-['Catatan Wali Kelas','/catatan-walas/','rapor','i-pen','Catatan rapor, kokurikuler, ekstrakurikuler','walas ekskul pramuka deskripsi'],
-['Modul Kokurikuler','/kokurikuler/','ajar','i-sprout','Prompt modul kokurikuler SD 2025','p5'],
-['Prompt LKPD','/lkpd/','ajar','i-img','LKPD, poster, flashcard, lembar mewarnai','lembar kerja'],
-['Teks Sekolah','/teks-sekolah/','admin','i-msg','Undangan rapor, rapat, pemberitahuan libur','surat undangan wa'],
-['Dokumen Resmi','/dokumen/','admin','i-file','Surat dan dokumen resmi sekolah','surat'],
-['Acak Kelas','/acak/','util','i-users','Bagi kelompok, roda putar nama, urutan maju','kelompok undian'],
-['PDF Tools','/pdf/','util','i-file','Gabung, pisah, kompres, tanda tangan PDF','pdf'],
-['Foto Tools','/foto/','util','i-img','Kompres foto 100 KB, pas foto 3x4','pas foto kompres'],
-['Simpan Sandi','/sandi/','util','i-lock','Simpan akun digital guru, terenkripsi PIN','password akun'],
-['Prompt Game','https://bmedia.bantuguruyuk.web.id/buat','ajar','i-game','Game edukatif untuk papan interaktif','ifp'],
-['Media Belajar','https://bmedia.bantuguruyuk.web.id','ajar','i-game','Kumpulan media belajar interaktif','media'],
-['CBT Yuk','https://cbt-yuk.web.id','ajar','i-check','Ujian online, nilai langsung keluar','ujian online cbt'],
-['Buat Jadwal','https://bjadwal.bantuguruyuk.web.id','admin','i-cal','Jadwal pelajaran otomatis tanpa bentrok','jadwal pelajaran'],
-['Wali Kelas','https://wkelas.web.id','admin','i-users','Administrasi wali kelas dalam satu tempat','walas'],
-['Presensi Siswa','https://presiswa.bantuguruyuk.web.id','admin','i-check','Absensi siswa QR/link, rekap bulanan','absen'],
-['Presensi Guru','https://preguru.bantuguruyuk.web.id','admin','i-check','Absensi dan rekap kehadiran guru','absen'],
-['SPMB Zone','https://spmbz.web.id','admin','i-home','Halaman SPMB sekolah, daftar dari HP','ppdb pendaftaran']];
+['Buat Soal','/soal/','ajar','i-file','Soal PG, isian, uraian + kunci, ekspor Word','ujian ulangan pg','l'],
+['Modul Ajar','/modul-ajar/','ajar','i-book','Modul ajar & RPP Deep Learning, KBC, K13','rpp','l'],
+['Draft TP','/draft-tp/','rapor','i-target','Tujuan pembelajaran sesuai CP, siap e-Rapor','tujuan pembelajaran cp','f'],
+['Katrol Nilai','/katrol-nilai/','rapor','i-chart','Hitung & katrol nilai sekelas, hasil Excel','nilai rapor','f'],
+['Catatan Wali Kelas','/catatan-walas/','rapor','i-pen','Catatan rapor, kokurikuler, ekstrakurikuler','walas ekskul pramuka deskripsi','f'],
+['Modul Kokurikuler','/kokurikuler/','ajar','i-sprout','Prompt modul kokurikuler SD 2025','p5','l'],
+['Prompt LKPD','/lkpd/','ajar','i-img','LKPD, poster, flashcard, lembar mewarnai','lembar kerja','l'],
+['Teks Sekolah','/teks-sekolah/','admin','i-msg','Undangan rapor, rapat, pemberitahuan libur','surat undangan wa','f'],
+['Dokumen Resmi','/dokumen/','admin','i-file','Surat dan dokumen resmi sekolah','surat',''],
+['Acak Kelas','/acak/','util','i-users','Bagi kelompok, roda putar nama, urutan maju','kelompok undian','f'],
+['PDF Tools','/pdf/','util','i-file','Gabung, pisah, kompres, tanda tangan PDF','pdf','f'],
+['Foto Tools','/foto/','util','i-img','Kompres foto 100 KB, pas foto 3x4','pas foto kompres','f'],
+['Simpan Sandi','/sandi/','util','i-lock','Simpan akun digital guru, terenkripsi PIN','password akun','f'],
+['Prompt Game','https://bmedia.bantuguruyuk.web.id/buat','ajar','i-game','Game edukatif untuk papan interaktif','ifp','l'],
+['Media Belajar','https://bmedia.bantuguruyuk.web.id','ajar','i-game','Kumpulan media belajar interaktif','media',''],
+['CBT Yuk','https://cbt-yuk.web.id','ajar','i-check','Ujian online, nilai langsung keluar','ujian online cbt',''],
+['Buat Jadwal','https://bjadwal.bantuguruyuk.web.id','admin','i-cal','Jadwal pelajaran otomatis tanpa bentrok','jadwal pelajaran','f'],
+['Wali Kelas','https://wkelas.web.id','admin','i-users','Administrasi wali kelas dalam satu tempat','walas',''],
+['Presensi Siswa','https://presiswa.bantuguruyuk.web.id','admin','i-check','Absensi siswa QR/link, rekap bulanan','absen','l'],
+['Presensi Guru','https://preguru.bantuguruyuk.web.id','admin','i-check','Absensi dan rekap kehadiran guru','absen',''],
+['SPMB Zone','https://spmbz.web.id','admin','i-home','Halaman SPMB sekolah, daftar dari HP','ppdb pendaftaran','']];
+const BD={f:['bf','Gratis Full'],l:['bl','Gratis · Ada Limit']};const bdg=t=>t[6]?`<span class="bd ${BD[t[6]][0]}">${BD[t[6]][1]}</span>`:'';
 const K=[['all','Semua'],['rapor','Rapor'],['ajar','Perangkat Ajar'],['admin','Administrasi'],['util','Utilitas']];
 const $=id=>document.getElementById(id);let kat='all';
 const cocok=(t,q)=>{q=q.trim().toLowerCase();return !q||(t[0]+' '+t[4]+' '+t[5]).toLowerCase().includes(q);};
 const ext=u=>/^https/.test(u);
 function grid(){const q=$('q').value,L=T.filter(t=>(kat==='all'||t[2]===kat)&&cocok(t,q));
- $('grid').innerHTML=L.map(t=>`<a class="tl" href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b><small>${t[4]}</small>${ext(t[1])?'<span class="ext">Aplikasi terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
+ $('grid').innerHTML=L.map(t=>`<a class="tl" href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b>${bdg(t)}<small>${t[4]}</small>${ext(t[1])?'<span class="ext">Aplikasi terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
  $('kat').innerHTML=K.map(k=>`<button type="button" data-k="${k[0]}" class="${k[0]===kat?'on':''}" aria-pressed="${k[0]===kat}">${k[1]}</button>`).join('');}
 const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilitas'};
 function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>t[2]===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
 function side(){const q=$('q3').value;$('sideList').innerHTML=kelompok(q,(k,L)=>`<details open><summary>${KN[k]}</summary>${L.map(t=>`<a class="sl" href="${t[1]}"><svg class="ic"><use href="#${t[3]}"/></svg>${t[0]}</a>`).join('')}</details>`)||'<p class="kosong">Belum ketemu.</p>';}
 $('q3').addEventListener('input',side);side();
-function res(){const q=$('q2').value;if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join(''));return;}const L=T.filter(t=>cocok(t,q));$('res').innerHTML=L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>';}
+function res(){const q=$('q2').value;if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b> ${bdg(t)}<small>${t[4]}</small></span></a>`).join(''));return;}const L=T.filter(t=>cocok(t,q));$('res').innerHTML=L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>';}
 $('q').addEventListener('input',grid);$('q2').addEventListener('input',res);
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
  if(e.target.closest('[data-cari]')){$('sheet').hidden=false;$('q2').value='';res();setTimeout(()=>$('q2').focus(),50);}
  if(e.target.closest('#tutup')||e.target.id==='sheet')$('sheet').hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').hidden=true;if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.querySelector('[data-cari]').click();}});
 grid();
+
+(function(){const U='https://xtmpiqpmwirsrcsphsto.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+ const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','home':'Bantu Guru Yuk'};
+ const C=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
+ const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
+ Promise.all([fetch(U+'/rest/v1/bgy_reviews?select=id,tool,rating,body,name,school&approved=eq.true&body=not.is.null&order=created_at.desc&limit=12',{headers:H}).then(r=>r.ok?r.json():[]),
+  fetch(U+'/rest/v1/rpc/bgy_review_stats',{method:'POST',headers:H,body:'{}'}).then(r=>r.ok?r.json():[])]).then(([L,S])=>{
+  const s0=Array.isArray(S)&&S[0];if(!Array.isArray(L)||!L.length||!s0||!Number(s0.total))return;const a=Number(s0.avg_rating);
+  document.getElementById('tAvgS').innerHTML=st(Math.round(a));document.getElementById('tAvg').innerHTML='<b>'+a.toFixed(1).replace('.',',')+'</b> dari '+s0.total+' ulasan';
+  const h=L.map((r,i)=>{const w=r.name||'Guru',ro=[r.school,NM[r.tool]||r.tool].filter(Boolean).join(' · ');return `<div class="tc"><div class="st">${st(r.rating)}</div><q>${e(r.body)}</q><div class="who"><span class="av" style="background:linear-gradient(135deg,${C[i%C.length]})">${e(w.trim().charAt(0).toUpperCase()||'G')}</span><span><b>${e(w)}</b><small>${e(ro)}</small></span></div></div>`;}).join('');
+  document.getElementById('tTrack').innerHTML=h+h;document.getElementById('ulasan').hidden=false;}).catch(()=>{});
+ window.addEventListener('load',()=>{const t=document.getElementById('tulis');if(window.bgyAskReview){t.hidden=false;t.onclick=()=>bgyAskReview({tool:'home',force:true,delay:0});}});
+})();
 
 (function(){var b=document.body,btn=document.getElementById('tema');
 function set(d){b.classList.toggle('dark',d);btn.innerHTML='<svg class="ic"><use href="#i-'+(d?'sun':'moon')+'"/></svg>';}
