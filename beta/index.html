@@ -20,7 +20,7 @@ a{color:inherit}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.0625rem;text-decoration:none;letter-spacing:-.01em}
 .brand img{width:34px;height:34px}
-.brand span{color:var(--soft);font-weight:600}@media(max-width:480px){.brand span{display:none}.top .pill{padding:0 16px}}
+.bw{display:flex;flex-direction:column;line-height:1}.bw b{font-size:1.125rem;font-weight:900;letter-spacing:-.03em}.bw small{font-size:.75rem;font-weight:600;color:var(--soft);margin-top:2px}@media(max-width:480px){.top .pill{padding:0 16px}}
 .nav{display:flex;gap:8px;align-items:center}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9375rem;text-decoration:none;border:0;cursor:pointer}
 .pill.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
@@ -123,6 +123,22 @@ body.dark .tl .ico{color:#5eead4}
 .res .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--chip);color:var(--teal2);flex:none}
 .res b{display:block;font-size:.9375rem}.res small{color:var(--soft);font-size:.8125rem}
 section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
+.side{display:none}
+@media(min-width:1024px){
+ body{padding-left:272px}
+ .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:272px;z-index:15;background:var(--card);border-right:1px solid var(--line);padding:14px 12px;overflow-y:auto}
+ .side .brand{padding:4px 8px 14px}
+ .side .searchbar{min-height:44px;margin:0 0 10px;padding:0 12px}.side .searchbar input{min-height:40px;font-size:.9375rem}
+ .side details{border-top:1px solid var(--line);padding:4px 0}
+ .side summary{list-style:none;cursor:pointer;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:10px 8px;display:flex;justify-content:space-between}
+ .side summary::-webkit-details-marker{display:none}.side summary::after{content:"+"}.side details[open] summary::after{content:"–"}
+ .side a.sl{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.9375rem;min-height:40px}
+ .side a.sl:hover{background:var(--chip)}.side a.sl .ic{color:var(--teal2);width:18px;height:18px}
+ .top .brand,.dnav,.top [data-cari]{display:none}
+}
+@media(max-width:759px){.sheet{padding:0}.sheet .box{max-width:none;max-height:none;height:100dvh;border-radius:0;padding:14px 16px}}
+.sheet .searchbar,.searchbar input{min-width:0}.sheet .row .iconbtn{flex:none}@media(min-width:1024px){.beta{left:auto;right:12px}.top .wrap{justify-content:flex-end}}
+.res h4{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 8px 4px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </style>
 </head>
@@ -151,9 +167,10 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
+<aside class="side" aria-label="Daftar tool"><a class="brand" href="/beta/"><img src="img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q3" type="search" placeholder="Cari tool…" autocomplete="off" aria-label="Cari tool"></label><div id="sideList"></div></aside>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="/beta/"><img src="/guru-cibisd2.png" alt="" width="34" height="34">BGY <span>| Bantu Guru Yuk</span></a>
+  <a class="brand" href="/beta/"><img src="img/logo-bgy.svg" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></a>
   <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Utilitas</a></nav>
   <div class="nav">
    <button class="iconbtn" type="button" data-cari aria-label="Cari tool"><svg class="ic"><use href="#i-search"/></svg></button>
@@ -237,7 +254,7 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
 
 <footer>© Bantu Guru Yuk · dibuat oleh <a href="https://www.tiktok.com/@pak.choyy">pak.choyy</a></footer>
 <nav class="tabbar" aria-label="Navigasi bawah">
- <a href="#semua"><svg class="ic"><use href="#i-grid"/></svg>Tools</a>
+ <button type="button" data-cari><svg class="ic"><use href="#i-grid"/></svg>Tools</button>
  <a href="/soal/"><svg class="ic"><use href="#i-pen"/></svg>Soal</a>
  <a href="#" class="on" aria-current="page"><span class="hb"><svg class="ic"><use href="#i-home"/></svg></span>Beranda</a>
  <a href="/modul-ajar/"><svg class="ic"><use href="#i-book"/></svg>Modul</a>
@@ -245,7 +262,7 @@ section{scroll-margin-top:72px}@media(max-width:759px){.top .pill{display:none}}
 </nav>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Cari tool">
  <div class="box">
-  <div class="row"><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q2" type="search" placeholder="Ketik nama tool…" autocomplete="off" aria-label="Cari tool"></label><button class="iconbtn" type="button" id="tutup" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="row"><label class="searchbar"><svg class="ic"><use href="#i-search"/></svg><input id="q2" type="search" placeholder="Cari tool: nilai, absen, PDF…" autocomplete="off" aria-label="Cari tool"></label><button class="iconbtn" type="button" id="tutup" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="res" id="res"></div>
  </div>
 </div>
@@ -281,7 +298,11 @@ const ext=u=>/^https/.test(u);
 function grid(){const q=$('q').value,L=T.filter(t=>(kat==='all'||t[2]===kat)&&cocok(t,q));
  $('grid').innerHTML=L.map(t=>`<a class="tl" href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b><small>${t[4]}</small>${ext(t[1])?'<span class="ext">Aplikasi terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
  $('kat').innerHTML=K.map(k=>`<button type="button" data-k="${k[0]}" class="${k[0]===kat?'on':''}" aria-pressed="${k[0]===kat}">${k[1]}</button>`).join('');}
-function res(){const q=$('q2').value,L=T.filter(t=>cocok(t,q));$('res').innerHTML=L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>';}
+const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilitas'};
+function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>t[2]===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
+function side(){const q=$('q3').value;$('sideList').innerHTML=kelompok(q,(k,L)=>`<details open><summary>${KN[k]}</summary>${L.map(t=>`<a class="sl" href="${t[1]}"><svg class="ic"><use href="#${t[3]}"/></svg>${t[0]}</a>`).join('')}</details>`)||'<p class="kosong">Belum ketemu.</p>';}
+$('q3').addEventListener('input',side);side();
+function res(){const q=$('q2').value;if(!q.trim()){$('res').innerHTML=kelompok('',(k,L)=>`<h4>${KN[k]}</h4>`+L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join(''));return;}const L=T.filter(t=>cocok(t,q));$('res').innerHTML=L.map(t=>`<a href="${t[1]}"><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><span><b>${t[0]}</b><small>${t[4]}</small></span></a>`).join('')||'<p class="kosong">Belum ketemu.</p>';}
 $('q').addEventListener('input',grid);$('q2').addEventListener('input',res);
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){kat=k.dataset.k;grid();if(k.tagName==='A'){e.preventDefault();$('semua').scrollIntoView({behavior:'smooth'});}}
  if(e.target.closest('[data-cari]')){$('sheet').hidden=false;$('q2').value='';res();setTimeout(()=>$('q2').focus(),50);}
