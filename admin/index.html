@@ -568,6 +568,7 @@ body.dark .lg-img{background:repeating-conic-gradient(#1e293b 0 25%,#0f172a 0 50
         <button class="menu-row" onclick="showTab('links')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></div><div class="mr-body"><b>Link Bio /k</b><small>Kelola halaman link bio</small></div><div class="mr-chev"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></button>
         <button class="menu-row" onclick="showTab('reviews')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></div><div class="mr-body"><b>Ulasan</b><small>Review guru untuk tool BGY</small></div><div class="mr-chev"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></button>
         <button class="menu-row" onclick="showTab('promo')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg></div><div class="mr-body"><b>Promo &amp; Lisensi</b><small>Penawaran Pro &amp; link beli</small></div><div class="mr-chev"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></button>
+        <button class="menu-row" onclick="showTab('galeri')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></div><div class="mr-body"><b>Galeri prompt</b><small>Prompt gambar + contoh di /prompt</small></div></button>
         <button class="menu-row" onclick="showTab('logo')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></div><div class="mr-body"><b>Arsip logo</b><small>Logo BGY dan klien: cari, unduh, edit, hapus</small></div></button>
         <button class="menu-row" onclick="showTab('docs')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></div><div class="mr-body"><b>Dokumen Resmi</b><small>Peraturan &amp; dokumen pendidikan</small></div><div class="mr-chev"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></button>
         <button class="menu-row" onclick="showTab('stat')"><div class="mr-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div><div class="mr-body"><b>Statistik</b><small>Pemakaian tool oleh guru</small></div><div class="mr-chev"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></div></button>
@@ -608,6 +609,17 @@ body.dark .lg-img{background:repeating-conic-gradient(#1e293b 0 25%,#0f172a 0 50
       <div id="reviewList"></div>
     </div></div>
 
+    <div id="pane-galeri" hidden>
+      <div class="pane-header"><button class="btn-back" onclick="showTab('bgy')"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Kembali</button><h2>Galeri prompt</h2></div>
+      <div class="card">
+        <div class="toolbar">
+          <button class="btn" onclick="openGp()"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Tambah prompt</button>
+          <a class="btn" href="/prompt/" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg> Lihat halaman</a>
+        </div>
+        <p class="hint">Tulis bagian yang diisi guru dengan kurung kurawal, mis. <b>{NAMA SEKOLAH}</b>. Kolom isian dibuat otomatis. Baris setelah tulisan "boleh dihapus" (sebelum garis ───) dianggap opsional dan hilang kalau dikosongkan.</p>
+        <div id="gpList"></div>
+      </div>
+    </div>
     <div id="pane-logo" hidden>
       <div class="pane-header"><button class="btn-back" onclick="showTab('bgy')"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Kembali</button><h2>Arsip logo</h2></div>
       <div class="card">
@@ -926,7 +938,7 @@ async function boot(){
     show('notAdmin');return;
   }
   show('panel');_booted=true;
-  loadOpsi();loadLogo();loadJokian();loadSendiri();loadInvoices();loadLangganan();loadPortal();loadLinks();loadReviews();loadPromo();loadTraktir();loadAffDash();loadLisensi();loadPaket();loadPaketMa();
+  loadOpsi();loadLogo();loadGp();loadJokian();loadSendiri();loadInvoices();loadLangganan();loadPortal();loadLinks();loadReviews();loadPromo();loadTraktir();loadAffDash();loadLisensi();loadPaket();loadPaketMa();
   maybeLoadDashUsage();
 }
 document.getElementById('loginForm').addEventListener('submit',async e=>{
@@ -953,7 +965,7 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_IN')setTimeout(boot,0);});
 async function logout(){_booted=false;await sb.auth.signOut();document.getElementById('otpWrap').hidden=true;document.getElementById('otp').required=false;document.getElementById('btnLogin').textContent='Kirim kode ke email';document.getElementById('loginInfo').textContent='';show('loginCard');}
 
-const TABS=['logo','dash','portal','proyek','langganan','bgy','links','reviews','promo','docs','stat','users','akun','aff'];
+const TABS=['galeri','logo','dash','portal','proyek','langganan','bgy','links','reviews','promo','docs','stat','users','akun','aff'];
 const BOTTOM_TABS={dash:'dash',portal:'portal',proyek:'proyek',langganan:'langganan',bgy:'bgy'};
 const PARENT_MAP={links:'bgy',reviews:'bgy',promo:'bgy',docs:'bgy',stat:'bgy',users:'bgy',akun:'bgy'};
 let editMode=false;
@@ -2162,6 +2174,73 @@ const DOC_MAX=50*1024*1024;
 let docs=[],docsLoaded=false;
 const fmtSize=b=>!b?'':b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
 
+/* Kompres gambar jadi WebP di perangkat sebelum diunggah (hemat penyimpanan). SVG/GIF dibiarkan. */
+async function keWebp(f,maks,q){
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type))return f;
+  try{const bmp=await createImageBitmap(f);let w=bmp.width,h=bmp.height;const k=Math.min(1,maks/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);
+    const b=await new Promise(res=>c.toBlob(res,'image/webp',q));if(!b||b.type!=='image/webp'||b.size>=f.size)return f;
+    return new File([b],f.name.replace(/\.[^.]+$/,'')+'.webp',{type:'image/webp'});}catch(e){return f;}
+}
+
+/* ─── Galeri prompt: data di bgy_settings key 'prompt_galeri' (publik), gambar di bucket 'prompt' ─── */
+let gpData=[];
+const GP_URL='https://xtmpiqpmwirsrcsphsto.supabase.co/storage/v1/object/public/prompt/';
+async function loadGp(){const {data,error}=await sb.from('bgy_settings').select('value').eq('key','prompt_galeri').maybeSingle();if(error)return fail(error);gpData=Array.isArray(data&&data.value)?data.value:[];renderGp();}
+async function saveGp(){const {error}=await sb.from('bgy_settings').upsert({key:'prompt_galeri',value:gpData,updated_at:new Date().toISOString()});if(error){fail(error);return false;}return true;}
+function renderGp(){
+  const box=document.getElementById('gpList');if(!box)return;
+  if(!gpData.length){box.innerHTML='<div class="empty">Belum ada prompt.</div>';return;}
+  box.innerHTML=gpData.map((g,i)=>`<div class="item"><div class="item-body">
+    <div class="item-title"><b>${esc(g.judul)}</b><span class="pill teal">${esc(g.kategori||'-')}</span><span class="pill gray">${(g.gambar||[]).length} gambar</span></div>
+    <div class="item-sub">${esc(g.ket||'')}</div>
+    ${(g.gambar||[]).length?`<div style="display:flex;gap:6px;overflow-x:auto;margin:6px 0">${g.gambar.map(u=>`<img src="${esc(u)}" alt="" style="height:64px;border-radius:8px">`).join('')}</div>`:''}
+    <div class="item-actions">
+      <button class="btn" onclick="openGp('${g.id}')">${use('i-pen')}<span class="bl"> Edit</span></button>
+      <button class="btn" onclick="geserGp(${i},-1)" aria-label="Naikkan"${i?'':' disabled'}>↑</button><button class="btn" onclick="geserGp(${i},1)" aria-label="Turunkan"${i<gpData.length-1?'':' disabled'}>↓</button>
+      <button class="btn danger" onclick="hapusGp('${g.id}')">${use('i-trash')}<span class="bl"> Hapus</span></button>
+    </div></div></div>`).join('');
+}
+async function geserGp(i,d){const j=i+d;if(j<0||j>=gpData.length)return;[gpData[i],gpData[j]]=[gpData[j],gpData[i]];if(await saveGp())renderGp();}
+let gpGambar=[];
+function gpThumbs(){const b=document.getElementById('gpThumbs');if(!b)return;b.innerHTML=gpGambar.map((u,i)=>`<span style="position:relative;display:inline-block"><img src="${esc(u)}" alt="" style="height:72px;border-radius:8px"><button type="button" onclick="gpGambar.splice(${i},1);gpThumbs()" aria-label="Hapus gambar" style="position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#b91c1c;color:#fff;cursor:pointer">×</button></span>`).join(' ')||'<span class="hint">Belum ada gambar.</span>';}
+function openGp(id){
+  const g=id?gpData.find(x=>x.id===id):{judul:'',kategori:'',ket:'',gambar:[],prompt:''};if(!g)return;
+  gpGambar=(g.gambar||[]).slice();
+  const kats=[...new Set(gpData.map(x=>x.kategori).filter(Boolean))];
+  document.getElementById('modalBox').innerHTML=`<h3>${id?'Edit prompt':'Tambah prompt'}</h3>
+    <div class="fg"><label for="gpJudul">Judul *</label><input id="gpJudul" maxlength="90" value="${esc(g.judul)}" placeholder="mis. Undangan pembagian rapor"/></div>
+    <div class="fg"><label for="gpKat">Kategori</label><input id="gpKat" maxlength="40" value="${esc(g.kategori||'')}" list="dlGpKat" placeholder="mis. Rapotan"/><datalist id="dlGpKat">${kats.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
+    <div class="fg"><label for="gpKet">Keterangan singkat</label><input id="gpKet" maxlength="200" value="${esc(g.ket||'')}"/></div>
+    <div class="fg"><label for="gpFile">Contoh gambar (bisa pilih beberapa)</label><input id="gpFile" type="file" accept="image/png,image/jpeg,image/webp" multiple/><div id="gpThumbs" style="margin-top:8px"></div></div>
+    <div class="fg"><label for="gpPrompt">Prompt *</label><textarea id="gpPrompt" rows="12" style="font-family:ui-monospace,monospace;font-size:13px">${esc(g.prompt||'')}</textarea></div>
+    <p class="hint" id="gpMsg"></p>
+    <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn" style="flex:1;" onclick="closeModal()">Batal</button><button class="btn-primary" style="flex:2;" id="gpSimpan" onclick="simpanGp('${id||''}')">Simpan</button></div>`;
+  document.getElementById('modal').hidden=false;gpThumbs();
+}
+async function simpanGp(id){
+  const v=k=>document.getElementById(k).value.trim();const msg=document.getElementById('gpMsg');
+  const judul=v('gpJudul'),prompt=document.getElementById('gpPrompt').value.replace(/\s+$/,'');
+  if(!judul||!prompt){msg.textContent='Judul dan prompt wajib diisi.';return;}
+  const files=[...document.getElementById('gpFile').files];const btn=document.getElementById('gpSimpan');btn.disabled=true;
+  const row=Object.assign({},id?gpData.find(x=>x.id===id):{id:'p'+Date.now().toString(36)});
+  for(let i=0;i<files.length;i++){msg.textContent='Mengompres gambar '+(i+1)+'...';const f=await keWebp(files[i],1440,0.8);if(f.size>5*1024*1024){msg.textContent=f.name+' lebih dari 5 MB, dilewati.';continue;}
+    msg.textContent='Mengunggah gambar '+(i+1)+' dari '+files.length+'...';
+    const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';const path=row.id+'/'+Date.now().toString(36)+i+'.'+ext;
+    const {error}=await sb.storage.from('prompt').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false});
+    if(error){msg.textContent='Gagal unggah: '+error.message;btn.disabled=false;return;}gpGambar.push(GP_URL+path);}
+  const lama=(row.gambar||[]).filter(u=>!gpGambar.includes(u));
+  Object.assign(row,{judul,kategori:v('gpKat'),ket:v('gpKet'),prompt,gambar:gpGambar.slice()});
+  const bak=gpData.slice();if(id)gpData=gpData.map(x=>x.id===id?row:x);else gpData.push(row);
+  if(await saveGp()){const del=lama.filter(u=>u.startsWith(GP_URL)).map(u=>decodeURIComponent(u.slice(GP_URL.length)));if(del.length)await sb.storage.from('prompt').remove(del);closeModal();renderGp();toast('Prompt tersimpan.');}
+  else{gpData=bak;btn.disabled=false;}
+}
+async function hapusGp(id){
+  const g=gpData.find(x=>x.id===id);if(!g||!confirm('Hapus prompt "'+g.judul+'" beserta gambarnya?'))return;
+  const bak=gpData.slice();gpData=gpData.filter(x=>x.id!==id);
+  if(await saveGp()){const del=(g.gambar||[]).filter(u=>u.startsWith(GP_URL)).map(u=>decodeURIComponent(u.slice(GP_URL.length)));if(del.length)await sb.storage.from('prompt').remove(del);renderGp();toast('Prompt dihapus.');}else gpData=bak;
+}
+
 /* ─── Arsip logo: file di storage bucket 'logo', data di bgy_settings key 'admin_logo' ─── */
 let logoData=[],logoFilter='all';
 const logoUrl=l=>SB_LOGO+l.path.split('/').map(encodeURIComponent).join('/')+(l.v?'?v='+l.v:'');
@@ -2192,7 +2271,7 @@ function openLogo(id){
   document.getElementById('modal').hidden=false;
 }
 async function simpanLogo(id){
-  const v=k=>document.getElementById(k).value.trim();const f=document.getElementById('lgFile').files[0];const msg=document.getElementById('lgMsg');
+  const v=k=>document.getElementById(k).value.trim();let f=document.getElementById('lgFile').files[0];if(f)f=await keWebp(f,1024,0.9);const msg=document.getElementById('lgMsg');
   const nama=v('lgNama');if(!nama){msg.textContent='Nama logo wajib diisi.';return;}
   const old=id?logoData.find(x=>x.id===id):null;
   if(!old&&!f){msg.textContent='Pilih file logo dulu.';return;}

@@ -1145,6 +1145,7 @@
   ];
   var ALL_TOOLS = [
     ['Draft TP', 'Tujuan Pembelajaran siap e-Rapor', '/draft-tp/', '<path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" />', 'Persiapan Mengajar'],
+    ['Galeri Prompt', 'Prompt gambar siap salin', '/prompt/', '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>', 'Persiapan Mengajar'],
     ['Modul Kokurikuler', 'Sesuai Panduan Kokurikuler 2025', '/kokurikuler/', '<path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" />', 'Pembelajaran'],
     ['Katrol Nilai', 'Hitung & katrol nilai otomatis', '/katrol-nilai/', '<path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" />', 'Administrasi'],
     ['Teks Sekolah', 'Undangan rapor & surat, sekali klik', '/teks-sekolah/', '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />', 'Administrasi'],
@@ -1193,6 +1194,7 @@
     '.bgnv{transition:transform .28s cubic-bezier(.22,1,.36,1);}html.bgnv-off .bgnv{transform:translateY(calc(100% + 2px))!important;}',
     '.bgnv-tog{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:951;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;background:#0ea5a0;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 6px 18px rgba(13,122,138,.45);transition:bottom .28s cubic-bezier(.22,1,.36,1),opacity .2s;-webkit-tap-highlight-color:transparent;user-select:none;}',
     'html.bgnv-off .bgnv-tog.ajak::before,html.bgnv-off .bgnv-tog.ajak::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #0ea5a0;animation:bgnvAjak 1.8s ease-out infinite;pointer-events:none;}.bgnv-tog.ajak::after{animation-delay:.9s;}html.bgnv-off .bgnv-tog.ajak svg{animation:bgnvGoyang 1.8s ease-in-out infinite;}',
+    '.bgnv-lbl{position:absolute;top:50%;transform:translateY(-50%);right:calc(100% + 10px);white-space:nowrap;background:#0b7f7b;color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.18);pointer-events:none;animation:bgnvLbl .35s ease-out both;transition:opacity .35s}.bgnv-lbl.pergi{opacity:0}.bgnv-tog.kiri .bgnv-lbl{right:auto;left:calc(100% + 10px)}html.bgnv-on .bgnv-lbl{display:none}@keyframes bgnvLbl{from{opacity:0;transform:translate(6px,-50%)}to{opacity:1;transform:translateY(-50%)}}',
     'html.bgnv-off .bgnv-tog.ajak2::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #0ea5a0;animation:bgnvAjak2 2.6s ease-out infinite;pointer-events:none;}@keyframes bgnvAjak2{from{transform:scale(1);opacity:.6}to{transform:scale(1.45);opacity:0}}@keyframes bgnvAjak{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}@keyframes bgnvGoyang{0%,70%,100%{transform:none}78%{transform:rotate(-14deg)}86%{transform:rotate(12deg)}94%{transform:rotate(-6deg)}}',
     '.bgnv-tog svg{width:22px;height:22px;pointer-events:none;}.bgnv-tog.drag{transition:none;cursor:grabbing;transform:scale(1.08);}',
     'html.bgnv-on .rk-nav,html.bgnv-on .nav-wrap,html.bgnv-on .bnav,html.bgnv-off .rk-nav,html.bgnv-off .nav-wrap,html.bgnv-off .bnav{padding-right:72px!important;}',
@@ -1286,14 +1288,22 @@
       tog.setAttribute('aria-label', on ? 'Sembunyikan menu bawah' : 'Tampilkan menu bawah');
       tog.title = tog.getAttribute('aria-label');
     }
-    var off = true; try { tog.classList.add(localStorage.getItem('bgy_nav_tog_seen') ? 'ajak2' : 'ajak'); off = localStorage.getItem('bgy_nav_off') !== '0'; } catch (e) {}
+    var off = true; try { off = localStorage.getItem('bgy_nav_off') !== '0'; } catch (e) {}
+    // Tiap kali halaman dibuka: denyut kuat + label singkat beberapa detik supaya guru sadar fungsi tombol ini, lalu melembut.
+    tog.classList.add('ajak');
+    if (off) {
+      var lbl = document.createElement('span'); lbl.className = 'bgnv-lbl'; lbl.textContent = 'Ketuk untuk buka menu';
+      tog.appendChild(lbl);
+      setTimeout(function () { lbl.classList.add('pergi'); setTimeout(function () { lbl.remove(); }, 400); }, 4500);
+    }
+    setTimeout(function () { tog.classList.replace('ajak', 'ajak2'); }, 6000);
     setNav(!off);
     var POS = 'bgy_nav_tog_pos', dr = null, geser = false;
     function taruh(x, y) {
       var w = tog.offsetWidth || 48, m = 8;
       var VW = document.documentElement.clientWidth || innerWidth, VH = document.documentElement.clientHeight || innerHeight;
       x = Math.max(m, Math.min(VW - w - m, x)); y = Math.max(m, Math.min(VH - w - m, y));
-      tog.style.left = x + 'px'; tog.style.top = y + 'px'; tog.style.right = 'auto'; tog.style.bottom = 'auto';
+      tog.style.left = x + 'px'; tog.classList.toggle('kiri', x < document.documentElement.clientWidth / 2); tog.style.top = y + 'px'; tog.style.right = 'auto'; tog.style.bottom = 'auto';
       tog.classList.add('moved');
     }
     try { var ps = JSON.parse(localStorage.getItem(POS) || 'null'); if (ps) taruh(ps.x * document.documentElement.clientWidth, ps.y * document.documentElement.clientHeight); } catch (e) {}
@@ -1317,7 +1327,8 @@
     addEventListener('resize', function () { if (tog.classList.contains('moved')) { var r = tog.getBoundingClientRect(); taruh(r.left, r.top); } });
     tog.addEventListener('click', function (e) {
       if (geser) { geser = false; e.preventDefault(); return; }
-      if (tog.classList.contains('ajak')) { tog.classList.replace('ajak', 'ajak2'); try { localStorage.setItem('bgy_nav_tog_seen', '1'); } catch (_) {} }
+      if (tog.classList.contains('ajak')) tog.classList.replace('ajak', 'ajak2');
+      var l0 = tog.querySelector('.bgnv-lbl'); if (l0) l0.remove();
       var on = !H.classList.contains('bgnv-on'); setNav(on);
       try { localStorage.setItem('bgy_nav_off', on ? '0' : '1'); } catch (e) {}
       track('nav', on ? 'Menu bawah on' : 'Menu bawah off', '');

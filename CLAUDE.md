@@ -8,7 +8,7 @@ Untuk tool berbayar (batas gratis, aktivasi, Lynk, Supabase, promo), **ikuti `PR
 - Hosting Vercel (static + `/api/*`), Cloudflare untuk domain. Header HTTP di `vercel.json`.
 - Setelah perubahan selesai dan dites: commit, push ke branch kerja, lalu ke `main` supaya web langsung ter-update.
 - Tes tampilan di lebar HP 360px dan 390px, juga mode gelap (Playwright/Chromium tersedia). Naikkan nama cache SW tool yang diubah.
-- Perubahan database: tulis file di `supabase/migrations/` beserta rollback; Pak Choy yang menjalankan di Supabase BGY.
+- Perubahan database: tulis file di `supabase/migrations/` beserta rollback, lalu langsung jalankan sendiri di Supabase BGY (lewat MCP Supabase), cek hasilnya, dan laporkan.
 - Bank TP Draft TP: tiap TP maksimal 100 karakter (batas e-Rapor).
 - Jawab pemilik (Pak Choy) singkat, jelas, bahasa Indonesia santai.
 

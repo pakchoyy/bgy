@@ -316,7 +316,7 @@ body.dark .tl.w-util{--w:#f9a8d4;--wb:#3d1f2f}
 <header class="top">
  <div class="wrap">
   <span class="brand"><img src="/img/logo-bgy.webp?v=3" alt="" width="36" height="36"><span class="bw"><b>BGY</b><small>Bantu Guru Yuk</small></span></span>
-  <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Utilitas</a></nav>
+  <nav class="dnav" aria-label="Kategori"><a href="#semua" data-k="rapor">Rapor</a><a href="#semua" data-k="ajar">Perangkat Ajar</a><a href="#semua" data-k="admin">Administrasi</a><a href="#semua" data-k="util">Alat praktis</a></nav>
   <div class="nav">
    <button class="iconbtn" type="button" data-cari aria-label="Cari tool"><svg class="ic"><use href="#i-search"/></svg></button>
    <button class="iconbtn" type="button" id="tema" aria-label="Ganti mode gelap/terang"><svg class="ic"><use href="#i-moon"/></svg></button>
@@ -436,6 +436,7 @@ const T=[
 ['Katrol Nilai','/katrol-nilai/','rapor','i-chart','Upload Excel nilai sekelas, pilih cara katrol, unduh hasilnya. Ada versi file Excel juga','nilai rapor excel','f'],
 ['Catatan Wali Kelas','/catatan-walas/','rapor','i-pen','Ketuk sikap siswa, draf catatan rapor jadi. Plus deskripsi kokurikuler dan 56 ekskul','walas ekskul pramuka deskripsi rapor','f'],
 ['Modul Kokurikuler','/kokurikuler/','ajar','i-sprout','Prompt modul kokurikuler SD sesuai Panduan 2025, pilih dimensi profil lulusan','p5 kokurikuler dimensi profil','l'],
+['Galeri Prompt','/prompt/','ajar','i-img','Prompt gambar siap salin, mis. undangan rapor. Isi data sekolah, prompt langsung jadi','prompt gambar undangan rapor ai chatgpt gemini galeri','f'],
 ['Prompt LKPD','/lkpd/','ajar','i-img','Prompt siap pakai untuk LKPD, poster, infografis, flashcard, dan lembar mewarnai','lembar kerja poster flashcard','l'],
 ['Teks Sekolah','/teks-sekolah/','admin','i-msg','Undangan rapor, rapat wali murid, libur, panggilan orang tua. Cetak, Word, atau kirim WA','surat undangan wa pemberitahuan','f'],
 ['Acak Kelas','/acak/','util','i-users','Bagi kelompok, roda putar nama, dan urutan maju. Bisa layar penuh di IFP','kelompok undian roda','f'],
@@ -449,7 +450,7 @@ const T=[
 ['Presensi','/presensi/','admin','i-check','Presensi siswa lewat QR atau link, presensi guru dengan GPS dan selfie','absen presensi siswa guru qr gps','l'],
 ['SPMB Zone','https://spmbz.web.id','admin','i-home','Halaman SPMB sekolah, calon siswa daftar dari HP','ppdb pendaftaran','']];
 const BD={f:['bf','Gratis Full'],l:['bl','Gratis · Ada Limit']};const bdg=t=>t[6]?`<span class="bd ${BD[t[6]][0]}">${BD[t[6]][1]}</span>`:'';
-const K=[['all','Semua'],['gratis','Gratis Full'],['rapor','Rapor'],['ajar','Perangkat Ajar'],['admin','Administrasi'],['util','Utilitas'],['lain','Aplikasi lain ↗']];
+const K=[['all','Semua'],['gratis','Gratis Full'],['rapor','Rapor'],['ajar','Perangkat Ajar'],['admin','Administrasi'],['util','Alat praktis'],['lain','Aplikasi lain ↗']];
 const $=id=>document.getElementById(id);let kat='all';
 const cocok=(t,q)=>{q=q.trim().toLowerCase();return !q||(t[0]+' '+t[4]+' '+t[5]).toLowerCase().includes(q);};
 const ext=u=>/^https/.test(u);
@@ -459,7 +460,7 @@ function grid(){const q=$('q').value;let L=T.filter(t=>(kat==='all'||(kat==='gra
  $('lebih').hidden=!ringkas;
  $('grid').innerHTML=L.map(t=>`<a class="tl w-${t[2]}${ext(t[1])?' x':''}" href="${t[1]}"${ext(t[1])?' target="_blank" rel="noopener"':''}><span class="ico"><svg class="ic"><use href="#${t[3]}"/></svg></span><b>${t[0]}</b>${bdg(t)}<small>${t[4]}</small>${ext(t[1])?'<span class="ext">Buka web terpisah ↗</span>':''}</a>`).join('')||'<p class="kosong">Belum ketemu. Coba kata lain, mis. "nilai" atau "absen".</p>';
  $('kat').innerHTML=K.map(k=>`<button type="button" data-k="${k[0]}" class="${k[0]===kat?'on':''}" aria-pressed="${k[0]===kat}">${k[1]}</button>`).join('');}
-const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Utilitas',lain:'Aplikasi lain ↗'};const grp=t=>/^https/.test(t[1])?'lain':t[2];
+const KN={rapor:'Rapor',ajar:'Perangkat Ajar',admin:'Administrasi',util:'Alat praktis',lain:'Aplikasi lain ↗'};const grp=t=>/^https/.test(t[1])?'lain':t[2];
 function kelompok(q,fn){return Object.keys(KN).map(k=>{const L=T.filter(t=>grp(t)===k&&cocok(t,q));return L.length?fn(k,L):'';}).join('');}
 function side(){const q=$('q3').value;$('sideList').innerHTML=kelompok(q,(k,L)=>`<details open><summary>${KN[k]}</summary>${L.map(t=>`<a class="sl" href="${t[1]}"><svg class="ic"><use href="#${t[3]}"/></svg>${t[0]}</a>`).join('')}</details>`)||'<p class="kosong">Belum ketemu.</p>';}
 $('q3').addEventListener('input',side);side();
@@ -537,7 +538,7 @@ window.addEventListener('appinstalled',()=>$('installBanner').classList.add('hid
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 (function(){const U='https://xtmpiqpmwirsrcsphsto.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
- const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','presensi':'Presensi','game-ifp':'Game IFP','buat':'Prompt Game','home':'Bantu Guru Yuk'};
+ const NM={'soal':'Buat Soal','modul-ajar':'Modul Ajar','lkpd':'Prompt LKPD','kokurikuler':'Kokurikuler','katrol-nilai':'Katrol Nilai','draft-tp':'Draft TP','teks-sekolah':'Teks Sekolah','dokumen':'Dokumen Resmi','pdf':'PDF Tools','acak':'Acak Kelas','catatan-walas':'Catatan Wali Kelas','foto':'Foto Tools','sandi':'Simpan Sandi','presensi':'Presensi','game-ifp':'Game IFP','prompt':'Galeri Prompt','buat':'Prompt Game','home':'Bantu Guru Yuk'};
  const C=['#0ea5a0,#0d7a8a','#f59e0b,#d97706','#2d6a7f,#0d2b3e','#0ea5a0,#2d6a7f','#6366f1,#4338ca'];
  const e=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const st=n=>'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i>';
