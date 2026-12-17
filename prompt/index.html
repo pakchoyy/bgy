@@ -84,8 +84,8 @@ body.dark .chips button.on{color:#062522}
 .isian label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
 .isian input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;background:var(--bg);color:var(--text)}
 .isian .opsi{font-weight:500;color:var(--muted);font-size:.8rem}
-.hasil{width:100%;min-height:260px;border:1px solid var(--line);border-radius:14px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);color:var(--text);resize:vertical}
-.aksi{display:flex;flex-wrap:wrap;gap:8px}
+.hasil{width:100%;min-height:260px;border:1px solid var(--line);border-radius:14px;padding:12px;font:15px/1.55 inherit;font-family:inherit;background:var(--bg);color:var(--text);resize:vertical}
+.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aksi .utama{grid-column:1/-1;justify-content:center}.aksi a{justify-content:center}.traktir{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7e0;border:1px solid #f3d98a;border-radius:16px;padding:14px 16px}.traktir p{margin:0;flex:1;min-width:180px;font-size:15px;color:#5a4300}.traktir button{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:#f6c344;color:#3b2a00;font:inherit;font-weight:800;cursor:pointer}body.dark .traktir{background:#2b2410;border-color:#5a4a1a}body.dark .traktir p{color:#f3e3b0}
 .aksi a,.aksi button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .aksi .utama{background:#0a7470;border-color:#0a7470;color:#fff}
 body.dark .aksi .utama{background:#2dd4bf;border-color:#2dd4bf;color:#062522}
@@ -138,12 +138,14 @@ body.dark .aksi .utama{background:#2dd4bf;border-color:#2dd4bf;color:#062522}
 <h3>Prompt kamu</h3>
 <textarea class="hasil" id="dHasil" aria-label="Prompt hasil" spellcheck="false"></textarea>
 <div class="aksi"><button class="utama" type="button" id="salin"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Salin prompt</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">Buka ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini</a></div>
+<div class="traktir"><p>Prompt ini membantu? Boleh traktir kopi Pak Choy, seikhlasnya.</p><button type="button" id="btnTraktir">Traktir Pak Choy</button></div>
 <p class="tip">Kalau prompt meminta logo, lampirkan gambar logo sekolah saat menempel prompt. Data yang kamu isi tersimpan di HP ini untuk prompt berikutnya.</p>
 </div>
 </section>
 </main>
 <footer>Galeri prompt &bull; © 2026 Bantu Guru Yuk by <a href="https://www.tiktok.com/@pak.choyy" target="_blank" rel="noopener">pak.choyy</a></footer>
 <script>
+document.addEventListener('click',e=>{if(e.target.closest('#btnTraktir')){window.bgyTraktir?bgyTraktir('prompt'):location.href='/dukung/';}});
 (function(){
 var b=document.body,m=document.getElementById('dropdownMenu'),bm=document.getElementById('btnMenu');
 function set(d){b.classList.toggle('dark',d);document.getElementById('darkIcon').setAttribute('href',d?'#i-sun':'#i-moon');}
