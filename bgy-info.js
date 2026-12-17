@@ -1294,9 +1294,9 @@
     if (off) {
       var lbl = document.createElement('span'); lbl.className = 'bgnv-lbl'; lbl.textContent = 'Ketuk untuk buka menu';
       tog.appendChild(lbl);
-      setTimeout(function () { lbl.classList.add('pergi'); setTimeout(function () { lbl.remove(); }, 400); }, 4500);
+      setTimeout(function () { lbl.classList.add('pergi'); setTimeout(function () { lbl.remove(); }, 400); }, 9000);
     }
-    setTimeout(function () { tog.classList.replace('ajak', 'ajak2'); }, 6000);
+    setTimeout(function () { tog.classList.replace('ajak', 'ajak2'); }, 10000);
     setNav(!off);
     var POS = 'bgy_nav_tog_pos', dr = null, geser = false;
     function taruh(x, y) {
