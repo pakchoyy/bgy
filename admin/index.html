@@ -132,7 +132,7 @@ body.dark .stat b{color:#5eead4;}
 .stat span{font-size:.64rem;color:var(--text-light);font-weight:700;text-transform:uppercase;letter-spacing:.4px;}
 .empty{text-align:center;color:var(--text-light);font-size:.84rem;padding:24px 0;}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:800;display:flex;align-items:center;justify-content:center;padding:16px;}
-.modal.lebar{max-width:980px}.gp-var{display:grid;gap:12px}@media(min-width:760px){.gp-var{grid-template-columns:220px minmax(0,1fr)}}.gp-var textarea{min-height:340px}
+.modal.lebar{max-width:980px}.gp-foto{display:flex;gap:8px;flex-wrap:wrap}.gp-foto span{position:relative;display:block}.gp-foto img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block}.gp-foto span button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:16px;line-height:1;cursor:pointer}.gp-foto em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 5px}.gp-add{text-transform:none!important;letter-spacing:0!important;text-align:center;margin:0!important;width:96px;height:96px;border:2px dashed var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:700;cursor:pointer;color:var(--teal,#0e7c78)}.gp-add:hover{border-color:currentColor}.gp-add svg{width:20px;height:20px}.gp-tambah{display:flex;gap:8px;flex-wrap:wrap}.gp-tambah .btn-wide{flex:2;min-width:220px;justify-content:center;cursor:pointer}.gp-tambah>button{flex:1;min-width:160px}.gp-var{display:grid;gap:12px}@media(min-width:760px){.gp-var{grid-template-columns:220px minmax(0,1fr)}}.gp-var textarea{min-height:340px}
 .modal{background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow-lg);padding:20px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;}
 .modal-bg{overscroll-behavior:contain;touch-action:pan-y;}
 html.modal-on,html.modal-on body{overflow:hidden;overscroll-behavior:none;}
@@ -2218,11 +2218,19 @@ function gpAutoIsian(i){
   const atas=t.slice(0,cut).replace(/^([A-Za-z][^:\n{}]{1,45}):[ \t]*(\.{2,}|_{2,}|…|\[[^\]\n]*\]|\([^)\n]*isi[^)\n]*\))?[ \t]*$/gim,(m,l)=>l+': {'+l.trim().toUpperCase()+'}');
   ta.value=atas+t.slice(cut);gpBaca();gpRender();
 }
-function gpBulk(inp){
-  gpBaca();const fs=[...inp.files];if(!fs.length)return;
-  if(gpEdit.length===1&&!gpEdit[0].prompt.trim()&&!(gpEdit[0].gambar||[]).length&&!gpEdit[0]._file)gpEdit=[];
-  fs.forEach(f=>gpEdit.push({nama:f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').slice(0,60),gambar:[],prompt:'',_file:f,_prev:URL.createObjectURL(f)}));
-  inp.value='';gpRender();toast(fs.length+' gambar ditambahkan. Tempel prompt di tiap gambar.');
+const gpKB=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function gpSiapkan(fs){const out=[];for(const f of fs){const c=await keWebp(f,1440,0.8);out.push({f:c,prev:URL.createObjectURL(c),asli:f.size});}return out;}
+async function gpFotoGaya(i,inp){gpBaca();const fs=[...inp.files];inp.value='';if(!fs.length)return;const msg=document.getElementById('gpMsg');if(msg)msg.textContent='Mengompres '+fs.length+' foto...';
+  const s=await gpSiapkan(fs);gpEdit[i]._baru=(gpEdit[i]._baru||[]).concat(s);if(msg)msg.textContent='';gpRender();}
+function gpHapusBaru(i,j){gpBaca();gpEdit[i]._baru.splice(j,1);gpRender();}
+async function gpBulk(inp){
+  gpBaca();const fs=[...inp.files];inp.value='';if(!fs.length)return;const msg=document.getElementById('gpMsg');if(msg)msg.textContent='Mengompres '+fs.length+' foto...';
+  const sp=await gpSiapkan(fs);if(msg)msg.textContent='';
+  if(gpEdit.length===1&&!gpEdit[0].prompt.trim()&&!(gpEdit[0].gambar||[]).length&&!(gpEdit[0]._baru||[]).length)gpEdit=[];
+  const awal=gpEdit.length;
+  sp.forEach((x,k)=>gpEdit.push({nama:fs[k].name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').slice(0,60),gambar:[],prompt:'',_baru:[x]}));
+  gpRender();toast(fs.length+' gaya ditambahkan. Tinggal tempel prompt di tiap gaya.');
+  const el=document.getElementById('gpP'+awal);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 function gpSalinAtas(i){gpBaca();if(i>0){gpEdit[i].prompt=gpEdit[i-1].prompt;gpRender();}}
 function gpBaca(){gpEdit.forEach((v,i)=>{const n=document.getElementById('gpN'+i),pr=document.getElementById('gpP'+i);if(n)v.nama=n.value;if(pr)v.prompt=pr.value;});}
@@ -2234,11 +2242,16 @@ function gpRender(){
       <button type="button" class="btn" onclick="gpBaca();gpGeserVar(${i},1)"${i<gpEdit.length-1?'':' disabled'} aria-label="Turunkan varian">↓</button>
       <button type="button" class="btn danger" onclick="gpBaca();gpHapusVar(${i})"${gpEdit.length>1?'':' disabled'} aria-label="Hapus varian">${use('i-trash')}</button></div>
     <div class="fg"><label for="gpN${i}">Nama gaya (opsional)</label><input id="gpN${i}" maxlength="60" value="${esc(v.nama||'')}" placeholder="mis. Diorama, Kartun, Elegan"/></div>
-    <div class="gp-var"><div class="fg"><label>Gambar</label>${v._prev?`<div><img src="${v._prev}" alt="" style="width:100%;max-height:300px;object-fit:contain;border-radius:10px"> <span class="hint">akan diunggah saat Simpan</span></div>`:''}<input id="gpF${i}" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-label="Tambah gambar gaya ${i+1}"/>
-      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${(v.gambar||[]).map((u,j)=>`<span style="position:relative"><img src="${esc(u)}" alt="" style="height:72px;border-radius:8px"><button type="button" onclick="gpBaca();gpEdit[${i}].gambar.splice(${j},1);gpRender()" aria-label="Hapus gambar" style="position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;border:0;background:#b91c1c;color:#fff;cursor:pointer">×</button></span>`).join('')||(v._prev?'':'<span class="hint">Belum ada gambar.</span>')}</div></div>
+    <div class="gp-var"><div class="fg"><label>Foto contoh</label>
+      <div class="gp-foto">${(v.gambar||[]).map((u,j)=>`<span><img src="${esc(u)}" alt=""><button type="button" onclick="gpBaca();gpEdit[${i}].gambar.splice(${j},1);gpRender()" aria-label="Hapus foto">×</button></span>`).join('')}${(v._baru||[]).map((x,j)=>`<span><img src="${x.prev}" alt=""><button type="button" onclick="gpHapusBaru(${i},${j})" aria-label="Hapus foto">×</button><em>${gpKB(x.f.size)}</em></span>`).join('')}
+      <label class="gp-add" for="gpF${i}">${use('i-plus')}<span>${(v.gambar||[]).length||(v._baru||[]).length?'Tambah foto':'Pilih foto'}</span></label></div>
+      <input id="gpF${i}" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="gpFotoGaya(${i},this)"/>
+      ${(v._baru||[]).length?`<p class="hint" style="margin:6px 0 0">Sudah dikompres jadi WebP. Diunggah saat Simpan.</p>`:''}</div>
     <div><div class="fg"><label for="gpP${i}">Prompt (tempel di sini)</label><textarea id="gpP${i}" rows="16" oninput="gpEdit[${i}].prompt=this.value;gpChip(${i})" style="font-family:ui-monospace,monospace;font-size:13px">${esc(v.prompt||'')}</textarea></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" onclick="gpAutoIsian(${i})">Buat isian otomatis</button>${i?`<button type="button" class="btn" onclick="gpSalinAtas(${i})">Pakai prompt gaya ${i}</button>`:''}<span class="hint" id="gpC${i}">${gpChipTeks(tk)}</span></div></div></div>
-  </div>`;}).join('')+`<button type="button" class="btn btn-wide" style="width:100%" onclick="gpBaca();gpEdit.push({nama:'',gambar:[],prompt:''});gpRender()">${use('i-plus')} Tambah gaya tanpa gambar</button>`;
+  </div>`;}).join('')+`<div class="gp-tambah"><label class="btn btn-wide" for="gpBulk2">${use('i-plus')} Tambah gaya baru (pilih foto)</label><input id="gpBulk2" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="gpBulk(this)"/>
+    <button type="button" class="btn" onclick="gpBaca();gpEdit.push({nama:'',gambar:[],prompt:''});gpRender()">Tambah gaya tanpa foto</button></div>
+    <p class="hint" style="margin:4px 0 0">Pilih beberapa foto sekaligus: tiap foto jadi satu gaya.</p>`;
 }
 function gpChipTeks(tk){return tk.length?'Isian untuk guru: '+tk.map(t=>'<b>'+esc(t)+'</b>').join(', '):'Belum ada isian. Tulis {NAMA ISIAN} di prompt, atau tekan "Buat isian otomatis".';}
 function gpChip(i){const c=document.getElementById('gpC'+i);if(c)c.innerHTML=gpChipTeks(gpToken(gpEdit[i].prompt));}
@@ -2252,7 +2265,6 @@ function openGp(id){
     <div class="fg"><label for="gpJudul">Judul *</label><input id="gpJudul" maxlength="90" value="${esc(g.judul)}" placeholder="mis. Undangan pembagian rapor"/></div>
     <div class="fg"><label for="gpKat">Folder / kategori</label><input id="gpKat" maxlength="40" value="${esc(g.kategori||'')}" list="dlGpKat" placeholder="mis. Rapotan"/><datalist id="dlGpKat">${kats.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
     <div class="fg"><label for="gpKet">Keterangan singkat</label><input id="gpKet" maxlength="200" value="${esc(g.ket||'')}"/></div>
-    <div class="fg" style="border:2px dashed var(--border);border-radius:14px;padding:12px"><label for="gpBulk">Pilih semua contoh gambar sekaligus</label><input id="gpBulk" type="file" accept="image/png,image/jpeg,image/webp" multiple onchange="gpBulk(this)"/><p class="hint" style="margin:6px 0 0">Tiap gambar otomatis jadi satu gaya. Setelah itu tempel prompt di samping gambarnya.</p></div>
     <div id="gpVar"></div>
     <p class="hint" id="gpMsg"></p>
     <div style="display:flex;gap:8px;margin-top:8px;position:sticky;bottom:0;background:var(--card-bg,#fff);padding:8px 0"><button class="btn" style="flex:1;" onclick="closeModal()">Batal</button><button class="btn-primary" style="flex:2;" id="gpSimpan" onclick="simpanGp('${id||''}')">Simpan</button></div>`;
@@ -2264,20 +2276,22 @@ async function simpanGp(id){
   const kosong=gpEdit.map((x,i)=>x.prompt.trim()?0:i+1).filter(Boolean);if(kosong.length){msg.textContent='Prompt gaya '+kosong.join(', ')+' masih kosong. Isi dulu atau hapus gayanya.';return;}
   const btn=document.getElementById('gpSimpan');btn.disabled=true;
   const old=id?gpData.find(x=>x.id===id):null;const row=Object.assign({},old||{id:'p'+Date.now().toString(36)});
-  for(let i=0;i<gpEdit.length;i++){const files=[...(gpEdit[i]._file?[gpEdit[i]._file]:[]),...(document.getElementById('gpF'+i)||{files:[]}).files];
-    for(let k=0;k<files.length;k++){msg.textContent='Varian '+(i+1)+': mengompres dan mengunggah gambar '+(k+1)+' dari '+files.length+'...';
-      const f=await keWebp(files[k],1440,0.8);if(f.size>5*1024*1024){msg.textContent=f.name+' lebih dari 5 MB, dilewati.';continue;}
-      const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';const path=row.id+'/'+Date.now().toString(36)+i+k+'.'+ext;
-      const {error}=await sb.storage.from('prompt').upload(path,f,{contentType:f.type||'image/jpeg',upsert:false});
-      if(error){msg.textContent='Gagal unggah: '+error.message;btn.disabled=false;return;}
-      gpEdit[i].gambar=(gpEdit[i].gambar||[]).concat(GP_URL+path);}
-    delete gpEdit[i]._file;delete gpEdit[i]._prev;}
+  btn.textContent='Menyimpan...';
+  const tugas=[];gpEdit.forEach((v,i)=>(v._baru||[]).forEach((x,k)=>tugas.push({i,k,f:x.f})));let sel=0;
+  const lapor=()=>{msg.textContent=tugas.length?'Mengunggah foto '+sel+' dari '+tugas.length+'...':'Menyimpan...';};lapor();
+  const batas=(pr,ms)=>Promise.race([pr,new Promise((_,j)=>setTimeout(()=>j(new Error('koneksi terlalu lama, coba lagi')),ms))]);
+  try{const hasil=await Promise.all(tugas.map(async t=>{const ext=t.f.type==='image/webp'?'webp':(t.f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+      const path=row.id+'/'+Date.now().toString(36)+t.i+'_'+t.k+'.'+ext;
+      const {error}=await batas(sb.storage.from('prompt').upload(path,t.f,{contentType:t.f.type||'image/jpeg',upsert:false}),90000);if(error)throw error;sel++;lapor();return {t,url:GP_URL+path};}));
+    hasil.forEach(h=>{gpEdit[h.t.i].gambar=(gpEdit[h.t.i].gambar||[]).concat(h.url);});}
+  catch(e){msg.textContent='Gagal unggah: '+(e.message||e)+'. Foto lain belum disimpan, tekan Simpan lagi.';btn.disabled=false;btn.textContent='Simpan';return;}
+  gpEdit.forEach(v=>{delete v._baru;delete v._file;delete v._prev;});msg.textContent='Menyimpan data...';
   const varian=gpEdit.filter(x=>x.prompt.trim()).map(x=>({nama:(x.nama||'').trim(),gambar:x.gambar||[],prompt:x.prompt.replace(/\s+$/,'')}));
   const semuaBaru=varian.flatMap(x=>x.gambar),lama=old?gpVarian(old).flatMap(x=>x.gambar||[]).filter(u=>!semuaBaru.includes(u)):[];
   Object.assign(row,{judul,kategori:v('gpKat'),ket:v('gpKet'),varian,gambar:semuaBaru,prompt:varian[0].prompt});
   const bak=gpData.slice();if(id)gpData=gpData.map(x=>x.id===id?row:x);else gpData.push(row);
-  if(await saveGp()){const del=lama.filter(u=>u.startsWith(GP_URL)).map(u=>decodeURIComponent(u.slice(GP_URL.length)));if(del.length)await sb.storage.from('prompt').remove(del);closeModal();renderGp();toast('Prompt tersimpan.');}
-  else{gpData=bak;btn.disabled=false;}
+  if(await saveGp()){const del=lama.filter(u=>u.startsWith(GP_URL)).map(u=>decodeURIComponent(u.slice(GP_URL.length)));closeModal();renderGp();toast('Prompt tersimpan.');if(del.length)sb.storage.from('prompt').remove(del).catch(()=>{});}
+  else{gpData=bak;btn.disabled=false;btn.textContent='Simpan';}
 }
 async function hapusGp(id){
   const g=gpData.find(x=>x.id===id);if(!g||!confirm('Hapus prompt "'+g.judul+'" beserta gambarnya?'))return;
