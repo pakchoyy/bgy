@@ -893,7 +893,9 @@ if(!window.supabase){
 }
 const sb=window.supabase.createClient(
   'https://xtmpiqpmwirsrcsphsto.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w'
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bXBpcXBtd2lyc3Jjc3Boc3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0OTkyODMsImV4cCI6MjA5MzA3NTI4M30.yk1ZW3fxKn2lLoalJt97l34a80ERaGiVTIt09titk-w',
+  // Kunci antartab bawaan kadang macet (halaman kosong / simpan tak selesai): pakai kunci sederhana di tab ini saja.
+  {auth:{lock:async(_n,_t,fn)=>await fn()}}
 );
 
 const ICONS={
@@ -927,7 +929,9 @@ const fmtRp=n=>n?'Rp '+new Intl.NumberFormat('id-ID').format(n):'';
 /* ─── Auth ─── */
 function show(id){['loginCard','notAdmin','panel'].forEach(x=>document.getElementById(x).hidden=x!==id);document.getElementById('btnLogout').hidden=id==='loginCard';document.getElementById('bnav').classList.toggle('show',id==='panel');}
 let _booted=false;
+let _bootJaga=null;
 async function boot(){
+  clearTimeout(_bootJaga);_bootJaga=setTimeout(()=>{if(['loginCard','notAdmin','panel'].every(k=>document.getElementById(k).hidden)){show('loginCard');document.getElementById('loginMsg').innerHTML='Koneksi ke server lambat. <button type="button" class="btn" onclick="location.reload()">Muat ulang</button>';}},8000);
   const {data:{session}}=await sb.auth.getSession();
   if(!session){_booted=false;show('loginCard');return;}
   // Sudah masuk dan panel terbuka: jangan muat ulang semua data (form yang sedang diisi tetap aman).
