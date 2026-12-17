@@ -1289,12 +1289,11 @@
       tog.title = tog.getAttribute('aria-label');
     }
     var off = true; try { off = localStorage.getItem('bgy_nav_off') !== '0'; } catch (e) {}
-    // Tiap kali halaman dibuka: denyut kuat + label singkat beberapa detik supaya guru sadar fungsi tombol ini, lalu melembut.
+    // Tiap kali halaman dibuka (menu mati): denyut kuat + label "Ketuk untuk buka menu" yang tetap tampil sampai tombol ditekan.
     tog.classList.add('ajak');
     if (off) {
       var lbl = document.createElement('span'); lbl.className = 'bgnv-lbl'; lbl.textContent = 'Ketuk untuk buka menu';
       tog.appendChild(lbl);
-      setTimeout(function () { lbl.classList.add('pergi'); setTimeout(function () { lbl.remove(); }, 400); }, 9000);
     }
     setTimeout(function () { tog.classList.replace('ajak', 'ajak2'); }, 10000);
     setNav(!off);
