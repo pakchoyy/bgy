@@ -1483,9 +1483,15 @@ function dbLabel(p){const j=dbJenis(p);return {supabase:'Supabase',neon:'Neon',l
 // Email login & Supabase langsung di atas kartu (tanpa buka "Selengkapnya"); tekan untuk menyalin.
 function emailBaris(p){
   const pick=v=>(String(v||'').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)||[''])[0];
-  const rows=[['Login',pick(p.login)],[dbLabel(p),pick(p.supabase)]].filter(x=>x[1]);
-  if(!rows.length)return '';
-  return `<div class="pj-emails">${rows.map(([k,e])=>`<button type="button" class="pj-email" onclick="copyText('${esc(e)}')" title="Tekan untuk menyalin">${use('i-mail')}<span><b>${k}</b> ${esc(e)}</span></button>`).join('')}</div>`;
+  const rows=[['Login',pick(p.login)]].filter(x=>x[1]);
+  // Frontend, database, domain langsung terlihat di kartu (tidak di "Selengkapnya").
+  const infra=[
+    p.hosting||p.akun_hosting?['Frontend',[p.hosting,p.akun_hosting].filter(Boolean).join(' · '),pick(p.akun_hosting)]:null,
+    p.supabase||p.db_jenis?['Database',[dbLabel(p),p.supabase].filter(Boolean).join(' · '),pick(p.supabase)]:null,
+    p.domain||p.registrar||p.akun_domain?['Domain',[p.domain,p.registrar,p.akun_domain].filter(Boolean).join(' · '),pick(p.akun_domain)||p.domain]:null
+  ].filter(Boolean);
+  if(!rows.length&&!infra.length)return '';
+  return `<div class="pj-emails">${rows.map(([k,e])=>`<button type="button" class="pj-email" onclick="copyText('${esc(e)}')" title="Tekan untuk menyalin">${use('i-mail')}<span><b>${k}</b> ${esc(e)}</span></button>`).join('')}${infra.map(([k,t,c])=>`<button type="button" class="pj-email" onclick="copyText('${esc(c||t)}')" title="Tekan untuk menyalin">${use(k==='Domain'?'i-ext':'i-briefcase')}<span><b>${k}</b> ${esc(t)}</span></button>`).join('')}</div>`;
 }
 function renderProyekItem(p,kind){
   const ic=kind==='jokian'?'i-briefcase':'i-folder';
@@ -1508,8 +1514,6 @@ function renderProyekItem(p,kind){
     p.supabase?{k:dbLabel(p),v:esc(p.supabase)}:null,
     p.supabase_pass?{k:'Sandi '+dbLabel(p),v:`<span class="sandi-wrap"><span class="sandi-val" data-sandi="${esc(p.supabase_pass)}">••••••</span><button type="button" class="sandi-toggle" onclick="togglePjSandi(this)" aria-label="Lihat sandi">${use('i-eye')}</button></span>`}:null,
     p.akun_lain?{k:'Akun lain',v:esc(p.akun_lain)}:null,
-    p.hosting||p.akun_hosting?{k:'Hosting',v:esc([p.hosting,p.akun_hosting].filter(Boolean).join(' · '))}:null,
-    p.domain||p.registrar||p.akun_domain?{k:'Domain',v:esc([p.domain,p.registrar,p.akun_domain].filter(Boolean).join(' · '))}:null,
     p.repo?{k:'Repo',v:esc(p.repo)}:null,
     p.tanggal?{k:'Tanggal',v:esc(p.tanggal)}:null,
     p.tanggal_perpanjangan?{k:'Perpanjangan',v:tgl(p.tanggal_perpanjangan)}:null
@@ -2157,7 +2161,7 @@ async function loadDashUsage(){
       if(prev&&prev.guru){const pct=Math.round((d.guru-prev.guru)/prev.guru*100);beda=' · <span style="color:'+(pct>=0?'#0d7a8a':'#b91c1c')+'">'+(pct>=0?'naik ':'turun ')+Math.abs(pct)+'% dari hari sebelumnya</span>';}
       tip.innerHTML='<b>'+esc(fmtDay(d.day))+'</b> · '+fmtN(d.guru)+' guru'+(d.hasil!=null?' · '+fmtN(d.hasil)+' hasil':'')+beda;
       chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));const b=chart.querySelector('.bar[data-i="'+i+'"]');if(b)b.classList.add('on');};
-    chart.querySelectorAll('.bar').forEach(b=>{const i=+b.dataset.i;b.addEventListener('click',()=>show(i));b.addEventListener('mouseenter',()=>show(i));b.addEventListener('focus',()=>show(i));});
+    chart.querySelectorAll('.bar').forEach(b=>{const i=+b.dataset.i;b.addEventListener('click',()=>{show(i);_statPilihHari=daily[i].day;showTab('stat');});b.addEventListener('mouseenter',()=>show(i));b.addEventListener('focus',()=>show(i));});
     if(daily.length)show(daily.length-1);
   }
 }
@@ -2406,6 +2410,16 @@ async function deleteDoc(id){
 /* ─── Statistik ─── */
 const fmtN=n=>Number(n||0).toLocaleString('id-ID');
 const fmtDay=d=>new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+let _statPeriod=null,_statPilihHari=null;
+function tulisTool(rows){document.getElementById('toolRows').innerHTML=rows.length?rows.map(t=>`<tr><td>${esc(TOOL_NAMES[t.tool]||t.tool)}</td><td><b>${fmtN(t.guru)}</b></td><td>${fmtN(t.buka)}</td><td>${fmtN(t.hasil)}</td><td>${fmtN(t.traktir||0)}</td><td>${fmtN(t.traktir_qr||0)}</td><td>${fmtN(t.pro)}</td><td>${fmtN(t.install)}</td><td>${fmtN(t.share)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">Belum ada data. Data mulai terkumpul setelah migrasi dijalankan.</td></tr>';}
+async function statHari(day){
+  const pt=document.getElementById('periodTotal');pt.innerHTML='Memuat '+esc(fmtDay(day))+'...';
+  const {data,error}=await sb.rpc('bgy_usage_day',{p_day:day});
+  if(error){pt.textContent='Gagal memuat: '+error.message;return;}
+  tulisTool(data.tools||[]);
+  pt.innerHTML='<b>'+esc(fmtDay(day))+'</b> · '+fmtN(data.guru)+' guru <button type="button" class="btn" style="min-height:36px;padding:4px 10px;margin-left:6px" onclick="statPeriode()">Lihat semua hari</button>';
+}
+function statPeriode(){if(!_statPeriod)return;tulisTool(_statPeriod.tools);document.getElementById('periodTotal').textContent=_statPeriod.teks;document.querySelectorAll('#statChart .bar.on').forEach(x=>x.classList.remove('on'));document.getElementById('chartTip').hidden=true;}
 async function loadStats(){
   const days=Number(document.getElementById('statDays').value)||30;
   const msg=document.getElementById('statMsg');msg.className='msg';msg.textContent='Memuat...';
@@ -2427,10 +2441,10 @@ async function loadStats(){
   const tip=document.getElementById('chartTip');
   const show=b=>{const d=daily[b.dataset.i];tip.innerHTML='<b>'+esc(fmtDay(d.day))+'</b> · '+fmtN(d.guru)+' guru · '+fmtN(d.hasil)+' hasil';tip.hidden=false;
     chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');};
-  chart.querySelectorAll('.bar').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('click',()=>show(b));});
-  chart.onmouseleave=()=>{tip.hidden=true;chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));};
-  const rows=data.tools||[];
-  document.getElementById('toolRows').innerHTML=rows.length?rows.map(t=>`<tr><td>${esc(TOOL_NAMES[t.tool]||t.tool)}</td><td><b>${fmtN(t.guru)}</b></td><td>${fmtN(t.buka)}</td><td>${fmtN(t.hasil)}</td><td>${fmtN(t.traktir||0)}</td><td>${fmtN(t.traktir_qr||0)}</td><td>${fmtN(t.pro)}</td><td>${fmtN(t.install)}</td><td>${fmtN(t.share)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">Belum ada data. Data mulai terkumpul setelah migrasi dijalankan.</td></tr>';
+  chart.querySelectorAll('.bar').forEach(b=>{b.addEventListener('mouseenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('click',()=>{show(b);statHari(daily[b.dataset.i].day);});});
+  chart.onmouseleave=()=>{if(!/Lihat semua hari/.test(document.getElementById('periodTotal').innerHTML)){tip.hidden=true;chart.querySelectorAll('.bar.on').forEach(x=>x.classList.remove('on'));}};
+  _statPeriod={tools:data.tools||[],teks:fmtN(data.period)+' guru dalam '+days+' hari'};tulisTool(_statPeriod.tools);
+  if(_statPilihHari){const i=daily.findIndex(d=>d.day===_statPilihHari);_statPilihHari=null;if(i>-1){const b=chart.querySelector('.bar[data-i="'+i+'"]');if(b){show(b);statHari(daily[i].day);}}}
 }
 
 /* ─── Traktir (QRIS) — bgy_settings key 'traktir', dibaca publik ─── */
