@@ -105,7 +105,7 @@ footer a{color:#fff}
       <button type="button" class="chip" data-amt="15000">Rp15.000</button>
     </div>
     <p class="hint">Tekan tombol di bawah, WhatsApp Pak Choy terbuka dengan pesan siap kirim. Nanti dikirimi QRIS untuk bayar.</p>
-    <a class="btn btn-wa" id="btnWa" href="https://wa.me/6285600410357" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Dukung via WhatsApp</a>
+    <a class="btn btn-wa" id="btnWa" href="https://wa.me/6285701005745" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Dukung via WhatsApp</a>
     <p class="small">Dukunganmu bikin Pak Choy makin semangat berkarya.</p>
   </div>
 </main>
@@ -151,7 +151,7 @@ let waText='';
 function waHref(){
   const d=digits();
   waText='Halo Pak Choy, saya mau dukung '+TOOLS[tool].name+(d&&Number(d)>0?' sebesar '+fmt(d):' seikhlasnya')+'. Boleh minta QRIS-nya? Terima kasih 🙏';
-  $('btnWa').href='https://wa.me/'+(window.BGY_WA||'6285600410357')+'?text='+encodeURIComponent(waText);
+  $('btnWa').href='https://wa.me/'+(window.BGY_WA||'6285701005745')+'?text='+encodeURIComponent(waText);
 }
 waHref();
 // Link biasa ke wa.me di tab yang sama: browser dalam aplikasi (TikTok/IG) mengenali wa.me dan membuka WhatsApp.
