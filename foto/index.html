@@ -165,6 +165,7 @@ footer .footer-title{font-size:.85rem;font-weight:700;margin-bottom:2px;}
 footer .footer-sub{font-size:.75rem;color:rgba(255,255,255,.85);}
 footer a{color:inherit;text-decoration:underline;}
 
+.tool-card.on{border-color:var(--blue);background:rgba(14,165,160,.08);}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
 .tabs button{min-height:48px;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text);border-radius:12px;font-weight:800;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
 .tabs button .ic{width:20px;height:20px;color:var(--blue);}
@@ -209,7 +210,7 @@ footer a{color:inherit;text-decoration:underline;}
       <div class="dropdown-menu" id="dropdownMenu">
         <button class="dropdown-item" onclick="go('');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</button>
         <button class="dropdown-item" onclick="go('');tab('kompres');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-kompres"/></svg> Kompres Foto</button>
-        <button class="dropdown-item" onclick="go('');tab('pas');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg> Pas Foto</button>
+        <a class="dropdown-item" href="/pasfoto/" style="text-decoration:none"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg> Pas Foto</a>
         <div class="dropdown-divider"></div>
         <button class="dropdown-item" onclick="go('tentang');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang &amp; Kontak</button>
         <div class="dropdown-divider"></div>
@@ -223,9 +224,9 @@ footer a{color:inherit;text-decoration:underline;}
 <main>
   <section id="view-home">
     <div class="hint-bar"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Aman &amp; gratis.</b> Foto diproses langsung di HP kamu, <b>tidak diunggah</b> ke server mana pun.</div></div>
-    <div class="tabs" role="tablist">
-      <button type="button" id="tb-kompres" onclick="tab('kompres')"><svg class="ic" aria-hidden="true"><use href="#i-kompres"/></svg>Kompres Foto</button>
-      <button type="button" id="tb-pas" onclick="tab('pas')"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg>Pas Foto</button>
+    <div class="tool-grid" style="margin-bottom:12px">
+      <button type="button" class="tool-card on" id="tb-kompres" onclick="tab('kompres')"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-kompres"/></svg></span><span class="tn">Kompres Foto</span><span class="td">Perkecil foto sampai 100 KB untuk PMM, SIMPKB, SPMB.</span></button>
+      <a class="tool-card" href="/pasfoto/" style="text-decoration:none"><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg></span><span class="tn">Pas Foto</span><span class="td">2×3, 3×4, 4×6 latar merah/biru. Satu foto atau satu kelas sekaligus.</span></a>
     </div>
 
     <div class="card" id="pane-kompres">
@@ -241,7 +242,6 @@ footer a{color:inherit;text-decoration:underline;}
     <div class="card" id="pane-pas" style="display:none">
       <div class="card-title"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg> Pas Foto</div>
       <div class="tool-desc">Potong foto jadi pas foto 2x3, 3x4, atau 4x6, ganti latar merah/biru, lalu unduh atau cetak satu lembar.</div>
-      <a class="hint-bar" href="/pasfoto/" style="text-decoration:none;color:inherit"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg><div><b>Satu kelas sekaligus?</b> Coba <b>Pasfoto Studio</b>: latar dihapus otomatis (rambut &amp; jilbab), wajah dipusatkan otomatis, unduh ZIP.</div></a>
       <div class="upload-area"><input type="file" id="pFile" accept="image/*" aria-label="Pilih foto"/><div class="ui"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></div><div class="ut" id="pUt">Pilih 1 foto wajah</div><div class="us">Paling bagus foto dengan latar polos (tembok putih/abu).</div></div>
       <div id="pBody" style="display:none">
         <div class="opts">
@@ -299,7 +299,7 @@ async function loadImg(file){
   try{return await createImageBitmap(file,{imageOrientation:'from-image'});}
   catch(e){return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error(file.name+' tidak bisa dibaca. Format HEIC belum didukung, ubah ke JPG dulu.'));im.src=URL.createObjectURL(file);});}
 }
-function tab(t){['kompres','pas'].forEach(x=>{$('pane-'+x).style.display=x===t?'block':'none';$('tb-'+x).classList.toggle('on',x===t);});if(t==='pas')drawPas();}
+function tab(t){if(t==='pas'){location.href='/pasfoto/';return;}['kompres','pas'].forEach(x=>{$('pane-'+x).style.display=x===t?'block':'none';const b=$('tb-'+x);if(b)b.classList.toggle('on',x===t);});}
 /* ── Kompres ── */
 function renderK(){
   $('kList').innerHTML=kFiles.map((f,i)=>`<div class="file-row"><img src="${f.url}" alt=""/><div class="fn">${esc(f.file.name)}<div class="fs">${fmt(f.file.size)}${f.out?` &rarr; <span class="ok">${fmt(f.out.size)}</span>`:''}</div></div><button class="ibtn r" onclick="hapusK(${i})" aria-label="Hapus">${ico('i-trash')}</button></div>`).join('');
@@ -428,7 +428,7 @@ async function unduhLembar(){
 function go(id){location.hash=id||'';route();}
 function route(){const id=location.hash.replace('#','');$('view-home').style.display=id==='tentang'?'none':'block';$('view-tentang').style.display=id==='tentang'?'block':'none';}
 window.addEventListener('hashchange',route);
-function init(){renderK();tab(location.hash==='#pas'?'pas':'kompres');route();}
+function init(){if(location.hash==='#pas'){location.replace('/pasfoto/');return;}renderK();tab('kompres');route();}
 
 /* ── Tema, menu, install ── */
 function toggleDark(){

@@ -169,6 +169,10 @@ body.dark .chip.ok{color:#6ee7b7}body.dark .chip.cek{color:#fcd34d}body.dark .ch
 @media(max-width:640px){.ed-grid{grid-template-columns:1fr;}}
 .ed-prev{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .ed-prev figure{margin:0;}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 2px;background:var(--bg-soft,#f1f5f9);border-radius:12px;padding:4px;}
+.seg3 button{min-height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:.8rem;font-weight:700;color:var(--text-light);cursor:pointer;}
+.seg3 button.on{background:#0ea5a0;color:#fff;}
+.small-note{font-size:.75rem;color:var(--text-light);margin:4px 0 0;line-height:1.45;}
 .ed-prev figcaption{font-size:.75rem;color:var(--text-light);margin-top:4px;text-align:center;font-weight:700;}
 .ed-box{position:relative;border-radius:10px;overflow:hidden;background:#e2e8f0;aspect-ratio:3/4;display:grid;place-items:center;}
 .ed-box canvas,.ed-box img{max-width:100%;max-height:100%;display:block;}
@@ -219,7 +223,7 @@ footer a{color:inherit;text-decoration:underline;}
       <div class="dropdown-menu" id="dropdownMenu">
         <a class="dropdown-item" href="/"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg> Home</a>
         <button class="dropdown-item" onclick="go('');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-paspoto"/></svg> Pasfoto Studio</button>
-        <a class="dropdown-item" href="/foto/"><svg class="ic" aria-hidden="true"><use href="#i-kompres"/></svg> Kompres foto</a>
+        <a class="dropdown-item" href="/foto/"><svg class="ic" aria-hidden="true"><use href="#i-kompres"/></svg> Foto Tools (kompres foto)</a>
         <div class="dropdown-divider"></div>
         <button class="dropdown-item" onclick="go('tentang');closeMenu()"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tentang &amp; kontak</button>
         <div class="dropdown-divider"></div>
@@ -254,7 +258,7 @@ footer a{color:inherit;text-decoration:underline;}
           <label class="lb">Warna latar</label>
           <div class="swatch" id="bgSeg"></div>
           <div class="swatch-name" id="bgName"></div>
-          <label class="toggle"><input type="checkbox" id="optPoles" checked/><span>Poles natural otomatis<small>Merapikan terang-gelap wajah secukupnya. Tidak menghaluskan atau mengubah wajah.</small></span></label>
+          <div class="range-row"><div class="rh"><span>Polesan natural</span><span id="vPoles">25%</span></div><input type="range" id="optPoles" min="0" max="100" step="5" value="25" aria-label="Polesan natural"/><p class="small-note">0% foto asli · 25% natural untuk rapor · 50% lebih cerah dan tajam · 75–100% lebih kuat. Wajah tidak digambar ulang, kulit tidak diputihkan.</p></div>
           <details class="more">
             <summary><svg class="ic" aria-hidden="true"><use href="#i-atur"/></svg> Pengaturan lanjutan</summary>
             <div class="range-row"><div class="rh"><span>Kecerahan</span><span id="vBright">0</span></div><input type="range" id="adjBright" min="-25" max="25" value="0" aria-label="Kecerahan"/></div>
@@ -327,7 +331,9 @@ footer a{color:inherit;text-decoration:underline;}
         <figure><div class="ed-box"><img id="edOrig" alt="Foto asli"/></div><figcaption>Foto asli</figcaption></figure>
         <figure><div class="ed-box" id="edBox"><canvas id="edCv" aria-label="Hasil pasfoto, geser untuk memindah posisi"></canvas><div class="ed-guide" id="edGuide"><i style="top:9%"></i><i style="top:69%"></i></div></div><figcaption>Hasil (geser foto)</figcaption></figure>
       </div>
+      <div class="seg3" id="edMode" role="group" aria-label="Bandingkan"><button type="button" data-m="asli">Asli</button><button type="button" data-m="latar">Latar diganti</button><button type="button" data-m="final" class="on">Final</button></div>
       <div>
+        <div class="range-row"><div class="rh"><span>Polesan foto ini</span><span id="vEdPoles">25%</span></div><input type="range" id="edPoles" min="0" max="100" step="5" value="25" aria-label="Polesan foto ini"/></div>
         <div class="range-row"><div class="rh"><span>Zoom</span><span id="vZoom">100%</span></div><input type="range" id="edZoom" min="70" max="150" value="100" aria-label="Zoom"/></div>
         <div class="range-row"><div class="rh"><span>Putar</span><span id="vRot">0°</span></div><input type="range" id="edRot" min="-12" max="12" step="0.5" value="0" aria-label="Putar"/></div>
         <div class="row" style="margin-top:6px">
@@ -361,10 +367,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 
 /* ── Konstanta ── */
-const MAX_FILES=40, MAX_MB=30, WORK_MAX=1600, REG_MAX=1400, SMALL_MAX=320;
+const MAX_FILES=40, MAX_MB=30, WORK_MAX=1600, FULL_MAX=4096, REG_MAX=1800, SMALL_MAX=320;
 const DPI=300, PX=cm=>Math.round(cm/2.54*DPI);          // 2 cm = 236 px, 3 cm = 354 px, 4 cm = 472 px, 6 cm = 709 px
 const SIZES={'2x3':[2,3],'3x4':[3,4],'4x6':[4,6]};
-const HEAD=0.60, TOP=0.09;                                // kepala (ubun-ubun s.d. dagu) 60% tinggi, ruang atas 9%
+const HEAD=0.57, TOP=0.10;                                // kepala (ubun-ubun s.d. dagu) 57% tinggi, ruang atas 10%, sisanya bahu & dada
 const BGS=[['merah','Merah','#d60000'],['biru','Biru','#1766bf'],['putih','Putih','#ffffff'],['abu','Abu-abu','#cdd3d8'],['asli','Latar asli (tidak diganti)',null]];
 const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0';
 const MODEL={
@@ -376,7 +382,8 @@ const MODEL={
 const MODEL_CACHE='bgy-pasfoto-model-v1';
 
 /* ── Pengaturan (tersimpan di HP) ── */
-const S=Object.assign({size:'3x4',bg:'merah',custom:'#7c3aed',poles:true,bright:0,con:0,sat:0,model:'detail',sheet:false},(()=>{try{return JSON.parse(localStorage.getItem('pasfoto_set')||'{}')}catch(e){return {}}})());
+const S=Object.assign({size:'3x4',bg:'merah',custom:'#7c3aed',poles:25,bright:0,con:0,sat:0,model:'detail',sheet:false},(()=>{try{return JSON.parse(localStorage.getItem('pasfoto_set')||'{}')}catch(e){return {}}})());
+if(typeof S.poles!=='number')S.poles=25;
 function simpanSet(){try{localStorage.setItem('pasfoto_set',JSON.stringify(S));}catch(e){}}
 const bgColor=()=>S.bg==='custom'?S.custom:(BGS.find(b=>b[0]===S.bg)||BGS[0])[2];
 const outSize=()=>{const [w,h]=SIZES[S.size];return [PX(w),PX(h)];};
@@ -386,13 +393,13 @@ let items=[],uid=0,busy=false,stopFlag=false,V=null,vModel=null,adaHasil=false;
 /* ── Utilitas gambar ── */
 function cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c;}
 function ctx2(c){return c.getContext('2d',{willReadFrequently:true});}
-async function decode(file){
+async function decode(file,max){
   let src;
   try{src=await createImageBitmap(file,{imageOrientation:'from-image'});}
   catch(e){src=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Foto tidak bisa dibaca. Format HEIC/iPhone belum didukung, ubah ke JPG dulu.'))};im.src=u;});}
   const w0=src.width||src.naturalWidth,h0=src.height||src.naturalHeight;
   if(!w0||!h0)throw new Error('Foto kosong atau rusak.');
-  const k=Math.min(1,WORK_MAX/Math.max(w0,h0)),c=cv(Math.round(w0*k),Math.round(h0*k)),x=ctx2(c);
+  const k=Math.min(1,(max||WORK_MAX)/Math.max(w0,h0)),c=cv(Math.round(w0*k),Math.round(h0*k)),x=ctx2(c);
   x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);if(src.close)src.close();
   return {c,k,w0,h0};
 }
@@ -416,6 +423,23 @@ function guided(I,p,w,h,r,eps){
   for(let i=0;i<n;i++){const v=mII[i]-mI[i]*mI[i],c=mIp[i]-mI[i]*mp[i];A[i]=c/(v+eps);B[i]=mp[i]-A[i]*mI[i];}
   const mA=boxBlur(A,w,h,r),mB=boxBlur(B,w,h,r),q=new Float32Array(n);
   for(let i=0;i<n;i++)q[i]=mA[i]*I[i]+mB[i];
+  return q;
+}
+// Guided filter berwarna (R,G,B): tepi alpha mengikuti batas warna, lebih rapi di helai rambut & lipatan jilbab dibanding versi abu-abu.
+function guidedColor(R,G,B,p,w,h,r,eps){
+  const n=w*h,bx=a=>boxBlur(a,w,h,r),mul=(a,b)=>{const o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=a[i]*b[i];return o;};
+  const mR=bx(R),mG=bx(G),mB=bx(B),mp=bx(p),mRp=bx(mul(R,p)),mGp=bx(mul(G,p)),mBp=bx(mul(B,p));
+  const vRR=bx(mul(R,R)),vRG=bx(mul(R,G)),vRB=bx(mul(R,B)),vGG=bx(mul(G,G)),vGB=bx(mul(G,B)),vBB=bx(mul(B,B));
+  const aR=new Float32Array(n),aG=new Float32Array(n),aB=new Float32Array(n),b=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const rr=vRR[i]-mR[i]*mR[i]+eps,rg=vRG[i]-mR[i]*mG[i],rb=vRB[i]-mR[i]*mB[i],gg=vGG[i]-mG[i]*mG[i]+eps,gb=vGB[i]-mG[i]*mB[i],bb=vBB[i]-mB[i]*mB[i]+eps;
+    const cR=mRp[i]-mR[i]*mp[i],cG=mGp[i]-mG[i]*mp[i],cB=mBp[i]-mB[i]*mp[i];
+    const i00=gg*bb-gb*gb,i01=gb*rb-rg*bb,i02=rg*gb-gg*rb,i11=rr*bb-rb*rb,i12=rb*rg-rr*gb,i22=rr*gg-rg*rg,det=rr*i00+rg*i01+rb*i02;
+    if(!(Math.abs(det)>1e-18)){aR[i]=aG[i]=aB[i]=0;b[i]=mp[i];continue;}
+    aR[i]=(cR*i00+cG*i01+cB*i02)/det;aG[i]=(cR*i01+cG*i11+cB*i12)/det;aB[i]=(cR*i02+cG*i12+cB*i22)/det;
+    b[i]=mp[i]-aR[i]*mR[i]-aG[i]*mG[i]-aB[i]*mB[i];}
+  const AR=bx(aR),AG=bx(aG),AB=bx(aB),Bm=bx(b),q=new Float32Array(n);
+  for(let i=0;i<n;i++)q[i]=AR[i]*R[i]+AG[i]*G[i]+AB[i]*B[i]+Bm[i];
   return q;
 }
 // Hanya simpan orang yang menyambung ke wajah (latar ramai, poster, orang lain di belakang ikut terbuang).
@@ -455,6 +479,55 @@ function buildFg(reg,alpha){
     o[j+2]=Math.min(255,Math.max(0,(px[j+2]-b*sB[i]/sw[i])*k));}
   ctx2(out).putImageData(od,0,0);return out;
 }
+/* ── Polesan natural (tanpa AI generatif) ──
+   Koreksi nada dikerjakan di kanal terang (Y) saja; warna kulit (Cb/Cr) hanya disentuh koreksi white balance kecil,
+   jadi tidak ada pemutihan kulit. Urutan: white balance, eksposur wajah, perataan cahaya, denoise ringan, kontras lokal.
+   Penajaman adaptif dikerjakan terpisah setelah foto dikecilkan ke ukuran cetak. */
+const isSkin=(cb,cr)=>cb>0.30&&cb<0.50&&cr>0.52&&cr<0.68;
+function enhance(src,face,t){
+  if(!(t>0))return src;
+  const w=src.width,h=src.height,n=w*h,d=ctx2(src).getImageData(0,0,w,h),p=d.data,k1=Math.min(1,t*2.5);
+  const Y=new Float32Array(n),Cb=new Float32Array(n),Cr=new Float32Array(n),A=new Float32Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4){const r=p[j]/255,g=p[j+1]/255,b=p[j+2]/255;Y[i]=0.299*r+0.587*g+0.114*b;Cb[i]=0.5+(b-Y[i])*0.564;Cr[i]=0.5+(r-Y[i])*0.713;A[i]=p[j+3]/255;}
+  // 1. White balance dari piksel yang hampir netral (kerudung/baju putih, abu-abu), maksimal ±3%.
+  let sb=0,sr=0,cn=0;for(let i=0;i<n;i++)if(A[i]>0.9&&Y[i]>0.3&&Y[i]<0.97&&Math.abs(Cb[i]-0.5)+Math.abs(Cr[i]-0.5)<0.06){sb+=Cb[i];sr+=Cr[i];cn++;}
+  if(cn>n*0.003){const db=Math.max(-0.03,Math.min(0.03,(sb/cn-0.5)*0.8*k1)),dr=Math.max(-0.03,Math.min(0.03,(sr/cn-0.5)*0.8*k1));for(let i=0;i<n;i++){Cb[i]-=db;Cr[i]-=dr;}}
+  // 2. Eksposur: hanya wajah yang terlalu gelap (<0,40) atau terlalu terang (>0,72) yang dikoreksi,
+  //    supaya warna kulit gelap/terang alami tidak diseragamkan.
+  const fr=face||{x:w*0.3,y:h*0.2,w:w*0.4,h:h*0.3};let sl=0,cl=0;
+  for(let y=Math.max(0,fr.y|0);y<Math.min(h,fr.y+fr.h);y++)for(let x=Math.max(0,fr.x|0);x<Math.min(w,fr.x+fr.w);x++){const i=y*w+x;if(A[i]>0.8){sl+=Y[i];cl++;}}
+  const L=cl?sl/cl:0.5;
+  const tg=L<0.40?0.40+(L-0.40)*0.35:L>0.72?0.72:L;if(L>0.03&&L<0.97&&tg!==L){let g=Math.log(tg)/Math.log(L);g=Math.max(0.6,Math.min(1.5,g));const ge=1+(g-1)*k1;if(Math.abs(ge-1)>0.01)for(let i=0;i<n;i++)Y[i]=Math.pow(Y[i],ge);}
+  // 3. Perataan cahaya: sisi yang gelap diangkat sedikit, sisi terang diredam sedikit.
+  const R1=Math.max(6,Math.round(Math.max(w,h)/18)),YA=new Float32Array(n);for(let i=0;i<n;i++)YA[i]=Y[i]*A[i];
+  const bY=boxBlur(YA,w,h,R1),bA=boxBlur(A,w,h,R1);let mp=0,cp=0;for(let i=0;i<n;i+=3)if(A[i]>0.8){mp+=Y[i];cp++;}mp=cp?mp/cp:0.5;
+  for(let i=0;i<n;i++){if(A[i]<0.02||bA[i]<0.05)continue;const base=bY[i]/bA[i];if(base<0.02)continue;Y[i]*=Math.max(0.85,Math.min(1.4,Math.pow(mp/base,0.35*k1)));}
+  // 4. Denoise ringan: terang (guided, menjaga tepi) dan bintik warna.
+  const dn=0.5*Math.min(1,t*2);
+  {const Yd=guided(Y,Y,w,h,2,0.0012);for(let i=0;i<n;i++)Y[i]+=(Yd[i]-Y[i])*dn;
+   const cbB=boxBlur(Cb,w,h,2),crB=boxBlur(Cr,w,h,2),cd=Math.min(1,t*3)*0.8;for(let i=0;i<n;i++){Cb[i]+=(cbB[i]-Cb[i])*cd;Cr[i]+=(crB[i]-Cr[i])*cd;}}
+  // 5. Kontras lokal (clarity), dikurangi di area kulit supaya tidak keras.
+  const B2=boxBlur(Y,w,h,Math.max(4,Math.round(Math.max(w,h)/50))),c2=0.55*t;
+  for(let i=0;i<n;i++)Y[i]+=(isSkin(Cb[i],Cr[i])?c2*0.45:c2)*(Y[i]-B2[i]);
+  for(let i=0,j=0;i<n;i++,j+=4){const y=Y[i],cb=Cb[i]-0.5,cr=Cr[i]-0.5;
+    p[j]=(y+1.402*cr)*255;p[j+1]=(y-0.344136*cb-0.714136*cr)*255;p[j+2]=(y+1.772*cb)*255;}
+  const out=cv(w,h);ctx2(out).putImageData(d,0,0);return out;
+}
+// Penajaman adaptif di ukuran cetak: kanal terang saja, lebih lembut di kulit, abaikan noise halus dan tepi potongan.
+function sharpen(c,t){
+  if(!(t>0))return;const w=c.width,h=c.height,x=ctx2(c),d=x.getImageData(0,0,w,h),p=d.data,n=w*h,Y=new Float32Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4)Y[i]=(0.299*p[j]+0.587*p[j+1]+0.114*p[j+2])/255;
+  const bl=boxBlur(Y,w,h,1),amt=0.35+1.0*t;
+  for(let i=0,j=0;i<n;i++,j+=4){if(p[j+3]<253)continue;const dt=Y[i]-bl[i],m=Math.abs(dt);if(m<0.006)continue;
+    const cb=0.5+(p[j+2]/255-Y[i])*0.564,cr=0.5+(p[j]/255-Y[i])*0.713,add=dt*amt*Math.min(1,m/0.035)*(isSkin(cb,cr)?0.55:1)*255;
+    p[j]+=add;p[j+1]+=add;p[j+2]+=add;}
+  x.putImageData(d,0,0);
+}
+// Perkecil bertahap (setengah demi setengah) supaya hasil ukuran cetak tajam tanpa aliasing/moire.
+const mipCache=new WeakMap();
+function mip(src,s){let arr=mipCache.get(src);if(!arr){arr=[src];mipCache.set(src,arr);}let lv=0,sc=s;
+  while(sc<0.5&&arr[lv].width>2){lv++;sc*=2;if(!arr[lv]){const a=arr[lv-1],c=cv(a.width>>1,a.height>>1),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(a,0,0,c.width,c.height);arr[lv]=c;}}
+  return arr[lv];}
 function shrink(c,max){const k=Math.min(1,max/Math.max(c.width,c.height)),o=cv(c.width*k,c.height*k),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o;}
 
 /* ── Memuat pustaka & model (sekali, disimpan di HP) ── */
@@ -510,7 +583,7 @@ function cariWajah(work){
 }
 async function proses(it){
   it.status='proses';it.msgs=[];it.err='';renderTile(it);
-  const {c:work,k}=await decode(it.file);it.ws=k;it.iw=work.width;it.ih=work.height;
+  const {c:full}=await decode(it.file,FULL_MAX),work=shrink(full,WORK_MAX),fk=work.width/full.width;it.iw=work.width;it.ih=work.height;
   const W=work.width,H=work.height;let face=null;
   if(V){const f=cariWajah(work);it.nFaces=f.length;if(!(it.faceIdx<f.length))it.faceIdx=0;face=f[it.faceIdx]||null;
     if(f.length>1)it.msgs.push('Terdeteksi '+f.length+' wajah. Kalau yang dipakai salah, tekan "Ganti wajah".');}
@@ -526,20 +599,26 @@ async function proses(it){
   let head=chin-headTop;
   const reg={x:Math.max(0,cx-1.8*head),y:Math.max(0,headTop-0.7*head)};reg.w=Math.min(W,cx+1.8*head)-reg.x;reg.h=Math.min(H,headTop+3.2*head)-reg.y;
   reg.x=Math.round(reg.x);reg.y=Math.round(reg.y);reg.w=Math.max(8,Math.round(reg.w));reg.h=Math.max(8,Math.round(reg.h));
-  const kr=Math.min(1,REG_MAX/Math.max(reg.w,reg.h)),rc=cv(reg.w*kr,reg.h*kr),rx=rc.getContext('2d');rx.imageSmoothingQuality='high';rx.drawImage(work,reg.x,reg.y,reg.w,reg.h,0,0,rc.width,rc.height);
+  // Potongan kepala-bahu diambil dari foto ASLI resolusi penuh (dulu dari salinan 1600 px, jadi kurang tajam).
+  const kf=Math.min(1,REG_MAX/Math.max(reg.w/fk,reg.h/fk)),rc=cv(reg.w/fk*kf,reg.h/fk*kf),rx=ctx2(rc);rx.imageSmoothingQuality='high';rx.drawImage(full,reg.x/fk,reg.y/fk,reg.w/fk,reg.h/fk,0,0,rc.width,rc.height);
+  const kr=rc.width/reg.w;full.width=full.height=0;
   const aw=rc.width,ah=rc.height,n=aw*ah;let alpha=null;
   if(V){
     try{
       const res=V.seg.segment(rc),ms=res.confidenceMasks||[];if(!ms.length)throw new Error('mask kosong');
       const m0=ms[0],mw=m0.width,mh=m0.height,raw=m0.getAsFloat32Array();let p=new Float32Array(n);
       const multi=ms.length>1;
-      for(let y=0;y<ah;y++){const sy=Math.min(mh-1,Math.floor(y*mh/ah));for(let x=0;x<aw;x++){const v=raw[sy*mw+Math.min(mw-1,Math.floor(x*mw/aw))];p[y*aw+x]=multi?1-v:v;}}
+      // Perbesar mask secara bilinear (dulu nearest-neighbor: tepi bertangga/bergerigi, paling terlihat di jilbab).
+      for(let y=0;y<ah;y++){const fy=Math.max(0,Math.min(mh-1,(y+0.5)*mh/ah-0.5)),y0=fy|0,y1=Math.min(mh-1,y0+1),wy=fy-y0;
+        for(let x=0;x<aw;x++){const fx=Math.max(0,Math.min(mw-1,(x+0.5)*mw/aw-0.5)),x0=fx|0,x1=Math.min(mw-1,x0+1),wx=fx-x0;
+          const v=(raw[y0*mw+x0]*(1-wx)+raw[y0*mw+x1]*wx)*(1-wy)+(raw[y1*mw+x0]*(1-wx)+raw[y1*mw+x1]*wx)*wy;p[y*aw+x]=multi?1-v:v;}}
       if(res.close)res.close();else ms.forEach(m=>m.close&&m.close());
       const seed=face?[(cx-reg.x)*kr,(face.y+face.h*0.5-reg.y)*kr,face.w*0.5*kr]:null;
       p=keepMain(p,aw,ah,seed);
-      const g=rx.getImageData(0,0,aw,ah).data,I=new Float32Array(n);for(let i=0;i<n;i++)I[i]=(g[i*4]*0.299+g[i*4+1]*0.587+g[i*4+2]*0.114)/255;
-      const q=guided(I,p,aw,ah,Math.max(3,Math.round(Math.max(aw,ah)/170)),6e-4);
-      alpha=new Uint8ClampedArray(n);for(let i=0;i<n;i++){const a=(q[i]-0.1)/0.8;alpha[i]=a<=0?0:a>=1?255:Math.round(a*255);}
+      const g=rx.getImageData(0,0,aw,ah).data,IR=new Float32Array(n),IG=new Float32Array(n),IB=new Float32Array(n);for(let i=0;i<n;i++){IR[i]=g[i*4]/255;IG[i]=g[i*4+1]/255;IB[i]=g[i*4+2]/255;}
+      const q=guidedColor(IR,IG,IB,p,aw,ah,Math.max(3,Math.round(Math.max(aw,ah)/200)),2e-4);
+      // "Choke" kecil menghapus halo latar lama; transisi tetap bertahap supaya tidak seperti stiker.
+      alpha=new Uint8ClampedArray(n);for(let i=0;i<n;i++){const a=(q[i]-0.12)/0.78;alpha[i]=a<=0?0:a>=1?255:Math.round(a*255);}
       // Ubun-ubun sebenarnya (rambut/jilbab) dari mask, lebih tepat dari tebakan kotak wajah.
       if(face){const x0=Math.max(0,Math.round((cx-face.w*0.3-reg.x)*kr)),x1=Math.min(aw-1,Math.round((cx+face.w*0.3-reg.x)*kr)),need=(x1-x0+1)*0.35;
         for(let y=0;y<ah;y++){let c=0;for(let x=x0;x<=x1;x++)if(alpha[y*aw+x]>140)c++;
@@ -548,16 +627,12 @@ async function proses(it){
       let tot=0;for(let i=0;i<n;i+=7)tot+=alpha[i];if(tot/(n/7)<6)throw new Error('orang tidak terdeteksi');
     }catch(e){alpha=null;it.msgs.push('Latar tidak berhasil dipisahkan ('+(e.message||e)+'). Latar asli dipakai.');}
   }
-  // Poles natural: ukur terang wajah, siapkan koreksi gamma ringan.
-  it.gamma=1;
-  if(face){const fx=Math.round((face.x+face.w*0.25-reg.x)*kr),fy=Math.round((face.y+face.h*0.3-reg.y)*kr),fw=Math.max(2,Math.round(face.w*0.5*kr)),fh=Math.max(2,Math.round(face.h*0.5*kr));
-    try{const d=rx.getImageData(Math.max(0,fx),Math.max(0,fy),Math.min(fw,aw-fx),Math.min(fh,ah-fy)).data;let s=0;for(let i=0;i<d.length;i+=4)s+=(d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114)/255;const L=s/(d.length/4);
-      if(L>0.04&&L<0.96&&Math.abs(L-0.55)>0.06){let g=Math.log(0.55)/Math.log(L);g=Math.min(1.25,Math.max(0.7,g));it.gamma=1+(g-1)*0.7;}}catch(e){}}
+  it.faceR=face?{x:(face.x-reg.x)*kr,y:(face.y-reg.y)*kr,w:face.w*kr,h:face.h*kr}:null;
   it.geo={cx,headTop,head,rot};it.reg=reg;it.kr=kr;it.alpha=alpha;it.aw=aw;it.ah=ah;
   if(!it.user)it.user={zoom:1,rot:0,dx:0,dy:0};
   const fg=alpha?buildFg(rc,alpha):rc;
-  it.small=shrink(fg,SMALL_MAX);it.smallOrig=alpha?shrink(rc,SMALL_MAX):it.small;
-  fgCache.set(it.id,{fg,orig:rc});trimCache();
+  it.small=shrink(fg,SMALL_MAX);it.smallOrig=shrink(rc,SMALL_MAX);it.smEnh={};it.sk=it.small.width/aw;
+  fgCache.set(it.id,{fg,orig:rc,enh:{}});trimCache();
   work.width=work.height=0;
   // Cek foto terlalu mepet (kepala/bahu terpotong oleh tepi foto asli)
   {const [OW,OH]=outSize();if(terpotong(it,OW,OH))it.msgs.push('Foto asli terlalu dekat/mepet, sebagian tepi diisi warna latar. Kalau ada, pakai foto yang lebih jauh.');}
@@ -567,25 +642,29 @@ const fgCache=new Map();
 function trimCache(){while(fgCache.size>3){const k=fgCache.keys().next().value;fgCache.delete(k);}}
 async function getFull(it){
   if(fgCache.has(it.id)){const v=fgCache.get(it.id);fgCache.delete(it.id);fgCache.set(it.id,v);return v;}
-  const {c:work}=await decode(it.file),reg=it.reg,rc=cv(it.aw,it.ah),x=rc.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(work,reg.x,reg.y,reg.w,reg.h,0,0,it.aw,it.ah);work.width=work.height=0;
-  const v={fg:it.alpha?buildFg(rc,it.alpha):rc,orig:rc};fgCache.set(it.id,v);trimCache();return v;
+  const {c:full}=await decode(it.file,FULL_MAX),fk=it.iw/full.width,reg=it.reg,rc=cv(it.aw,it.ah),x=ctx2(rc);x.imageSmoothingQuality='high';x.drawImage(full,reg.x/fk,reg.y/fk,reg.w/fk,reg.h/fk,0,0,it.aw,it.ah);full.width=full.height=0;
+  const v={fg:it.alpha?buildFg(rc,it.alpha):rc,orig:rc,enh:{}};fgCache.set(it.id,v);trimCache();return v;
 }
 
 /* ── Menggambar pasfoto ── */
-function lut(gamma){const t=new Uint8ClampedArray(256),b=S.bright/100,c=1+S.con/100;
-  for(let i=0;i<256;i++){let v=i/255;if(S.poles&&gamma!==1)v=Math.pow(v,gamma);v=v*(1+b);v=(v-0.5)*c+0.5;t[i]=Math.round(v*255);}return t;}
-function gambar(it,W,H,src,orig){
-  const out=cv(W,H),o=out.getContext('2d'),asli=S.bg==='asli'||!it.alpha,g=it.geo,u=it.user;
-  const sa=HEAD*H/g.head*fitZoom(it,W,H),s=sa*u.zoom,cy=g.headTop+(0.5-TOP)*H/sa,r=it.reg;
+const polesOf=it=>(it.user&&it.user.poles!=null?it.user.poles:S.poles)/100;
+function lut(){const t=new Uint8ClampedArray(256),b=S.bright/100,c=1+S.con/100;
+  for(let i=0;i<256;i++){let v=i/255;v=v*(1+b);v=(v-0.5)*c+0.5;t[i]=Math.round(v*255);}return t;}
+// mode: 'final' (latar + polesan), 'latar' (latar diganti tanpa polesan), 'asli' (potongan foto asli)
+function gambar(it,W,H,src,orig,mode){
+  mode=mode||'final';const out=cv(W,H),o=out.getContext('2d'),asli=mode==='asli'||S.bg==='asli'||!it.alpha,g=it.geo,u=it.user;
+  const sa=HEAD*H/g.head*fitZoom(it,W,H),s=sa*u.zoom,cy=g.headTop+(0.5-TOP)*H/sa,r=it.reg,img=asli?orig:src;
   const lay=cv(W,H),l=ctx2(lay);l.imageSmoothingEnabled=true;l.imageSmoothingQuality='high';
   l.translate(W/2+u.dx*W,H/2+u.dy*H);l.rotate(-(g.rot+u.rot)*Math.PI/180);l.scale(s,s);l.translate(-g.cx,-cy);
-  l.drawImage(asli?orig:src,r.x,r.y,r.w,r.h);
-  const t=lut(it.gamma||1),sat=1+S.sat/100,adj=(S.poles&&it.gamma!==1)||S.bright||S.con||S.sat;
-  if(adj){const d=l.getImageData(0,0,W,H),p=d.data;
-    for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;let R=t[p[i]],G=t[p[i+1]],B=t[p[i+2]];
-      if(sat!==1){const Y=0.299*R+0.587*G+0.114*B;R=Y+(R-Y)*sat;G=Y+(G-Y)*sat;B=Y+(B-Y)*sat;}
-      p[i]=R;p[i+1]=G;p[i+2]=B;}
-    l.putImageData(d,0,0);}
+  l.drawImage(mip(img,s*r.w/img.width),r.x,r.y,r.w,r.h);l.setTransform(1,0,0,1,0,0);
+  if(mode==='final'){
+    sharpen(lay,polesOf(it));
+    if(S.bright||S.con||S.sat){const t=lut(),sat=1+S.sat/100,d=l.getImageData(0,0,W,H),p=d.data;
+      for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;let R=t[p[i]],G=t[p[i+1]],B=t[p[i+2]];
+        if(sat!==1){const Y=0.299*R+0.587*G+0.114*B;R=Y+(R-Y)*sat;G=Y+(G-Y)*sat;B=Y+(B-Y)*sat;}
+        p[i]=R;p[i+1]=G;p[i+2]=B;}
+      l.putImageData(d,0,0);}
+  }
   o.fillStyle=asli?'#ffffff':bgColor();o.fillRect(0,0,W,H);o.drawImage(lay,0,0);
   return out;
 }
@@ -596,8 +675,13 @@ function fitZoom(it,W,H){const g=it.geo,s0=HEAD*H/g.head;let need=s0;
   return Math.min(1.35,need/s0);}
 function terpotong(it,W,H){const atas=!it.alpha;const g=it.geo,sa=HEAD*H/g.head*fitZoom(it,W,H),cy=g.headTop+(0.5-TOP)*H/sa;
   return (atas&&cy-H/2/sa<-2)||cy+H/2/sa>it.ih+2||g.cx-W/2/sa<-2||g.cx+W/2/sa>it.iw+2;}
-async function renderFull(it){const [W,H]=outSize(),v=await getFull(it);return gambar(it,W,H,v.fg,v.orig);}
-function renderSmall(it,W,H){return gambar(it,W,H,it.small,it.smallOrig);}
+async function renderFull(it,mode){const [W,H]=outSize(),v=await getFull(it),t=polesOf(it);mode=mode||'final';
+  let src=v.fg;if(mode==='final'&&t>0){const key=Math.round(t*100);if(!v.enh[key]){v.enh={};v.enh[key]=enhance(v.fg,it.faceR,t);}src=v.enh[key];}
+  return gambar(it,W,H,src,v.orig,mode);}
+function renderSmall(it,W,H){const t=polesOf(it),key=Math.round(t*100);let src=it.small;
+  if(t>0){if(!it.smEnh[key]){it.smEnh={};const f=it.faceR,k=it.sk;it.smEnh[key]=enhance(it.small,f&&{x:f.x*k,y:f.y*k,w:f.w*k,h:f.h*k},t);}src=it.smEnh[key];}
+  return gambar(it,W,H,src,it.smallOrig,'final');}
+
 
 /* ── JPEG 300 DPI & lembar cetak ── */
 async function jpeg300(c,q){
@@ -625,18 +709,18 @@ function renderSet(){
   const [W,H]=outSize(),[cw,ch]=SIZES[S.size];$('sizeInfo').textContent=`${W} × ${H} piksel, 300 DPI, tercetak tepat ${cw} × ${ch} cm.`;
   $('bgSeg').innerHTML=BGS.map(([k,l,c])=>`<button type="button" data-bg="${k}" class="${k==='asli'?'asli ':''}${S.bg===k?'on':''}" style="${c?'background:'+c:''}" title="${l}" aria-label="${l}" aria-pressed="${S.bg===k}"></button>`).join('')+`<label class="${S.bg==='custom'?'on':''}" title="Warna lain" aria-label="Warna lain"><input type="color" id="bgCustom" value="${S.custom}"/></label>`;
   $('bgName').textContent=S.bg==='custom'?'Warna lain: '+S.custom:(BGS.find(b=>b[0]===S.bg)||[])[1]||'';
-  $('optPoles').checked=S.poles;$('optSheet').checked=S.sheet;$('optModel').value=S.model;
+  $('optPoles').value=S.poles;$('vPoles').textContent=S.poles+'%';$('optSheet').checked=S.sheet;$('optModel').value=S.model;
   $('adjBright').value=S.bright;$('adjCon').value=S.con;$('adjSat').value=S.sat;$('vBright').textContent=S.bright;$('vCon').textContent=S.con;$('vSat').textContent=S.sat;
 }
 let _rt;function ubah(){simpanSet();renderSet();clearTimeout(_rt);_rt=setTimeout(()=>{items.forEach(renderTile);if(edIdx>=0)edGambar();},60);}
 $('sizeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S.size=b.dataset.k;ubah();}});
 $('bgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(b){S.bg=b.dataset.bg;ubah();}});
 $('bgSeg').addEventListener('input',e=>{if(e.target.id==='bgCustom'){S.custom=e.target.value;S.bg='custom';simpanSet();$('bgName').textContent='Warna lain: '+S.custom;document.querySelectorAll('#bgSeg .on').forEach(x=>x.classList.remove('on'));e.target.parentNode.classList.add('on');clearTimeout(_rt);_rt=setTimeout(()=>{items.forEach(renderTile);if(edIdx>=0)edGambar();},80);}});
-$('optPoles').onchange=e=>{S.poles=e.target.checked;ubah();};
+$('optPoles').addEventListener('input',e=>{S.poles=+e.target.value;$('vPoles').textContent=S.poles+'%';clearTimeout(_pt);_pt=setTimeout(ubah,150);});let _pt;
 $('optSheet').onchange=e=>{S.sheet=e.target.checked;simpanSet();};
 [['adjBright','bright'],['adjCon','con'],['adjSat','sat']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=+e.target.value;ubah();}));
 $('optModel').onchange=e=>{S.model=e.target.value;simpanSet();let n=0;items.forEach(it=>{if(it.model&&it.model!==S.model){it.status='antre';n++;renderTile(it);}});updateUI();if(n)toast('Tekan Proses untuk menerapkan ke '+n+' foto.');};
-function resetAdj(){Object.assign(S,{poles:true,bright:0,con:0,sat:0});ubah();}
+function resetAdj(){Object.assign(S,{poles:25,bright:0,con:0,sat:0});items.forEach(it=>{if(it.user)it.user.poles=null;});ubah();}
 
 /* ── Tampilan: galeri ── */
 const LABEL={antre:['Menunggu',''],proses:['Memproses...',''],siap:['Siap','ok'],cek:['Perlu dicek','cek'],gagal:['Gagal','err']};
@@ -740,26 +824,26 @@ $('btnZip').onclick=async()=>{
 };
 
 /* ── Editor satu foto ── */
-let edIdx=-1,edBusy=0,garis=true;
+let edIdx=-1,edBusy=0,garis=true,edMode='final';
 async function bukaEd(i){
   if(i<0||i>=items.length)return;const it=items[i];edIdx=i;$('ed').hidden=false;document.body.style.overflow='hidden';
   $('edName').textContent=(i+1)+'/'+items.length+' · '+it.name;$('edOrig').src=it.thumb||'';
   $('edPrev').disabled=i<=0;$('edNext').disabled=i>=items.length-1;
-  const siap=!!it.geo;['edZoom','edRot','edAuto','edDl','edSheet'].forEach(id=>$(id).disabled=!siap);
+  const siap=!!it.geo;['edPoles','edZoom','edRot','edAuto','edDl','edSheet'].forEach(id=>$(id).disabled=!siap);
   $('edRetry').disabled=busy;$('edFace').hidden=!(it.nFaces>1);$('edFace').disabled=busy;$('edFace').querySelector('span').textContent='Ganti wajah ('+((it.faceIdx||0)+1)+'/'+(it.nFaces||1)+')';
   $('edMsg').innerHTML=it.status==='gagal'?`<div class="alert e"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><div>${(it.err||'Gagal diproses.').replace(/[<>&]/g,'')}</div></div>`
     :!siap?`<div class="alert w"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><div>Foto ini belum diproses. Tekan <b>Proses</b> dulu.</div></div>`
     :it.msgs.length?`<div class="alert w"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><div>${it.msgs.map(m=>m.replace(/[<>&]/g,'')).join('<br>')}</div></div>`
     :`<div class="hint">Wajah dipusatkan otomatis. Garis kuning: batas atas kepala dan dagu ideal.</div>`;
   const c=$('edCv'),[W,H]=outSize();c.width=W;c.height=H;$('edBox').style.aspectRatio=W+'/'+H;c.getContext('2d').clearRect(0,0,W,H);
-  if(siap){$('edZoom').value=Math.round(it.user.zoom*100);$('edRot').value=it.user.rot;edLabel();await edGambar(true);}
+  if(siap){$('edPoles').value=Math.round(polesOf(it)*100);$('edZoom').value=Math.round(it.user.zoom*100);$('edRot').value=it.user.rot;edLabel();await edGambar(true);}
 }
-function edLabel(){const it=items[edIdx];if(!it||!it.user)return;$('vZoom').textContent=Math.round(it.user.zoom*100)+'%';$('vRot').textContent=(+it.user.rot).toFixed(1).replace('.0','')+'°';}
+function edLabel(){const it=items[edIdx];if(!it||!it.user)return;$('vEdPoles').textContent=Math.round(polesOf(it)*100)+'%';$('vZoom').textContent=Math.round(it.user.zoom*100)+'%';$('vRot').textContent=(+it.user.rot).toFixed(1).replace('.0','')+'°';}
 let _edRaf=0;
 async function edGambar(now){
   const it=items[edIdx];if(!it||!it.geo)return;
   if(!now){if(_edRaf)return;_edRaf=requestAnimationFrame(()=>{_edRaf=0;edGambar(true);});return;}
-  const my=++edBusy,c=await renderFull(it);if(my!==edBusy||items[edIdx]!==it)return;
+  const my=++edBusy,c=await renderFull(it,edMode);if(my!==edBusy||items[edIdx]!==it)return;
   const e=$('edCv');if(e.width!==c.width||e.height!==c.height){e.width=c.width;e.height=c.height;$('edBox').style.aspectRatio=c.width+'/'+c.height;}
   e.getContext('2d').drawImage(c,0,0);$('edGuide').hidden=!garis;renderTile(it);
 }
@@ -769,7 +853,9 @@ document.addEventListener('keydown',e=>{if($('ed').hidden)return;if(e.key==='Esc
 $('edPrev').onclick=()=>bukaEd(edIdx-1);$('edNext').onclick=()=>bukaEd(edIdx+1);
 $('edZoom').addEventListener('input',e=>{const it=items[edIdx];if(!it||!it.user)return;it.user.zoom=e.target.value/100;edLabel();edGambar();});
 $('edRot').addEventListener('input',e=>{const it=items[edIdx];if(!it||!it.user)return;it.user.rot=+e.target.value;edLabel();edGambar();});
-$('edAuto').onclick=()=>{const it=items[edIdx];if(!it||!it.user)return;it.user={zoom:1,rot:0,dx:0,dy:0};$('edZoom').value=100;$('edRot').value=0;edLabel();edGambar();};
+$('edAuto').onclick=()=>{const it=items[edIdx];if(!it||!it.user)return;it.user={zoom:1,rot:0,dx:0,dy:0,poles:null};$('edPoles').value=S.poles;$('edZoom').value=100;$('edRot').value=0;edLabel();edGambar();};
+$('edMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;edMode=b.dataset.m;$('edMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));edGambar();});
+$('edPoles').addEventListener('input',e=>{const it=items[edIdx];if(!it||!it.user)return;it.user.poles=+e.target.value;edLabel();clearTimeout(_ept);_ept=setTimeout(()=>edGambar(),120);});let _ept;
 $('edGaris').onclick=()=>{garis=!garis;$('edGaris').setAttribute('aria-pressed',garis);$('edGuide').hidden=!garis;};
 (()=>{const c=$('edCv');let st=null;
   c.addEventListener('pointerdown',e=>{const it=items[edIdx];if(!it||!it.user)return;st={x:e.clientX,y:e.clientY,dx:it.user.dx,dy:it.user.dy};c.setPointerCapture(e.pointerId);c.style.cursor='grabbing';});
