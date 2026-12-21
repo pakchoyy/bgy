@@ -1,5 +1,5 @@
 /* BGY Pasfoto Studio — Service Worker */
-const CACHE_NAME = 'bgy-pasfoto-v2';
+const CACHE_NAME = 'bgy-pasfoto-v3';
 // Model AI disimpan halaman sendiri di cache 'bgy-pasfoto-model-*' (jangan dihapus di sini).
 const CORE = ['/pasfoto/', '/pasfoto/manifest.json', '/img/logo-bgy.webp?v=3', '/bgy-info.js', '/kontak.js', '/fonts/bgy-font.css?v=2', '/bgy-tema.css', '/lib/rayakan.js', '/pdf/lib/jszip.min.js'];
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/';

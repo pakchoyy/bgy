@@ -470,13 +470,24 @@ function buildFg(reg,alpha){
   const wB=new Float32Array(n),cR=new Float32Array(n),cG=new Float32Array(n),cB=new Float32Array(n);
   for(let i=0;i<n;i++){const b=1-alpha[i]/255;wB[i]=b;cR[i]=px[i*4]*b;cG[i]=px[i*4+1]*b;cB[i]=px[i*4+2]*b;}
   const r=Math.max(4,Math.round(Math.max(w,h)/70)),sw=boxBlur(wB,w,h,r),sR=boxBlur(cR,w,h,r),sG=boxBlur(cG,w,h,r),sB=boxBlur(cB,w,h,r);
-  const out=cv(w,h),od=new ImageData(w,h),o=od.data;
+  const out=cv(w,h),od=new ImageData(w,h),o=od.data,sp=1,wide=boxBlur(wB,w,h,r*3);
   for(let i=0;i<n;i++){const a=alpha[i]/255,j=i*4;o[j+3]=alpha[i];
-    if(a>=0.98||a<=0.02||sw[i]<1e-3){o[j]=px[j];o[j+1]=px[j+1];o[j+2]=px[j+2];continue;}
-    const b=1-a,k=1/Math.max(a,0.08);
-    o[j]=Math.min(255,Math.max(0,(px[j]-b*sR[i]/sw[i])*k));
-    o[j+1]=Math.min(255,Math.max(0,(px[j+1]-b*sG[i]/sw[i])*k));
-    o[j+2]=Math.min(255,Math.max(0,(px[j+2]-b*sB[i]/sw[i])*k));}
+    let R=px[j],G=px[j+1],B=px[j+2];
+    if(a<=0.02||wide[i]<1e-3){o[j]=R;o[j+1]=G;o[j+2]=B;continue;}
+    const sv=Math.max(sw[i],1e-3),bR=sR[i]/sv,bG=sG[i]/sv,bB=sB[i]/sv;
+    // a. Lepaskan campuran latar di piksel semi-transparan: F = (I - (1-a)·B) / a
+    if(a<0.98&&sw[i]>=1e-3){const b=1-a,k=1/Math.max(a,0.08);R=(R-b*bR)*k;G=(G-b*bG)*k;B=(B-b*bB)*k;}
+    // b. Spill removal: pantulan warna latar lama (mis. hijau) di rambut/jilbab dekat tepi.
+    //    Hanya komponen warna yang SEARAH warna latar yang dibuang, sebanding dengan kedekatan ke latar.
+    //    Kulit/seragam yang warnanya tidak searah latar tidak tersentuh (bukan pengurangan hijau global).
+    const bm=(bR+bG+bB)/3,cr=bR-bm,cg=bG-bm,cb=bB-bm,cn=cr*cr+cg*cg+cb*cb;
+    if(cn>400&&sw[i]>=1e-3){const pm=(R+G+B)/3,pr=sp*(Math.min(1,(sw[i]-0.01)*5));
+      if(pr>0){const sproj=((R-pm)*cr+(G-pm)*cg+(B-pm)*cb)/cn;
+        if(sproj>0){const rm=Math.min(sproj,0.9)*pr;R-=rm*cr;G-=rm*cg;B-=rm*cb;}}}
+    // c. Sisa hijau yang sudah tertanam (dari latar hijau asli) di jalur tepi orang: rambut/telinga/kain.
+    //    Hijau hanya diturunkan sampai sejajar kanal tertinggi lain, jadi tekstur & terang rambut tetap.
+    {const mx=R>B?R:B,ex=G-mx;if(ex>0){const wb=Math.min(1,wide[i]*6);if(wb>0)G-=ex*wb*0.9;}}
+    o[j]=R<0?0:R>255?255:R;o[j+1]=G<0?0:G>255?255:G;o[j+2]=B<0?0:B>255?255:B;}
   ctx2(out).putImageData(od,0,0);return out;
 }
 /* ── Polesan natural (tanpa AI generatif) ──
@@ -486,12 +497,18 @@ function buildFg(reg,alpha){
 const isSkin=(cb,cr)=>cb>0.30&&cb<0.50&&cr>0.52&&cr<0.68;
 function enhance(src,face,t){
   if(!(t>0))return src;
-  const w=src.width,h=src.height,n=w*h,d=ctx2(src).getImageData(0,0,w,h),p=d.data,k1=Math.min(1,t*2.5);
+  const w=src.width,h=src.height,n=w*h,d=ctx2(src).getImageData(0,0,w,h),p=d.data;
+  // Kekuatan tiap efek dipisah dan dibatasi, jadi slider tinggi tidak membuat wajah plastik.
+  const kExp=Math.min(1,t*2.5),kWB=Math.min(1,t*3),kTone=Math.min(1,t*2),kDn=Math.min(0.22,t*0.35),kCd=Math.min(0.6,t*1.6),kCl=Math.min(0.3,t*0.45),k1=kExp;
   const Y=new Float32Array(n),Cb=new Float32Array(n),Cr=new Float32Array(n),A=new Float32Array(n);
   for(let i=0,j=0;i<n;i++,j+=4){const r=p[j]/255,g=p[j+1]/255,b=p[j+2]/255;Y[i]=0.299*r+0.587*g+0.114*b;Cb[i]=0.5+(b-Y[i])*0.564;Cr[i]=0.5+(r-Y[i])*0.713;A[i]=p[j+3]/255;}
   // 1. White balance dari piksel yang hampir netral (kerudung/baju putih, abu-abu), maksimal ±3%.
-  let sb=0,sr=0,cn=0;for(let i=0;i<n;i++)if(A[i]>0.9&&Y[i]>0.3&&Y[i]<0.97&&Math.abs(Cb[i]-0.5)+Math.abs(Cr[i]-0.5)<0.06){sb+=Cb[i];sr+=Cr[i];cn++;}
-  if(cn>n*0.003){const db=Math.max(-0.03,Math.min(0.03,(sb/cn-0.5)*0.8*k1)),dr=Math.max(-0.03,Math.min(0.03,(sr/cn-0.5)*0.8*k1));for(let i=0;i<n;i++){Cb[i]-=db;Cr[i]-=dr;}}
+  //    Kalau tidak ada piksel netral: pakai rata-rata warna non-kulit (seragam, jilbab, rambut) dengan bobot kecil.
+  //    Ini mengurangi cahaya kekuningan/kehijauan tanpa memutihkan kulit (kulit tidak dijadikan acuan).
+  let sb=0,sr=0,cn=0,nb=0,nr=0,nn=0;for(let i=0;i<n;i++){if(A[i]<0.9)continue;const db=Cb[i]-0.5,dr=Cr[i]-0.5;
+    if(Y[i]>0.3&&Y[i]<0.97&&Math.abs(db)+Math.abs(dr)<0.06){sb+=Cb[i];sr+=Cr[i];cn++;}else if(!isSkin(Cb[i],Cr[i])&&Y[i]>0.12){nb+=Cb[i];nr+=Cr[i];nn++;}}
+  let eb=0,er=0;if(cn>n*0.003){eb=(sb/cn-0.5)*0.8;er=(sr/cn-0.5)*0.8;}else if(nn>n*0.05){eb=(nb/nn-0.5)*0.3;er=(nr/nn-0.5)*0.3;}
+  {const db=Math.max(-0.035,Math.min(0.035,eb*kWB)),dr=Math.max(-0.035,Math.min(0.035,er*kWB));if(db||dr)for(let i=0;i<n;i++){Cb[i]-=db;Cr[i]-=dr;}}
   // 2. Eksposur: hanya wajah yang terlalu gelap (<0,40) atau terlalu terang (>0,72) yang dikoreksi,
   //    supaya warna kulit gelap/terang alami tidak diseragamkan.
   const fr=face||{x:w*0.3,y:h*0.2,w:w*0.4,h:h*0.3};let sl=0,cl=0;
@@ -501,14 +518,14 @@ function enhance(src,face,t){
   // 3. Perataan cahaya: sisi yang gelap diangkat sedikit, sisi terang diredam sedikit.
   const R1=Math.max(6,Math.round(Math.max(w,h)/18)),YA=new Float32Array(n);for(let i=0;i<n;i++)YA[i]=Y[i]*A[i];
   const bY=boxBlur(YA,w,h,R1),bA=boxBlur(A,w,h,R1);let mp=0,cp=0;for(let i=0;i<n;i+=3)if(A[i]>0.8){mp+=Y[i];cp++;}mp=cp?mp/cp:0.5;
-  for(let i=0;i<n;i++){if(A[i]<0.02||bA[i]<0.05)continue;const base=bY[i]/bA[i];if(base<0.02)continue;Y[i]*=Math.max(0.85,Math.min(1.4,Math.pow(mp/base,0.35*k1)));}
+  for(let i=0;i<n;i++){if(A[i]<0.02||bA[i]<0.05)continue;const base=bY[i]/bA[i];if(base<0.02)continue;Y[i]*=Math.max(0.85,Math.min(1.4,Math.pow(mp/base,0.3*kTone)));}
   // 4. Denoise ringan: terang (guided, menjaga tepi) dan bintik warna.
-  const dn=0.5*Math.min(1,t*2);
-  {const Yd=guided(Y,Y,w,h,2,0.0012);for(let i=0;i<n;i++)Y[i]+=(Yd[i]-Y[i])*dn;
-   const cbB=boxBlur(Cb,w,h,2),crB=boxBlur(Cr,w,h,2),cd=Math.min(1,t*3)*0.8;for(let i=0;i<n;i++){Cb[i]+=(cbB[i]-Cb[i])*cd;Cr[i]+=(crB[i]-Cr[i])*cd;}}
+  //    Dibatasi maks. 22% supaya tekstur kulit (pori, bulu halus) tetap ada.
+  {const Yd=guided(Y,Y,w,h,1,0.0006);for(let i=0;i<n;i++)Y[i]+=(Yd[i]-Y[i])*kDn;
+   const cbB=boxBlur(Cb,w,h,2),crB=boxBlur(Cr,w,h,2),cd=kCd;for(let i=0;i<n;i++){Cb[i]+=(cbB[i]-Cb[i])*cd;Cr[i]+=(crB[i]-Cr[i])*cd;}}
   // 5. Kontras lokal (clarity), dikurangi di area kulit supaya tidak keras.
-  const B2=boxBlur(Y,w,h,Math.max(4,Math.round(Math.max(w,h)/50))),c2=0.55*t;
-  for(let i=0;i<n;i++)Y[i]+=(isSkin(Cb[i],Cr[i])?c2*0.45:c2)*(Y[i]-B2[i]);
+  const B2=boxBlur(Y,w,h,Math.max(4,Math.round(Math.max(w,h)/50))),c2=kCl;
+  for(let i=0;i<n;i++)Y[i]+=(isSkin(Cb[i],Cr[i])?c2*0.5:c2)*(Y[i]-B2[i]);
   for(let i=0,j=0;i<n;i++,j+=4){const y=Y[i],cb=Cb[i]-0.5,cr=Cr[i]-0.5;
     p[j]=(y+1.402*cr)*255;p[j+1]=(y-0.344136*cb-0.714136*cr)*255;p[j+2]=(y+1.772*cb)*255;}
   const out=cv(w,h);ctx2(out).putImageData(d,0,0);return out;
@@ -517,9 +534,10 @@ function enhance(src,face,t){
 function sharpen(c,t){
   if(!(t>0))return;const w=c.width,h=c.height,x=ctx2(c),d=x.getImageData(0,0,w,h),p=d.data,n=w*h,Y=new Float32Array(n);
   for(let i=0,j=0;i<n;i++,j+=4)Y[i]=(0.299*p[j]+0.587*p[j+1]+0.114*p[j+2])/255;
-  const bl=boxBlur(Y,w,h,1),amt=0.35+1.0*t;
-  for(let i=0,j=0;i<n;i++,j+=4){if(p[j+3]<253)continue;const dt=Y[i]-bl[i],m=Math.abs(dt);if(m<0.006)continue;
-    const cb=0.5+(p[j+2]/255-Y[i])*0.564,cr=0.5+(p[j]/255-Y[i])*0.713,add=dt*amt*Math.min(1,m/0.035)*(isSkin(cb,cr)?0.55:1)*255;
+  // Mata, alis, rambut, kain: penuh. Kulit: 35%. Lonjakan dibatasi supaya tidak ada garis tepi putih.
+  const bl=boxBlur(Y,w,h,1),amt=0.45+0.75*Math.min(1,t*1.4);
+  for(let i=0,j=0;i<n;i++,j+=4){if(p[j+3]<253)continue;const dt=Y[i]-bl[i],m=Math.abs(dt);if(m<0.008)continue;
+    const cb=0.5+(p[j+2]/255-Y[i])*0.564,cr=0.5+(p[j]/255-Y[i])*0.713;let add=dt*amt*Math.min(1,m/0.04)*(isSkin(cb,cr)?0.35:1)*255;add=add>14?14:add<-14?-14:add;
     p[j]+=add;p[j+1]+=add;p[j+2]+=add;}
   x.putImageData(d,0,0);
 }
@@ -618,7 +636,8 @@ async function proses(it){
       const g=rx.getImageData(0,0,aw,ah).data,IR=new Float32Array(n),IG=new Float32Array(n),IB=new Float32Array(n);for(let i=0;i<n;i++){IR[i]=g[i*4]/255;IG[i]=g[i*4+1]/255;IB[i]=g[i*4+2]/255;}
       const q=guidedColor(IR,IG,IB,p,aw,ah,Math.max(3,Math.round(Math.max(aw,ah)/200)),2e-4);
       // "Choke" kecil menghapus halo latar lama; transisi tetap bertahap supaya tidak seperti stiker.
-      alpha=new Uint8ClampedArray(n);for(let i=0;i<n;i++){const a=(q[i]-0.12)/0.78;alpha[i]=a<=0?0:a>=1?255:Math.round(a*255);}
+      // Rambut/kain gelap: choke kecil supaya helai halus tidak terkikis; kain terang (jilbab putih): choke lebih besar supaya halo hilang.
+      alpha=new Uint8ClampedArray(n);for(let i=0;i<n;i++){const L=IR[i]*0.299+IG[i]*0.587+IB[i]*0.114,ch=L<0.35?0.05:L>0.62?0.15:0.05+(L-0.35)/0.27*0.10,a=(q[i]-ch)/(0.9-ch);alpha[i]=a<=0?0:a>=1?255:Math.round(a*255);}
       // Ubun-ubun sebenarnya (rambut/jilbab) dari mask, lebih tepat dari tebakan kotak wajah.
       if(face){const x0=Math.max(0,Math.round((cx-face.w*0.3-reg.x)*kr)),x1=Math.min(aw-1,Math.round((cx+face.w*0.3-reg.x)*kr)),need=(x1-x0+1)*0.35;
         for(let y=0;y<ah;y++){let c=0;for(let x=x0;x<=x1;x++)if(alpha[y*aw+x]>140)c++;
