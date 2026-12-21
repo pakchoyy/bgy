@@ -2236,7 +2236,23 @@ async function gpBulk(inp){
   const el=document.getElementById('gpP'+awal);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});}
 }
 function gpSalinAtas(i){gpBaca();if(i>0){gpEdit[i].prompt=gpEdit[i-1].prompt;gpRender();}}
-function gpBaca(){gpEdit.forEach((v,i)=>{const n=document.getElementById('gpN'+i),pr=document.getElementById('gpP'+i);if(n)v.nama=n.value;if(pr)v.prompt=pr.value;});}
+function gpBaca(){const E=k=>document.getElementById(k);gpEdit.forEach((v,i)=>{const n=E('gpN'+i),pr=E('gpP'+i);if(n)v.nama=n.value;if(pr)v.prompt=pr.value;
+  if(E('gpA'+i)){v.ket=E('gpD'+i).value.trim();v.aktif=E('gpA'+i).checked;v.kal={fotoKelas:E('gpFk'+i).value,fotoGuru:E('gpFg'+i).value,logo:E('gpLg'+i).value,fotoTambahan:Math.max(0,Math.min(10,parseInt(E('gpFt'+i).value)||0)),guru:E('gpKg'+i).checked,slogan:E('gpKs'+i).checked};}});}
+const gpIsKal=()=>{const e=document.getElementById('gpTipe');return !!(e&&e.checked);};
+const GP_KAL_CONTOH='Gaya kartun ceria warna pastel. Foto kelas di bagian atas dalam bingkai bulat bertepi putih.\nJudul besar "{NAMA SEKOLAH}" dan "{KELAS}" di atas foto.\nNama wali kelas: {NAMA GURU}\nSlogan kecil di bawah judul: "{SLOGAN}"\n12 bulan disusun 3 kolom x 4 baris di bawah foto.';
+function gpSel(id,val,ops){return `<select id="${id}">${ops.map(([v,t])=>`<option value="${v}"${v===val?' selected':''}>${t}</option>`).join('')}</select>`;}
+function gpKalForm(v,i){const k=v.kal||{},W=[['wajib','Wajib'],['opsional','Opsional'],['tidak','Tidak digunakan']];
+  return `<div style="border-top:1px dashed var(--border);margin-top:10px;padding-top:10px">
+    <label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:700"><input type="checkbox" id="gpA${i}"${v.aktif===false?'':' checked'} style="width:20px;height:20px"> Aktif (tampil di halaman guru)</label>
+    <div class="fg"><label for="gpD${i}">Deskripsi singkat</label><input id="gpD${i}" maxlength="140" value="${esc(v.ket||'')}" placeholder="mis. Foto kelas besar, warna pastel"/></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+      <div class="fg"><label for="gpFk${i}">Foto bersama kelas</label>${gpSel('gpFk'+i,k.fotoKelas||'tidak',W)}</div>
+      <div class="fg"><label for="gpFg${i}">Foto guru terpisah</label>${gpSel('gpFg'+i,k.fotoGuru||'tidak',W)}</div>
+      <div class="fg"><label for="gpLg${i}">Logo sekolah</label>${gpSel('gpLg'+i,k.logo||'opsional',[['opsional','Opsional'],['tidak','Tidak digunakan']])}</div>
+      <div class="fg"><label for="gpFt${i}">Foto tambahan (maks.)</label><input id="gpFt${i}" type="number" min="0" max="10" value="${+k.fotoTambahan||0}"/></div></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" id="gpKg${i}"${k.guru===false?'':' checked'} style="width:20px;height:20px"> Kolom nama guru</label>
+      <label style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" id="gpKs${i}"${k.slogan===false?'':' checked'} style="width:20px;height:20px"> Kolom slogan</label></div>
+    <p class="hint" style="margin:4px 0 0">Template cukup berisi gaya desain. Boleh pakai {NAMA SEKOLAH}, {KELAS}, {NAMA GURU}, {SLOGAN}; baris yang isiannya kosong otomatis dibuang. Ukuran A4, susunan tanggal 2027, aturan foto dan logo ditambahkan otomatis.</p></div>`;}
 function gpRender(){
   const box=document.getElementById('gpVar');if(!box)return;
   box.innerHTML=gpEdit.map((v,i)=>{const tk=gpToken(v.prompt);return `<div style="border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0">
@@ -2250,14 +2266,15 @@ function gpRender(){
       <label class="gp-add" for="gpF${i}">${use('i-plus')}<span>${(v.gambar||[]).length||(v._baru||[]).length?'Tambah foto':'Pilih foto'}</span></label></div>
       <input id="gpF${i}" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="gpFotoGaya(${i},this)"/>
       ${(v._baru||[]).length?`<p class="hint" style="margin:6px 0 0">Sudah dikompres jadi WebP. Diunggah saat Simpan.</p>`:''}</div>
-    <div><div class="fg"><label for="gpP${i}">Prompt (tempel di sini)</label><textarea id="gpP${i}" rows="16" oninput="gpEdit[${i}].prompt=this.value;gpChip(${i})" style="font-family:ui-monospace,monospace;font-size:13px">${esc(v.prompt||'')}</textarea></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" onclick="gpAutoIsian(${i})">Buat isian otomatis</button>${i?`<button type="button" class="btn" onclick="gpSalinAtas(${i})">Pakai prompt gaya ${i}</button>`:''}<span class="hint" id="gpC${i}">${gpChipTeks(tk)}</span></div></div></div>
+    <div><div class="fg"><label for="gpP${i}">${gpIsKal()?'Template prompt (gaya desain)':'Prompt (tempel di sini)'}</label><textarea id="gpP${i}" rows="16" oninput="gpEdit[${i}].prompt=this.value;gpChip(${i})" style="font-family:ui-monospace,monospace;font-size:13px">${esc(v.prompt||'')}</textarea></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" onclick="gpAutoIsian(${i})">Buat isian otomatis</button>${i?`<button type="button" class="btn" onclick="gpSalinAtas(${i})">Pakai prompt gaya ${i}</button>`:''}${gpIsKal()?`<button type="button" class="btn" onclick="gpBaca();gpEdit[${i}].prompt=GP_KAL_CONTOH;gpRender()">Pakai contoh template</button>`:`<span class="hint" id="gpC${i}">${gpChipTeks(tk)}</span>`}</div></div></div>
+    ${gpIsKal()?gpKalForm(v,i):''}
   </div>`;}).join('')+`<div class="gp-tambah"><label class="btn btn-wide" for="gpBulk2">${use('i-plus')} Tambah gaya baru (pilih foto)</label><input id="gpBulk2" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden onchange="gpBulk(this)"/>
     <button type="button" class="btn" onclick="gpBaca();gpEdit.push({nama:'',gambar:[],prompt:''});gpRender()">Tambah gaya tanpa foto</button></div>
     <p class="hint" style="margin:4px 0 0">Pilih beberapa foto sekaligus: tiap foto jadi satu gaya.</p>`;
 }
 function gpChipTeks(tk){return tk.length?'Isian untuk guru: '+tk.map(t=>'<b>'+esc(t)+'</b>').join(', '):'Belum ada isian. Tulis {NAMA ISIAN} di prompt, atau tekan "Buat isian otomatis".';}
-function gpChip(i){const c=document.getElementById('gpC'+i);if(c)c.innerHTML=gpChipTeks(gpToken(gpEdit[i].prompt));}
+function gpChip(i){const c=document.getElementById('gpC'+i);if(c&&!gpIsKal())c.innerHTML=gpChipTeks(gpToken(gpEdit[i].prompt));}
 function gpGeserVar(i,d){const j=i+d;if(j<0||j>=gpEdit.length)return;[gpEdit[i],gpEdit[j]]=[gpEdit[j],gpEdit[i]];gpRender();}
 function gpHapusVar(i){if(gpEdit.length>1&&confirm('Hapus varian '+(i+1)+'?')){gpEdit.splice(i,1);gpRender();}}
 function openGp(id){
@@ -2268,6 +2285,7 @@ function openGp(id){
     <div class="fg"><label for="gpJudul">Judul *</label><input id="gpJudul" maxlength="90" value="${esc(g.judul)}" placeholder="mis. Undangan pembagian rapor"/></div>
     <div class="fg"><label for="gpKat">Folder / kategori</label><input id="gpKat" maxlength="40" value="${esc(g.kategori||'')}" list="dlGpKat" placeholder="mis. Rapotan"/><datalist id="dlGpKat">${kats.map(k=>`<option value="${esc(k)}">`).join('')}</datalist></div>
     <div class="fg"><label for="gpKet">Keterangan singkat</label><input id="gpKet" maxlength="200" value="${esc(g.ket||'')}"/></div>
+    <label style="display:flex;gap:8px;align-items:center;min-height:40px;font-weight:700"><input type="checkbox" id="gpTipe"${g.tipe==='kalender'?' checked':''} onchange="gpBaca();if(this.checked&&!document.getElementById('gpKat').value.trim())document.getElementById('gpKat').value='Kalender 2027';gpRender()" style="width:20px;height:20px"> Kalender 2027 (formulir dan petunjuk foto otomatis)</label>
     <div id="gpVar"></div>
     <p class="hint" id="gpMsg"></p>
     <div style="display:flex;gap:8px;margin-top:8px;position:sticky;bottom:0;background:var(--card-bg,#fff);padding:8px 0"><button class="btn" style="flex:1;" onclick="closeModal()">Batal</button><button class="btn-primary" style="flex:2;" id="gpSimpan" onclick="simpanGp('${id||''}')">Simpan</button></div>`;
@@ -2289,8 +2307,9 @@ async function simpanGp(id){
     hasil.forEach(h=>{gpEdit[h.t.i].gambar=(gpEdit[h.t.i].gambar||[]).concat(h.url);});}
   catch(e){msg.textContent='Gagal unggah: '+(e.message||e)+'. Foto lain belum disimpan, tekan Simpan lagi.';btn.disabled=false;btn.textContent='Simpan';return;}
   gpEdit.forEach(v=>{delete v._baru;delete v._file;delete v._prev;});msg.textContent='Menyimpan data...';
-  const varian=gpEdit.filter(x=>x.prompt.trim()).map(x=>({nama:(x.nama||'').trim(),gambar:x.gambar||[],prompt:x.prompt.replace(/\s+$/,'')}));
+  const kal=gpIsKal();const varian=gpEdit.filter(x=>x.prompt.trim()).map(x=>Object.assign({nama:(x.nama||'').trim(),gambar:x.gambar||[],prompt:x.prompt.replace(/\s+$/,'')},kal?{ket:x.ket||'',aktif:x.aktif!==false,kal:x.kal||{}}:{}));
   const semuaBaru=varian.flatMap(x=>x.gambar),lama=old?gpVarian(old).flatMap(x=>x.gambar||[]).filter(u=>!semuaBaru.includes(u)):[];
+  if(kal)row.tipe='kalender';else delete row.tipe;
   Object.assign(row,{judul,kategori:v('gpKat'),ket:v('gpKet'),varian,gambar:semuaBaru,prompt:varian[0].prompt});
   const bak=gpData.slice();if(id)gpData=gpData.map(x=>x.id===id?row:x);else gpData.push(row);
   if(await saveGp()){const del=lama.filter(u=>u.startsWith(GP_URL)).map(u=>decodeURIComponent(u.slice(GP_URL.length)));closeModal();renderGp();toast('Prompt tersimpan.');if(del.length)sb.storage.from('prompt').remove(del).catch(()=>{});}
