@@ -33,7 +33,8 @@
     { text: 'Gabung, kompres & TTD PDF gratis', url: 'https://www.bantuguruyuk.web.id/pdf/', path: '/pdf' },
     { text: 'Bantu susun catatan wali kelas', url: 'https://www.bantuguruyuk.web.id/catatan-walas/', path: '/catatan-walas' },
     { text: 'Bagi kelompok & roda nama siswa', url: 'https://www.bantuguruyuk.web.id/acak/', path: '/acak' },
-    { text: 'Pas foto latar merah/biru, gratis', url: 'https://www.bantuguruyuk.web.id/foto/', path: '/foto' }
+    { text: 'Pas foto latar merah/biru, gratis', url: 'https://www.bantuguruyuk.web.id/foto/', path: '/foto' },
+    { text: 'Pasfoto satu kelas, latar otomatis', url: 'https://www.bantuguruyuk.web.id/pasfoto/', path: '/pasfoto' }
   ];
   // Ikon Lucide (lucide.dev, lisensi ISC) — isi <svg viewBox="0 0 24 24">
   var ICONS = {

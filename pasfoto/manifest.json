@@ -1,0 +1,19 @@
+{
+  "id": "/pasfoto/",
+  "name": "Bantu Guru Yuk | Pasfoto Studio",
+  "short_name": "Pasfoto",
+  "description": "Pasfoto rapor 2x3, 3x4, 4x6 cm untuk banyak siswa sekaligus. Diproses di HP.",
+  "start_url": "/pasfoto/",
+  "scope": "/pasfoto/",
+  "display": "standalone",
+  "background_color": "#f0f4f8",
+  "theme_color": "#0ea5a0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src": "/img/icon-192.png?v=3", "sizes": "192x192", "type": "image/png"},
+    {"src": "/img/icon-512.png?v=3", "sizes": "512x512", "type": "image/png"},
+    {"src": "/img/icon-maskable-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "categories": ["education", "productivity", "utilities"],
+  "lang": "id"
+}

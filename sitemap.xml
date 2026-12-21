@@ -28,5 +28,9 @@
     <loc>https://www.bantuguruyuk.web.id/foto/</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.bantuguruyuk.web.id/pasfoto/</loc>
+    <priority>0.8</priority>
+  </url>
   <url><loc>https://www.bantuguruyuk.web.id/dukung/</loc></url>
 </urlset>
