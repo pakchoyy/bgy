@@ -1218,7 +1218,7 @@
     return path === '/' ? here === '/' : (here === path || here.indexOf(path + '/') === 0);
   }
   function mountNav() {
-    if (NAV_SKIP.test(here) || document.querySelector('.bgnv')) return;
+    if (NAV_SKIP.test(here) || !/(^|\.)bantuguruyuk\.web\.id$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) || document.querySelector('.bgnv')) return;
     var st = document.createElement('style');
     st.textContent = navCss;
     document.head.appendChild(st);
